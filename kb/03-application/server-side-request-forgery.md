@@ -12,7 +12,7 @@ Typical entry points are any feature that fetches a URL or a resource named by t
 
 Variants: **basic** (response returned to the attacker), **blind** (no response, detected through out-of-band callbacks or timing), and **semi-blind** (status code, length or error message leaks).
 
-SSRF is A10 in the OWASP Top 10:2021 (merged into Broken Access Control in the 2025 edition; see `kb/03-application/owasp-top10.md`) and API7:2023 in the OWASP API Security Top 10 (`kb/03-application/api-security.md`).
+SSRF is part of A01 Broken Access Control in the OWASP Top 10:2025 (it was A10 in 2021; see `kb/03-application/owasp-top10.md`) and API7:2023 in the OWASP API Security Top 10 (`kb/03-application/api-security.md`).
 
 ## Why it matters
 - **Cloud credential theft**: from a VM, container or function, the instance metadata service returns temporary credentials for the attached role (MITRE ATT&CK T1552.005). The Capital One breach in 2019 used SSRF against IMDSv1 to obtain role credentials and read S3 data (`kb/04-cloud-infra/cloud-security.md`).
@@ -126,7 +126,7 @@ Look for user input reaching `requests.get`, `urllib.request.urlopen`, `httpx`, 
 ## References
 - OWASP SSRF Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
 - CWE-918, Server-Side Request Forgery: https://cwe.mitre.org/data/definitions/918.html
-- OWASP Top 10:2021 A10 and OWASP API Security Top 10 2023 API7: https://owasp.org/Top10/ · https://owasp.org/API-Security/
+- OWASP Top 10:2025 A01 (SSRF was its own category, A10, in 2021) and OWASP API Security Top 10 2023 API7: https://owasp.org/Top10/2025/ · https://owasp.org/API-Security/
 - PortSwigger Web Security Academy, SSRF: https://portswigger.net/web-security/ssrf
 - MITRE ATT&CK T1552.005, Unsecured Credentials: Cloud Instance Metadata API: https://attack.mitre.org/techniques/T1552/005/
 - AWS, Use the Instance Metadata Service to access instance metadata (IMDSv2): https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html

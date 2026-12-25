@@ -12,7 +12,7 @@ Ransomware is extortion: an intruder gains access, escalates, moves laterally, s
 *Described so defenders can recognise each stage; mapped to MITRE ATT&CK.*
 - **Initial access**: exposed RDP/VPN with weak or reused passwords and no MFA, exploitation of edge devices (VPN appliances, file-transfer servers; see CISA KEV), phishing with loaders, stolen credentials bought from infostealer logs.
 - **Escalation and lateral movement**: credential dumping (LSASS), Kerberoasting, abuse of AD CS and delegation (see `kb/05-identity-crypto/active-directory-security.md`), remote management tools and PsExec/WMI, LOLBins.
-- **Defense impairment** (T1562, T1490): disabling EDR, deleting Volume Shadow Copies (`vssadmin delete shadows`), stopping backup agents, wiping backup catalogs, encrypting hypervisors (ESXi) to hit every VM at once.
+- **Defense impairment** (T1685, T1490): disabling EDR, deleting Volume Shadow Copies (`vssadmin delete shadows`), stopping backup agents, wiping backup catalogs, encrypting hypervisors (ESXi) to hit every VM at once.
 - **Exfiltration** (T1567): rclone, cloud storage uploads, or archive-and-transfer before encryption.
 - **Impact** (T1486): mass file encryption, often pushed via GPO or management tools; ransom note; leak-site pressure.
 
@@ -52,4 +52,4 @@ Ransomware is extortion: an intruder gains access, escalates, moves laterally, s
 - MITRE ATT&CK T1486 Data Encrypted for Impact: https://attack.mitre.org/techniques/T1486/ · T1490 Inhibit System Recovery: https://attack.mitre.org/techniques/T1490/
 - CISA Known Exploited Vulnerabilities catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 - No More Ransom (free decryptors): https://www.nomoreransom.org
-- See also `kb/08-defensive/dfir-malware-threat-intel.md`, `kb/05-identity-crypto/active-directory-security.md`, `kb/04-cloud-infra/database-security.md`, `kb/08-defensive/endpoint-security-and-edr.md`, `kb/08-defensive/cloud-incident-response.md`, `kb/04-cloud-infra/virtualization-and-hypervisor-security.md`, `kb/02-network/edge-device-security.md`
+- See also `kb/08-defensive/dfir-malware-threat-intel.md`, `kb/05-identity-crypto/active-directory-security.md`, `kb/04-cloud-infra/database-security.md`, `kb/08-defensive/endpoint-security-and-edr.md`, `kb/08-defensive/cloud-incident-response.md`, `kb/04-cloud-infra/virtualization-and-hypervisor-security.md`, `kb/02-network/edge-device-security.md`, `kb/08-defensive/tabletop-exercises.md`

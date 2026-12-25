@@ -24,7 +24,7 @@ SaaS tenants (Microsoft 365, Google Workspace, Salesforce) follow the same princ
 | Instance metadata credential theft (T1552.005) | SSRF or code execution on a workload reads role credentials from the metadata service and uses them elsewhere | IMDSv2 required; GuardDuty-style findings for instance credentials used outside the instance; least-privilege instance roles |
 | Persistence with new credentials (T1098.001) | Attacker creates an IAM user, access key, login profile, service account key or app registration secret | Alert on `CreateUser`, `CreateAccessKey`, `CreateLoginProfile`, `iam.serviceAccountKeys.create`, new credentials on Entra app registrations; block key creation by policy (SCP, Organization Policy) |
 | Privilege escalation | `iam:PassRole` plus compute creation, policy version changes, role trust edits (`kb/04-cloud-infra/cloud-provider-baselines.md`) | Permission boundaries and SCPs; alert on policy and trust-policy changes; regular privilege path analysis |
-| Disabling logging (T1562.008) | `StopLogging`, `DeleteTrail`, `PutEventSelectors`, deleting GuardDuty detectors, changing diagnostic settings or log sinks | Organization-level trail and sinks that member accounts cannot change; deny these actions by SCP/Policy except for a break-glass role; alert on any attempt, including failures |
+| Disabling logging (T1685.002) | `StopLogging`, `DeleteTrail`, `PutEventSelectors`, deleting GuardDuty detectors, changing diagnostic settings or log sinks | Organization-level trail and sinks that member accounts cannot change; deny these actions by SCP/Policy except for a break-glass role; alert on any attempt, including failures |
 | Resource hijacking (T1496) | Large or GPU instances launched in unused regions for mining | Deny unused regions by SCP/Organization Policy; quotas; billing anomaly alerts; alert on instance launches in new regions |
 | Exfiltration to an attacker account (T1537) | Snapshots or images shared with an external account (`ModifySnapshotAttribute`), bucket policies opened, data copied out | Block public and cross-organization sharing by policy; alert on sharing changes and unusual egress; data events on sensitive buckets |
 | Storage ransom and destruction (T1485, T1486) | Objects deleted or overwritten, backups removed, or objects re-encrypted with a customer-supplied key the victim does not hold | Object lock and versioning on critical buckets, backups in a separate account (`kb/08-defensive/ransomware-resilience.md`); restrict or block SSE-C where not needed; alert on mass deletes and encryption changes |
@@ -116,7 +116,7 @@ assert len(triage(sample["Records"])) == 2
 - Microsoft incident response playbooks: https://learn.microsoft.com/en-us/security/operations/incident-response-playbooks
 - Google Cloud Audit Logs overview: https://cloud.google.com/logging/docs/audit
 - MITRE ATT&CK Cloud matrix (IaaS, Identity Provider, SaaS): https://attack.mitre.org/matrices/enterprise/cloud/
-- MITRE ATT&CK T1562.008, Impair Defenses: Disable or Modify Cloud Logs: https://attack.mitre.org/techniques/T1562/008/
+- MITRE ATT&CK T1685.002, Disable or Modify Cloud Log (T1562.008 before v19): https://attack.mitre.org/techniques/T1685/002/
 - Stratus Red Team (cloud attack emulation): https://github.com/DataDog/stratus-red-team
 - CISA Untitled Goose Tool (Microsoft cloud evidence collection): https://github.com/cisagov/untitledgoosetool
 - Invictus IR Microsoft-Extractor-Suite: https://github.com/invictus-ir/Microsoft-Extractor-Suite

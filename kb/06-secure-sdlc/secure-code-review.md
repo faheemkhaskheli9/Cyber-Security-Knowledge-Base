@@ -30,7 +30,7 @@ Where it sits in the lifecycle and which gates surround it: `kb/06-secure-sdlc/s
 - Check tests: does the PR add a negative test (unauthorized user, malicious input) for the security-relevant change?
 
 ## Why it matters
-- Many high-impact bugs are invisible to scanners: missing ownership checks, business-logic flaws, wrong trust assumptions. Broken Access Control topped the OWASP Top 10 2021 data set.
+- Many high-impact bugs are invisible to scanners: missing ownership checks, business-logic flaws, wrong trust assumptions. Broken Access Control is first in both the 2021 and 2025 OWASP Top 10.
 - Review at PR time is the cheapest point to fix: the author still has context, and the flaw is not yet deployed or copied elsewhere.
 - NIST SSDF lists code review/analysis as practice PW.7; PCI DSS requires review of custom code before release.
 - Reviews spread knowledge: a reviewer who explains *why* `yaml.load` is dangerous prevents the next ten instances.

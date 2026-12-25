@@ -65,7 +65,7 @@ Data security protects the data itself, wherever it is stored or copied: knowing
 - Sanitization: review records for a sample of retired devices.
 
 ## References
-- CIS Critical Security Controls v8, Control 3 Data Protection: https://www.cisecurity.org/controls/data-protection
+- CIS Critical Security Controls v8.1, Control 3 Data Protection: https://www.cisecurity.org/controls/data-protection
 - NIST SP 1800-28, Data Confidentiality: Identifying and Protecting Assets Against Data Breaches: https://www.nccoe.nist.gov/data-confidentiality-identifying-and-protecting-assets-against-data-breaches
 - NIST SP 800-122, Guide to Protecting the Confidentiality of PII: https://csrc.nist.gov/pubs/sp/800/122/final
 - NIST SP 800-88, Guidelines for Media Sanitization: https://csrc.nist.gov/pubs/sp/800/88/r1/final
@@ -76,4 +76,4 @@ Data security protects the data itself, wherever it is stored or copied: knowing
 - Google Cloud Sensitive Data Protection: https://cloud.google.com/sensitive-data-protection/docs
 - Mandiant, UNC5537 targets Snowflake customer instances for data theft and extortion (June 2024): https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion
 - MITRE ATT&CK Exfiltration tactic (TA0010), T1530 (Data from Cloud Storage): https://attack.mitre.org/tactics/TA0010/
-- See also `kb/09-governance/grc-compliance-privacy.md`, `kb/04-cloud-infra/database-security.md`, `kb/08-defensive/insider-threat.md`, `kb/01-foundations/zero-trust-architecture.md`
+- See also `kb/09-governance/grc-compliance-privacy.md`, `kb/04-cloud-infra/database-security.md`, `kb/08-defensive/insider-threat.md`, `kb/01-foundations/zero-trust-architecture.md`, `kb/09-governance/privacy-engineering.md`

@@ -16,8 +16,10 @@ Shared models for describing how attacks unfold (kill chains, ATT&CK), analyzing
 | TA0002 | Execution | TA0011 | Command and Control (C2) |
 | TA0003 | Persistence | TA0010 | Exfiltration |
 | TA0004 | Privilege Escalation | TA0040 | Impact |
-| TA0005 | Defense Evasion | | |
+| TA0005 | Stealth | TA0112 | Defense Impairment |
 | TA0006 | Credential Access | | |
+
+Version 19 (April 2026) split the old **Defense Evasion** tactic in two: *Stealth* (hiding, keeps TA0005) and *Defense Impairment* (breaking security tools and logs, TA0112). Technique `T1562 Impair Defenses` was revoked; its content now sits in `T1685` (Disable or Modify Tools), `T1686` (system firewall), `T1688` (Safe Mode Boot) and neighbors. Rules, Navigator layers and reports tagged with the old IDs need remapping. Version 20 followed in October 2026, so record the ATT&CK version with every mapping.
 
 ### Analysis models
 - **Diamond Model**: adversary, capability, infrastructure, victim. Pivot between vertices (e.g., from a C2 IP to other victims using the same infrastructure) to cluster intrusions.
@@ -26,7 +28,7 @@ Shared models for describing how attacks unfold (kill chains, ATT&CK), analyzing
 ### Defensive and program frameworks
 - **MITRE D3FEND**: defensive countermeasure knowledge graph, organized by tactics (Model, Harden, Detect, Isolate, Deceive, Evict, Restore) and mapped to ATT&CK techniques via digital artifacts.
 - **NIST CSF 2.0** (2024): Govern, Identify, Protect, Detect, Respond, Recover. Govern is new in 2.0 and covers strategy, roles, policy and supply-chain risk. Use Profiles (current vs target) and Tiers.
-- **CIS Controls v8/v8.1**: 18 prioritized controls (asset inventory, software inventory, data protection, secure configuration, account and access management, vulnerability management, audit logs, ... penetration testing) split into Implementation Groups IG1 (essential cyber hygiene) → IG2 → IG3.
+- **CIS Controls v8.1** (June 2024): 18 prioritized controls with 153 safeguards (asset inventory, software inventory, data protection, secure configuration, account and access management, vulnerability management, audit logs, ... penetration testing) split into Implementation Groups IG1 (essential cyber hygiene) → IG2 → IG3.
 
 ### Vulnerability identifiers
 - **CVE / CWE / CVSS / EPSS / KEV**: identifier, weakness class, severity, exploit probability, known-exploited list (prioritize KEV).
@@ -43,7 +45,7 @@ Frameworks give a common language between red, blue, engineering and leadership.
 | Cluster and attribute intrusions, pivot on CTI | Diamond Model |
 | Decide which indicators are worth detecting | Pyramid of Pain |
 | Structure a whole security program, report to the board | NIST CSF 2.0 |
-| Concrete prioritized to-do list for a small/medium org | CIS Controls v8 (start with IG1) |
+| Concrete prioritized to-do list for a small/medium org | CIS Controls v8.1 (start with IG1) |
 | Prioritize patching | KEV first, then EPSS + CVSS + asset criticality |
 
 ## Attacks
@@ -72,6 +74,7 @@ Common failure modes when using frameworks:
 - A CSF 2.0 profile and CIS Controls self-assessment (e.g., CIS CSAT) exist with owners and dates.
 
 ## References
+- ATT&CK version history and the v19 tactic split: https://attack.mitre.org/resources/updates/ · https://attack.mitre.org/resources/updates/updates-april-2026/
 - MITRE ATT&CK: https://attack.mitre.org
 - MITRE D3FEND: https://d3fend.mitre.org
 - Lockheed Martin Cyber Kill Chain: https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html

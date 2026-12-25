@@ -9,6 +9,7 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **Account pre-hijacking** – attacker registers or links an account with the victim's identifier before the victim signs up, then keeps access once the victim uses it; prevented by verifying the identifier before the account is usable.
 - **ACL** – Access Control List; per-object list of who may do what.
 - **AD / AD CS** – Active Directory / AD Certificate Services (common privilege-escalation target).
+- **Admission control** – Kubernetes step that validates or changes an object before it is stored; used to enforce policy.
 - **AEAD** – Authenticated Encryption with Associated Data (AES-GCM, ChaCha20-Poly1305).
 - **AES** – Advanced Encryption Standard; symmetric block cipher.
 - **Application control** – only approved executables, scripts and drivers may run (App Control for Business/WDAC, AppLocker, Santa, fapolicyd).
@@ -50,8 +51,10 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **Consent phishing** – tricking a user into granting a malicious OAuth app access; survives password resets.
 - **Content script** – browser extension script injected into web pages; shares the page DOM, so it must treat page data and messages as untrusted.
 - **CORS** – Cross-Origin Resource Sharing.
+- **CRA** – EU Cyber Resilience Act; security rules for products with digital elements.
 - **CRL / OCSP** – Certificate Revocation List / Online Certificate Status Protocol.
 - **CSAF** – Common Security Advisory Framework (OASIS); machine-readable JSON security advisories, including a VEX profile.
+- **CSMS** – Cybersecurity Management System; required of vehicle makers by UN R155.
 - **CSP** – Content Security Policy (browser); also Cloud Service Provider.
 - **CSPM** – Cloud Security Posture Management.
 - **CSRF** – Cross-Site Request Forgery.
@@ -71,11 +74,14 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **DAST / SAST / IAST / SCA** – dynamic / static / interactive app testing / software composition analysis.
 - **DCSync** – abusing AD replication rights to pull password hashes (incl. krbtgt) from a domain controller.
 - **DDoS** – Distributed Denial of Service.
+- **Deepfake** – synthetic audio, image or video that imitates a real person.
 - **Denial of wallet** – abusing auto-scaling (serverless, cloud) to run up the victim's bill instead of taking the service down.
+- **Detection-as-code** – detection rules kept in version control with review, tests and automated deployment.
 - **Device code phishing** – attacker starts an OAuth device authorization flow (RFC 8628) and lures the victim into entering the code, receiving the victim's tokens.
 - **Decompression bomb** – small archive or image that expands to huge size or pixel count to exhaust disk, memory or CPU.
 - **DEP / NX** – Data Execution Prevention / No-eXecute bit.
 - **DFIR** – Digital Forensics and Incident Response.
+- **Differential privacy** – adding calibrated noise so that a published statistic reveals little about any one person.
 - **DKIM / SPF / DMARC** – email authentication standards (RFC 6376, RFC 7208, RFC 9989; RFC 9989 obsoletes RFC 7489).
 - **DLP** – Data Loss Prevention; detects and blocks sensitive data leaving via endpoint, email, web and cloud channels.
 - **DMARC alignment** – the domain that passed SPF/DKIM must match the visible From: domain (relaxed or strict).
@@ -83,6 +89,7 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **DNS rebinding** – a hostname resolves to a public IP when checked and an internal IP when used, bypassing SSRF and same-origin checks; prevented by connecting to the checked IP or enforcing policy at an egress proxy.
 - **DNSSEC** – signed DNS records.
 - **DoH / DoT** – DNS over HTTPS / TLS.
+- **DORA** – EU Digital Operational Resilience Act for financial entities and their ICT suppliers.
 - **Double extortion** – ransomware that steals data before encrypting it and threatens to leak it if not paid.
 - **DPA / DPIA** – Data Processing Agreement / Data Protection Impact Assessment.
 - **DPoP** – Demonstrating Proof of Possession (RFC 9449); binds OAuth tokens to a client-held key so a stolen token cannot be replayed alone.
@@ -95,6 +102,7 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **Egress proxy** – outbound proxy that enforces which destinations servers may reach (for example blocking internal and metadata ranges for URL fetchers).
 - **EPSS** – Exploit Prediction Scoring System (probability of exploitation in 30 days).
 - **ESXi lockdown mode** – VMware host setting that forces management through vCenter and blocks direct host logins except listed exception users.
+- **Evil twin** – rogue Wi-Fi access point that imitates a trusted network name.
 - **execInstalledOnly** – ESXi setting that lets only binaries from installed, signed VIBs run, blocking dropped ransomware and tools.
 - **Exfiltration** – unauthorized data transfer out of an environment.
 
@@ -127,6 +135,7 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **IMDS / IMDSv2** – cloud instance metadata service; IMDSv2 (AWS) adds session tokens that block most SSRF credential theft.
 - **Immutable backup** – backup copy that storage-level object lock or WORM media prevents anyone, including admins, from deleting or changing before its retention ends.
 - **Infostealer** – malware that harvests saved passwords, browser cookies and tokens for resale; a major source of credential stuffing lists and session hijacking.
+- **Inject** – new piece of information given to players during a tabletop exercise.
 - **Insecure deserialization** – rebuilding objects from untrusted bytes with a format that chooses which types to instantiate (CWE-502), often leading to RCE through gadget chains.
 - **Insider threat** – risk that someone with authorized access (employee, contractor, vendor) harms the organization, maliciously, negligently or by mistake.
 - **IOC / IOA** – Indicator of Compromise / Attack.
@@ -153,6 +162,7 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **Log injection** – user input with CR/LF or forged fields that writes fake log entries; prevented by structured logging and encoding.
 - **Managed identity** – Azure-managed identity for a resource; no secret to store or rotate.
 - **Manifest V3 (MV3)** – current Chrome/Edge extension platform; disallows remotely hosted code and runs background logic in a service worker.
+- **MCP** – Model Context Protocol; standard way to connect AI applications to tools and data.
 - **Measured boot** – each boot stage records a hash of the next in TPM PCRs so the boot chain can be attested or bound to disk-encryption keys.
 - **Memory safety roadmap** – a software producer's published plan to move products to memory-safe languages and reduce risk in remaining C/C++ (CISA Secure by Design).
 - **MFA** – Multi-Factor Authentication.
@@ -165,12 +175,16 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **Native messaging** – browser extension API for exchanging messages with a registered local program; the host must validate input and allowed extension IDs.
 - **NDR** – Network Detection and Response.
 - **NGFW** – Next-Generation Firewall.
+- **NIS2** – EU directive on risk management and incident reporting for essential and important entities.
 - **NIST CSF / SP 800-53** – NIST Cybersecurity Framework / control catalog.
 - **NTLM relay** – forwarding captured NTLM authentication to another service; blocked by signing, channel binding and EPA.
 
 ## O–P
 - **OAST** – Out-of-band Application Security Testing; detecting blind SSRF and injection through DNS/HTTP callbacks to a tester-controlled host (Burp Collaborator, interactsh).
 - **OAuth 2.0 / OIDC** – delegated authorization / identity layer on top.
+- **OCSF** – Open Cybersecurity Schema Framework; common event format for security logs.
+- **Oracle manipulation** – distorting the price or data source that a smart contract trusts.
+- **Order of volatility** – sequence for collecting evidence, starting with data that disappears first, such as memory.
 - **OSINT** – Open-Source Intelligence.
 - **OT / ICS / SCADA** – Operational Technology / Industrial Control Systems.
 - **OWASP** – Open Worldwide Application Security Project.
@@ -190,8 +204,10 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **PQC** – Post-Quantum Cryptography (ML-KEM, ML-DSA, SLH-DSA).
 - **Privilege escalation** – gaining higher rights than granted.
 - **Prototype pollution** – injecting __proto__ / constructor.prototype keys to alter properties of all JavaScript objects.
+- **Pseudonymization** – replacing direct identifiers with a token; the data stays personal data while a key can link it back.
 - **PSIRT** – Product Security Incident Response Team; receives, fixes and discloses vulnerabilities in products an organization ships.
-- **Purple team** – red and blue teams working together to improve detection.
+- **Purdue model** – reference levels that separate industrial control networks from business IT.
+- **Purple team** – red and blue teams working together to improve detection. See `kb/07-offensive/purple-teaming.md`.
 
 ## Q–R
 - **Quishing** – QR-code phishing; hides the URL from link scanners and moves the victim to a phone.
@@ -201,15 +217,19 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **RCP** – AWS Resource Control Policy; org-level cap on permissions allowed on resources.
 - **Red / Blue team** – adversary emulation / defenders.
 - **ReDoS** – Regular-expression Denial of Service via catastrophic backtracking.
+- **Reentrancy** – an external call re-enters a contract before its state is updated.
 - **Residential proxy** – proxy network that routes traffic through consumer IP addresses, used by credential-stuffing bots to evade IP reputation and rate limits.
 - **RLS** – Row-Level Security; database policies that filter which rows a role can read or change (e.g. per tenant).
 - **RPO / RTO** – Recovery Point / Recovery Time Objective.
 - **RSA** – public-key algorithm (≥ 3072-bit for new keys).
 
 ## S
+- **Safe harbor** – promise not to pursue good-faith research that stays within a disclosure policy.
 - **SAML assertion / ACS** – signed XML statement from an IdP about a user / the SP endpoint (Assertion Consumer Service) that receives and validates it.
 - **SASE / SSE** – Secure Access Service Edge / Security Service Edge.
+- **SecOC** – Secure Onboard Communication; authenticates messages on in-vehicle networks.
 - **Secure Boot (UEFI)** – firmware verifies boot components against allowed (`db`) and revoked (`dbx`) signatures; keys are PK and KEK.
+- **security.txt** – file at `/.well-known/security.txt` with the security contact of a site (RFC 9116).
 - **Separation of duties** – no single person can complete a sensitive action (payment, production change, backup deletion) alone.
 - **SBOM** – Software Bill of Materials (SPDX, CycloneDX).
 - **SCIM** – System for Cross-domain Identity Management; standard API for provisioning and deprovisioning users in SaaS apps (RFC 7643, 7644).
@@ -229,18 +249,23 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **SSPM** – SaaS Security Posture Management; continuous checks of SaaS tenant settings, users and integrations.
 - **SSTI** – Server-Side Template Injection; user input rendered as a template, often leading to RCE.
 - **STRIDE** – Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege.
+- **Subdomain takeover** – a DNS record still points to a released cloud resource, which someone else then claims.
 - **Synced vs device-bound passkey** – passkey copied across a user's devices by a passkey provider (Backup Eligible flag set; NIST AAL2) / passkey whose private key never leaves one hardware authenticator (can meet AAL3).
 
 ## T–Z
+- **Tabletop exercise** – discussion-based rehearsal of an incident with the people who would decide.
 - **Tamper protection** – endpoint agent setting that stops local admins and malware from disabling protection or changing its configuration.
 - **TDE** – Transparent Data Encryption; database encrypts its files at rest; does not protect against SQL access.
 - **Thread hijacking** – replying inside a real email conversation from a compromised mailbox to borrow its trust.
+- **TLPT** – Threat-Led Penetration Testing, required for selected financial entities under DORA.
 - **TLS** – Transport Layer Security (use 1.2+; prefer 1.3).
 - **TLS-RPT** – daily reports from senders about TLS delivery failures to your domain (RFC 8460).
 - **TOCTOU** – Time-of-Check to Time-of-Use race (CWE-367); state changes between a check and the action that relies on it.
 - **Tokenization** – replacing a sensitive value (card number) with a meaningless token; the mapping is kept in a separately secured vault.
+- **Tool poisoning** – hidden instructions in a tool description or result that steer an AI agent.
 - **TOTP / HOTP** – time / counter-based one-time passwords.
 - **TPM** – Trusted Platform Module.
+- **Trusted Types** – browser feature that blocks plain strings in dangerous DOM sinks such as `innerHTML`.
 - **TTP** – Tactics, Techniques, and Procedures.
 - **UAF** – Use After Free (CWE-416); memory used after it is freed, often exploitable for code execution.
 - **UEBA** – User and Entity Behavior Analytics.

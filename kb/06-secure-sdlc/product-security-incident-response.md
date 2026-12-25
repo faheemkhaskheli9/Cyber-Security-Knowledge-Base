@@ -138,4 +138,4 @@ assert "Expires is in the past" in check_security_txt(sample, datetime(2027, 7, 
 - GitHub Docs, repository security advisories and private vulnerability reporting: https://docs.github.com/en/code-security/security-advisories
 - Google Project Zero, Vulnerability Disclosure Policy (Project Zero blog); CERT/CC Vulnerability Disclosure Policy
 - disclose.io: https://disclose.io · OSV: https://osv.dev
-- See also `kb/07-offensive/red-team-and-bug-bounty.md`, `kb/09-governance/vulnerability-management.md`, `kb/06-secure-sdlc/secure-sdlc-and-supply-chain.md`, `kb/09-governance/grc-compliance-privacy.md`, `templates/SECURITY.md`
+- See also `kb/07-offensive/red-team-and-bug-bounty.md`, `kb/09-governance/vulnerability-management.md`, `kb/06-secure-sdlc/secure-sdlc-and-supply-chain.md`, `kb/09-governance/grc-compliance-privacy.md`, `templates/SECURITY.md`, `kb/07-offensive/vulnerability-disclosure.md`

@@ -76,7 +76,7 @@ Securing the software-as-a-service applications an organization subscribes to: p
 - GitHub Docs, Setting a personal access token policy for your organization: https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization
 - CIS Benchmarks (Microsoft 365, Google Workspace): https://www.cisecurity.org/cis-benchmarks
 - Mandiant, UNC5537 targets Snowflake customer instances (2024): https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion
-- Microsoft Security Response Center, Midnight Blizzard nation-state attack (2024): https://msrc.microsoft.com/blog/2024/01/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard/
+- Microsoft Security, Midnight Blizzard: guidance for responders on nation-state attack (January 2024): https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/
 - GitHub Blog, Security alert: Attack campaign involving stolen OAuth user tokens issued to two third-party integrators (April 2022): https://github.blog/2022-04-15-security-alert-stolen-oauth-user-tokens/
 - MITRE ATT&CK T1528 (Steal Application Access Token), T1550.001 (Application Access Token), T1078.004 (Cloud Accounts)
 - See also `kb/05-identity-crypto/identity-access.md`, `kb/04-cloud-infra/cloud-security.md`, `kb/02-network/email-security.md`, `kb/09-governance/grc-compliance-privacy.md`, `kb/05-identity-crypto/saml-security.md`, `kb/03-application/browser-extension-security.md`, `kb/08-defensive/cloud-incident-response.md`, `kb/05-identity-crypto/account-takeover-and-credential-stuffing.md`
