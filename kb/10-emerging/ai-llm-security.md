@@ -9,7 +9,7 @@ Key idea: an LLM cannot reliably separate instructions from data. Anything it re
 - Agents now hold credentials and can send email, run code, merge PRs and call APIs, so a single injected instruction can become a real action.
 - RAG and tool use pull untrusted content (web pages, emails, tickets, docs) straight into the model's context.
 - Model files are executable supply-chain artifacts (`pickle` runs code on load).
-- Regulation is arriving: EU AI Act obligations phase in from 2025 (see `kb/09-governance/grc-compliance-privacy.md`).
+- Regulation is arriving: EU AI Act obligations phase in from 2025, with most high-risk duties now due in December 2027 and August 2028 (see `kb/09-governance/grc-compliance-privacy.md`).
 - **Lethal trifecta**: an agent with access to private data + exposure to untrusted content + an outbound channel can be made to exfiltrate data. Remove at least one leg.
 
 ## Attacks

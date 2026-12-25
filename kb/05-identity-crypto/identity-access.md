@@ -6,13 +6,13 @@ IAM covers who a user or workload is (**authentication**, AuthN: something you k
 ## Why it matters
 - Valid accounts and stolen credentials are among the most common initial access vectors in breach reports (MITRE ATT&CK T1078).
 - Identity is the perimeter for SaaS and cloud: one phished admin session can expose the whole tenant.
-- Broken access control is OWASP Top 10 A01 (2021).
+- Broken access control is A01, the first entry, in both the 2021 and 2025 OWASP Top 10.
 
 ## Attacks
 For authorized testing only; each is paired with its defense.
 - **Credential stuffing** (breached password reuse) → MFA, breached-password checks, bot detection, rate limiting. In depth: `kb/05-identity-crypto/account-takeover-and-credential-stuffing.md`.
 - **Password spraying** (one common password across many accounts) → banned-password lists, smart lockout, alert on many failed users from one source.
-- **Phishing / AitM phishing kits** (e.g., Evilginx proxies the real login and steals the session cookie, bypassing OTP and push) → phishing-resistant MFA (FIDO2/passkeys are origin-bound), token binding, conditional access requiring compliant devices.
+- **Phishing / AitM phishing kits** (e.g., Evilginx proxies the real login and steals the session cookie, bypassing OTP and push) → phishing-resistant MFA (FIDO2/passkeys are origin-bound), device-bound sessions (DBSC, DPoP), conditional access requiring compliant devices.
 - **MFA fatigue / push bombing** → number matching, rate-limit prompts, alert on repeated denials, user reporting.
 - **SIM swap** against SMS OTP → move off SMS.
 - **Session hijack / token theft** (infostealer cookies, refresh tokens, OAuth consent phishing) → short token lifetimes, continuous access evaluation, device-bound tokens, admin consent for OAuth apps, revoke sessions on incident.
@@ -54,8 +54,8 @@ Prefer phishing-resistant MFA (FIDO2/WebAuthn passkeys) over SMS/TOTP. Secure re
 - Leaver: disable within hours, revoke sessions and tokens, rotate shared secrets they knew, transfer ownership.
 - Quarterly access reviews (monthly for privileged), disable stale accounts (e.g., 90 days inactive), inventory service accounts with owners.
 
-### Passwords (NIST SP 800-63B)
-- Length > complexity: minimum 8 (15 recommended when password is the only factor), allow at least 64 characters and all printable/Unicode characters, allow paste and password managers.
+### Passwords (NIST SP 800-63B-4)
+- Length > complexity: minimum 15 characters when the password is the only factor, minimum 8 when it is always used together with a second factor, allow at least 64 characters and all printable/Unicode characters, allow paste and password managers.
 - Check against breached lists (HIBP k-anonymity) and context words; no composition rules, no periodic forced rotation (change on evidence of compromise); no security questions.
 - Rate-limit failed attempts.
 - Storage: hash with Argon2id (or bcrypt/scrypt), unique salts, never reversible encryption. See `kb/05-identity-crypto/cryptography.md`.
@@ -83,7 +83,7 @@ Prefer phishing-resistant MFA (FIDO2/WebAuthn passkeys) over SMS/TOTP. Secure re
 - NIST SP 800-63B (Digital Identity Guidelines, Authentication): https://pages.nist.gov/800-63-4/
 - NIST SP 800-207 (Zero Trust Architecture)
 - OWASP Authentication, Session Management, Authorization and Multifactor Authentication Cheat Sheets: https://cheatsheetseries.owasp.org/
-- OWASP ASVS (V2 Authentication, V3 Session, V4 Access Control)
+- OWASP ASVS 5.0 (V6 Authentication, V7 Session Management, V8 Authorization, V10 OAuth and OIDC): https://github.com/OWASP/ASVS
 - CISA "Implementing Phishing-Resistant MFA" fact sheet
 - FIDO Alliance passkeys: https://fidoalliance.org/passkeys/
 - MITRE ATT&CK T1078 (Valid Accounts), T1558 (Steal or Forge Kerberos Tickets): https://attack.mitre.org

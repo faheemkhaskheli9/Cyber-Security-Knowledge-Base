@@ -67,7 +67,7 @@ Report with explicit denominators: share of discovered assets with an owner, unk
 - CISA BOD 23-01, Improving Asset Visibility and Vulnerability Detection on Federal Networks: https://www.cisa.gov/news-events/directives/bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks
 - CISA Known Exploited Vulnerabilities Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 - CISA Cyber Hygiene Services (free external vulnerability scanning for eligible organizations): https://www.cisa.gov/cyber-hygiene-services
-- CIS Critical Security Controls v8, Controls 1 and 2: https://www.cisecurity.org/controls
+- CIS Critical Security Controls v8.1, Controls 1 and 2: https://www.cisecurity.org/controls
 - NIST Cybersecurity Framework 2.0 (ID.AM asset management): https://www.nist.gov/cyberframework
 - MITRE ATT&CK Reconnaissance (TA0043), incl. T1595 Active Scanning and T1596 Search Open Technical Databases: https://attack.mitre.org/tactics/TA0043/
 - RFC 9162, Certificate Transparency Version 2.0: https://www.rfc-editor.org/rfc/rfc9162

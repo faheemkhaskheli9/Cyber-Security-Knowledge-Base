@@ -79,30 +79,32 @@
     {
      "section": "Why it matters",
      "anchor": "why-it-matters",
-     "line": 34
+     "line": 36
     },
     {
      "section": "Attacks",
      "anchor": "attacks",
-     "line": 49
+     "line": 51
     },
     {
      "section": "Defenses",
      "anchor": "defenses",
-     "line": 58
+     "line": 60
     },
     {
      "section": "How to verify",
      "anchor": "how-to-verify",
-     "line": 67
+     "line": 69
     },
     {
      "section": "References",
      "anchor": "references",
-     "line": 74
+     "line": 76
     }
    ],
    "sources": [
+    "https://attack.mitre.org/resources/updates/",
+    "https://attack.mitre.org/resources/updates/updates-april-2026/",
     "https://attack.mitre.org",
     "https://d3fend.mitre.org",
     "https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html",
@@ -114,7 +116,7 @@
     "https://www.cve.org",
     "https://cwe.mitre.org"
    ],
-   "sha256": "f1bda3595120d720da91b9fbdba66ad316592eea719efcb46901e19b4cfd09d8"
+   "sha256": "891d7b89db59c468b76da95d4400d0d1e1afad64ac90e6f0df60409f1b7cec0e"
   },
   {
    "topic": "threat-modeling",
@@ -168,7 +170,7 @@
     "https://github.com/OWASP/pytm",
     "https://linddun.org"
    ],
-   "sha256": "3331fbe3688a16a0e4fdbb7b3aa0bff2ada36e97cc3e6ad9e162c7b31a2376dd"
+   "sha256": "e5eb9be2ff8a67f37e3f894226411e5205a5da490d4f08329ad59df53e00199e"
   },
   {
    "topic": "zero-trust-architecture",
@@ -353,7 +355,7 @@
     "https://www.rfc-editor.org/rfc/rfc9991",
     "https://www.rfc-editor.org/rfc/rfc7489"
    ],
-   "sha256": "73ba280a8bcc63f61e0299345984c02932fe91ba1a4f2fee0ead7ef92dce7f82"
+   "sha256": "36f447342964b7f88c15b8399ffc35f4116f0dfbb7e68b486af50cb01a77cf84"
   },
   {
    "topic": "network-security",
@@ -414,7 +416,7 @@
     "https://zeek.org",
     "https://nmap.org/book/man.html"
    ],
-   "sha256": "9e5228812dfe0f16f7166db48a3ff9b4ebcf3e5c1d411d9d3afacacb2c5549fe"
+   "sha256": "7f2e47bf12e91c589e799133ec5d9542ff56be5b2d8bf39e563f0032d9758a0c"
   },
   {
    "topic": "wireless-dns-ddos",
@@ -575,7 +577,7 @@
    "sources": [
     "https://xsleaks.dev"
    ],
-   "sha256": "41ae157d22f0b455a51f7e488a7f88ad3495a3b75e9ac42663c42326015356a4"
+   "sha256": "4efc88725e02304baeb55e93234df97d1ba2b3f25ece3b2cbd929f52747e79a7"
   },
   {
    "topic": "browser-extension-security",
@@ -963,7 +965,7 @@
    "sources": [
     "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
     "https://cwe.mitre.org/data/definitions/502.html",
-    "https://owasp.org/Top10/A08_2021-Software_and_Data_Integrity_Failures/",
+    "https://owasp.org/Top10/2025/",
     "https://docs.oracle.com/en/java/javase/21/core/java-serialization-filters.html",
     "https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide",
     "https://www.microsoft.com/en-us/security/blog/2025/02/06/code-injection-attacks-using-publicly-disclosed-asp-net-machine-keys/",
@@ -974,7 +976,7 @@
     "https://github.com/frohoff/ysoserial",
     "https://huggingface.co/docs/safetensors/index"
    ],
-   "sha256": "d9918730b750bc1683c77b7a6334d40687fb539c7d28809afd45a0f7cd865a42"
+   "sha256": "ed5525cccb56f6955c4336c7c387e872cebcfc9457c9e7fd6381304042dd49bb"
   },
   {
    "topic": "mobile-and-client",
@@ -1050,26 +1052,31 @@
    "topic": "owasp-top10",
    "path": "kb/03-application/owasp-top10.md",
    "category": "03-application",
-   "title": "OWASP Top 10 (2021) – Web Application Risks",
+   "title": "OWASP Top 10 (2025) – Web Application Risks",
    "summary": "The OWASP Top 10 is a consensus awareness list of the most critical web application security risks, built from contributed vulnerability data and a community survey.",
    "covers": [
-    "A01 Broken Access Control",
+    "A01 Broken Access Control (includes SSRF)",
     "Path traversal",
-    "A02 Cryptographic Failures",
-    "A03 Injection",
+    "SSRF",
+    "A02 Security Misconfiguration",
+    "XXE",
+    "A03 Software Supply Chain Failures",
+    "A04 Cryptographic Failures",
+    "A05 Injection",
     "SQLi",
     "NoSQLi",
     "OS command injection",
     "XSS",
-    "A04 Insecure Design",
-    "A05 Security Misconfiguration",
-    "XXE",
-    "A06 Vulnerable & Outdated Components",
-    "A07 Identification & Authentication Failures",
-    "A08 Software & Data Integrity Failures",
+    "A06 Insecure Design",
+    "A07 Authentication Failures",
+    "A08 Software or Data Integrity Failures",
     "Insecure deserialization",
-    "A09 Logging & Monitoring Failures",
-    "A10 SSRF"
+    "A09 Security Logging and Alerting Failures",
+    "A10 Mishandling of Exceptional Conditions",
+    "Failing open",
+    "Partial transactions",
+    "Information leaks",
+    "Resource exhaustion"
    ],
    "sections": [
     {
@@ -1090,27 +1097,28 @@
     {
      "section": "Defenses",
      "anchor": "defenses",
-     "line": 69
+     "line": 75
     },
     {
      "section": "How to verify",
      "anchor": "how-to-verify",
-     "line": 176
+     "line": 199
     },
     {
      "section": "References",
      "anchor": "references",
-     "line": 192
+     "line": 215
     }
    ],
    "sources": [
-    "https://owasp.org/Top10/",
+    "https://owasp.org/Top10/2025/",
+    "https://owasp.org/Top10/2025/0x00_2025-Introduction/",
     "https://cheatsheetseries.owasp.org/",
-    "https://owasp.org/www-project-application-security-verification-standard/",
+    "https://github.com/OWASP/ASVS",
     "https://owasp.org/www-project-web-security-testing-guide/",
     "https://cwe.mitre.org/top25/"
    ],
-   "sha256": "13bcc7bc3584624c8b7d0be11ebd756748113c843302151bf7f75b305c1f5fac"
+   "sha256": "f9fb4aa82879fa2f5d681ce1e6e1b95d50a29bb7063f6e2103e11ef86cee9ef7"
   },
   {
    "topic": "server-side-request-forgery",
@@ -1165,7 +1173,7 @@
    "sources": [
     "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
     "https://cwe.mitre.org/data/definitions/918.html",
-    "https://owasp.org/Top10/",
+    "https://owasp.org/Top10/2025/",
     "https://owasp.org/API-Security/",
     "https://portswigger.net/web-security/ssrf",
     "https://attack.mitre.org/techniques/T1552/005/",
@@ -1173,7 +1181,7 @@
     "https://github.com/stripe/smokescreen",
     "https://docs.python.org/3/library/ipaddress.html"
    ],
-   "sha256": "6796318b113e7d2f428cc04c79cd6609f3b4a3cc63eb00ff99fda380a08d9e59"
+   "sha256": "d08988ecf6235c73d78080e393bd28c7a09333cfd56b4197ca5e9591a89d29f3"
   },
   {
    "topic": "websocket-security",
@@ -1652,10 +1660,10 @@
     "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization",
     "https://www.cisecurity.org/cis-benchmarks",
     "https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion",
-    "https://msrc.microsoft.com/blog/2024/01/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard/",
+    "https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/",
     "https://github.blog/2022-04-15-security-alert-stolen-oauth-user-tokens/"
    ],
-   "sha256": "88ea17e11f73cbf059138fe27c44f622db4215e8dd575f53494ec4df4212e645"
+   "sha256": "455b087ce41b28ccafb66cbd9f0f0bb2093e3e38e9d218081c1c198db5769fab"
   },
   {
    "topic": "serverless-security",
@@ -1958,7 +1966,7 @@
     "https://doc.libsodium.org",
     "https://developers.google.com/tink"
    ],
-   "sha256": "c823afb4a09e2b4ed1c57631dba61fa15200b379b3cae3a8364c647512e607df"
+   "sha256": "c945e275bcba490b8d8d01eb2c94c0d7767f330fca62b97e19f6952f6534a6f5"
   },
   {
    "topic": "identity-access",
@@ -2011,10 +2019,11 @@
    "sources": [
     "https://pages.nist.gov/800-63-4/",
     "https://cheatsheetseries.owasp.org/",
+    "https://github.com/OWASP/ASVS",
     "https://fidoalliance.org/passkeys/",
     "https://attack.mitre.org"
    ],
-   "sha256": "22494a9a7fbf8f6c53e9abd1b726cc2c5aed16d9caecf43dd39ffd073e9fe43b"
+   "sha256": "397b9fd64dfe9fb22c38a2a879235a9ca492e3f69a41f185a4b986b3bfcd9be8"
   },
   {
    "topic": "oauth-oidc-security",
@@ -2194,13 +2203,15 @@
     }
    ],
    "sources": [
+    "https://www.sectigo.com/blog/200-day-certificate-expiration-begins",
+    "https://letsencrypt.org/2024/12/05/ending-ocsp",
     "https://ssl-config.mozilla.org/",
     "https://csrc.nist.gov/pubs/sp/800/52/r2/final",
     "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
     "https://cabforum.org/working-groups/server/baseline-requirements/requirements/",
     "https://posts.specterops.io/certified-pre-owned-d95910965cd2"
    ],
-   "sha256": "fe3b284b562580dfd32e32f184b5e65ce5728f368ad0a34956a46faaf813f055"
+   "sha256": "8b10bcb8d2f29ed5af48d931eaac4fada70d6455a059892618c85ecfb13047ad"
   },
   {
    "topic": "saml-security",
@@ -2577,7 +2588,7 @@
     "https://codeql.github.com/docs/",
     "https://csrc.nist.gov/pubs/sp/800/218/final"
    ],
-   "sha256": "c2d6c118ac5e58b6331689921349c0ca65861e772df95793cef7dfece4e1061c"
+   "sha256": "376b0abc210c1dd0b49b705b375ff87a4495c09410a6c7fab6384f83a8ceafe7"
   },
   {
    "topic": "secure-sdlc-and-supply-chain",
@@ -2690,11 +2701,11 @@
    "sources": [
     "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
     "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html",
-    "https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/",
-    "https://owasp.org/www-project-application-security-verification-standard/",
+    "https://owasp.org/Top10/2025/",
+    "https://github.com/OWASP/ASVS",
     "https://csrc.nist.gov/pubs/sp/800/92/final"
    ],
-   "sha256": "56401c95ba633538505d235dc8299b08767a87c2f1dd05b7177320c7ce1bf640"
+   "sha256": "299e0647835e1ab0cadf8dc903f5261b1fedd269cb16adb734da014b7b6403e8"
   },
   {
    "topic": "pentest-methodology",
@@ -2751,7 +2762,7 @@
     "https://attack.mitre.org",
     "https://www.first.org/cvss/"
    ],
-   "sha256": "7a98d0b238b4bead32f1ee0b70218fdd1021528cf4973426216dda9b3af47419"
+   "sha256": "89a8158aca889c93564c54755762eef1a5d1eee07d97413d77f29a69e496a424"
   },
   {
    "topic": "red-team-and-bug-bounty",
@@ -2812,7 +2823,7 @@
     "Instance metadata credential theft (T1552.005)",
     "Persistence with new credentials (T1098.001)",
     "Privilege escalation",
-    "Disabling logging (T1562.008)",
+    "Disabling logging (T1685.002)",
     "Resource hijacking (T1496)",
     "Exfiltration to an attacker account (T1537)",
     "Storage ransom and destruction (T1485, T1486)",
@@ -2858,12 +2869,12 @@
     "https://learn.microsoft.com/en-us/security/operations/incident-response-playbooks",
     "https://cloud.google.com/logging/docs/audit",
     "https://attack.mitre.org/matrices/enterprise/cloud/",
-    "https://attack.mitre.org/techniques/T1562/008/",
+    "https://attack.mitre.org/techniques/T1685/002/",
     "https://github.com/DataDog/stratus-red-team",
     "https://github.com/cisagov/untitledgoosetool",
     "https://github.com/invictus-ir/Microsoft-Extractor-Suite"
    ],
-   "sha256": "9ddbf77fdba26ad7bf3b8e86260c2e632b4d395e1739db5989aea3e9f0bed829"
+   "sha256": "5fe85aae7e1c1767ef33d277dfdc575eaa79ab645df38465d8245aa72cbc3b4f"
   },
   {
    "topic": "deception-and-honeytokens",
@@ -3036,8 +3047,8 @@
    "sources": [
     "https://csrc.nist.gov/pubs/sp/800/83/r1/final",
     "https://csrc.nist.gov/pubs/sp/800/124/r2/final",
-    "https://attack.mitre.org/techniques/T1562/001/",
-    "https://attack.mitre.org/techniques/T1562/009/",
+    "https://attack.mitre.org/techniques/T1685/",
+    "https://attack.mitre.org/techniques/T1688/",
     "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference",
     "https://learn.microsoft.com/en-us/defender-endpoint/prevent-changes-to-security-settings-with-tamper-protection",
     "https://www.loldrivers.io/",
@@ -3048,7 +3059,7 @@
     "https://www.eicar.org",
     "https://www.cisecurity.org/cis-benchmarks"
    ],
-   "sha256": "14a85f11c94cee0e19867739cd1b827dbb09078a223c90e5044d5a971b36635e"
+   "sha256": "bfad79b4af5256206e689db49d1ce828d3dd9b4398dcd4d64278559cf01b1f03"
   },
   {
    "topic": "insider-threat",
@@ -3162,7 +3173,7 @@
     "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
     "https://www.nomoreransom.org"
    ],
-   "sha256": "011e974f78177fe268f1d2e318617007d1e895112d7a4f69261fea793d66fe52"
+   "sha256": "01c49bd1a69f085cacdbbbbc1453603cd497429c65ed16804fd710cce00992d2"
   },
   {
    "topic": "soc-detection-ir",
@@ -3288,7 +3299,7 @@
     "https://github.com/projectdiscovery/httpx",
     "https://github.com/projectdiscovery/nuclei"
    ],
-   "sha256": "0d3141b0a77d1513c554f5d4622a05ca925b70e3c40372e62d4bb9bd2af190f6"
+   "sha256": "34ab09b64604e4955f4d1e25e58dec013a6ddea6e0cdab2e61bffb741a604b7f"
   },
   {
    "topic": "data-security-and-dlp",
@@ -3352,7 +3363,7 @@
     "https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion",
     "https://attack.mitre.org/tactics/TA0010/"
    ],
-   "sha256": "33a74b51c198ecd457684e9a88cc79d4b5bc0f29f491e878a79583a972b6853f"
+   "sha256": "a0937f17bfc548c57360e13351083db4c5168c26c69db5b9bce84a8e67d84847"
   },
   {
    "topic": "grc-compliance-privacy",
@@ -3395,27 +3406,32 @@
     {
      "section": "How to verify",
      "anchor": "how-to-verify",
-     "line": 120
+     "line": 121
     },
     {
      "section": "References",
      "anchor": "references",
-     "line": 129
+     "line": 130
     }
    ],
    "sources": [
     "https://www.iso.org/standard/27001",
     "https://www.nist.gov/cyberframework",
     "https://csrc.nist.gov/projects/risk-management",
-    "https://www.cisecurity.org/controls",
+    "https://www.cisecurity.org/controls/v8-1",
     "https://www.pcisecuritystandards.org",
     "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
     "https://www.hhs.gov/hipaa/index.html",
+    "https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act",
+    "https://digital-strategy.ec.europa.eu/en/policies/cra-reporting",
+    "https://csrc.nist.gov/news/2025/nist-releases-revision-to-sp-800-53-controls",
+    "https://www.dwt.com/blogs/privacy--security-law-blog/2026/07/hhs-updates-hipaa-rulemaking-timeframes",
+    "https://www.skadden.com/insights/publications/2026/07/dow-suspends-cmmc-phase-ii",
     "https://oag.ca.gov/privacy/ccpa",
     "https://www.enisa.europa.eu",
     "https://www.fairinstitute.org"
    ],
-   "sha256": "76f3f968a16c7f51abe71b9dacaf8bc6e067e1cded6b3e081d4ff9acc96aa443"
+   "sha256": "d09a739f86ea596e6ebd75cbf41f7998856eb8fe238f96de2c6888424bda2a42"
   },
   {
    "topic": "third-party-risk-management",
@@ -3656,7 +3672,7 @@
     "https://www.nist.gov/itl/ai-risk-management-framework",
     "https://modelcontextprotocol.io"
    ],
-   "sha256": "07bcd3e01b3502462d8abd3c0fefe12d3886c1bb9bb9138069a8b11e28fdaa88"
+   "sha256": "48fcdb2ddc28b31e2c89de4ddf6d0fc28d5586ada6906bf85598d3d49e42cf91"
   },
   {
    "topic": "iot-ot-social-physical",
@@ -3760,9 +3776,12 @@
    ],
    "sources": [
     "https://csrc.nist.gov/projects/post-quantum-cryptography",
+    "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+    "https://www.securityweek.com/nist-announces-hqc-as-fifth-standardized-post-quantum-algorithm/",
+    "https://www.openssh.com/pq.html",
     "https://openquantumsafe.org"
    ],
-   "sha256": "8830da41ea4a0eb297532a9d01eae96a98aa5c2ec6d627909d11cc4c0d1bcb88"
+   "sha256": "dfc232eb9c66a50dddc9c7f7c95f7f732cb844fa4b15d02d92e0e52d92087e2c"
   },
   {
    "topic": "glossary",

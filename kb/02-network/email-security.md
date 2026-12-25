@@ -105,7 +105,7 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=reject; sp=reject; np=reject; adkim=s; as
 - Retire legacy authentication (POP/IMAP/SMTP AUTH with basic auth).
 
 ### People and process
-- **Phishing-resistant MFA** (FIDO2/passkeys, smart cards) for email and IdP. OTP and push are bypassed by AitM kits. Add conditional access (device compliance, token binding where available).
+- **Phishing-resistant MFA** (FIDO2/passkeys, smart cards) for email and IdP. OTP and push are bypassed by AitM kits. Add conditional access (device compliance, device-bound sessions where available).
 - **Report button** in the mail client that sends to a triage mailbox or SOAR. Give fast feedback, auto-pull the same message from all inboxes, and measure report rate, not just click rate.
 - **Training**: short, frequent, role-based (finance, HR, executives, assistants). Simulations should teach, not punish.
 - **BEC payment-verification process** (written, mandatory, no exceptions for urgency or seniority):

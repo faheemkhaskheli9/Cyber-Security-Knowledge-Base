@@ -50,17 +50,17 @@ Risk register columns: `ID | Asset/process | Threat & vulnerability | Inherent l
 | ISO/IEC 27001:2022 / 27002 | Any org (voluntary) | Certifiable ISMS | ISMS clauses 4–10, risk assessment, Statement of Applicability; Annex A has 93 controls in 4 themes |
 | SOC 2 (AICPA) | Service organizations (US-centric) | Attestation report | Trust Services Criteria: Security (required), Availability, Processing Integrity, Confidentiality, Privacy. Type I = design at a point in time; Type II = operating effectiveness over a period |
 | NIST CSF 2.0 (2024) | Any org (voluntary) | Outcome framework | Functions: Govern, Identify, Protect, Detect, Respond, Recover; profiles and tiers |
-| NIST SP 800-53 Rev. 5 / 800-171 | US federal systems / contractors handling CUI | Control catalog | Baselines (Low/Moderate/High); 800-171 for CUI, basis of CMMC |
-| CIS Controls v8 | Any org | Prioritized controls | Implementation Groups IG1–IG3 |
-| PCI DSS 4.0 (4.0.1) | Anyone storing, processing or transmitting card data | Contractual standard | 12 requirements; future-dated requirements mandatory since 31 Mar 2025 (e.g. MFA for all CDE access, script integrity on payment pages) |
-| HIPAA | US covered entities and business associates | Law | Privacy, Security and Breach Notification Rules; BAAs with vendors |
+| NIST SP 800-53 Rev. 5 / 800-171 | US federal systems / contractors handling CUI | Control catalog | Baselines (Low/Moderate/High); release 5.2.0 (August 2025) added software-update and resiliency controls (SA-15(13), SA-24, SI-2(7)) without changing the baselines; 800-171 for CUI, basis of CMMC |
+| CIS Controls v8.1 | Any org | Prioritized controls | 18 controls, 153 safeguards; Implementation Groups IG1–IG3 |
+| PCI DSS 4.0.1 | Anyone storing, processing or transmitting card data | Contractual standard | 12 requirements; future-dated requirements mandatory since 31 Mar 2025 (e.g. MFA for all CDE access, script integrity on payment pages) |
+| HIPAA | US covered entities and business associates | Law | Privacy, Security and Breach Notification Rules; BAAs with vendors. The proposed Security Rule overhaul (encryption, MFA and inventory made mandatory) is still a proposal, with final action now targeted for July 2027; the existing rule applies |
 | GDPR / UK GDPR | Processing personal data of people in the EU/UK | Law | Lawful basis, data subject rights, DPIA, records of processing, DPAs, 72 h breach notice |
 | CCPA / CPRA | Businesses meeting California thresholds | Law | Notice, right to know/delete/correct, opt-out of sale/sharing, sensitive-data limits |
 | EU NIS2 | Essential and important entities in listed sectors | Directive (national laws) | Risk-management measures, supply-chain security, management accountability, staged incident reporting |
 | EU DORA (applies from 17 Jan 2025) | EU financial entities and critical ICT providers | Regulation | ICT risk framework, incident reporting, resilience testing (TLPT for some), ICT third-party register |
-| EU AI Act (in force Aug 2024, phased) | Providers/deployers of AI systems in the EU | Regulation | Prohibited practices, high-risk system obligations, GPAI transparency; dates phase in 2025–2027, check current status |
-| EU Cyber Resilience Act (in force Dec 2024) | Products with digital elements sold in the EU | Regulation | Secure-by-design, SBOM, vulnerability handling and support period; exploited-vuln reporting from Sept 2026, main obligations from Dec 2027 |
-| CMMC, FedRAMP | US defense supply chain / cloud for US government | Certification / authorization | 800-171 / 800-53-based assessments |
+| EU AI Act (in force Aug 2024, phased) | Providers/deployers of AI systems in the EU | Regulation | Prohibited practices, high-risk system obligations, GPAI transparency; the Digital Omnibus (Regulation (EU) 2026/1744, in force 27 July 2026) moved high-risk duties to 2 Dec 2027 (Annex III uses) and 2 Aug 2028 (AI inside regulated products) |
+| EU Cyber Resilience Act (in force Dec 2024) | Products with digital elements sold in the EU | Regulation | Secure-by-design, SBOM, vulnerability handling and support period; reporting of actively exploited vulnerabilities and severe incidents has applied since 11 Sept 2026 (24 h early warning, through ENISA's Single Reporting Platform); main obligations from 11 Dec 2027 |
+| CMMC, FedRAMP | US defense supply chain / cloud for US government | Certification / authorization | 800-171 / 800-53-based assessments. CMMC Phase 2 (third-party certification) was suspended on 13 July 2026 pending review; Phase 1 self-assessments and DFARS duties still apply |
 
 Map controls once to many frameworks (common control framework) instead of running separate programs.
 
@@ -97,6 +97,7 @@ Full lifecycle, vendor access controls and verification: `kb/09-governance/third
 | GDPR | Data subjects | Without undue delay if high risk |
 | NIS2 | CSIRT / competent authority | Early warning 24 h, notification 72 h, final report within 1 month |
 | HIPAA | Individuals; HHS; media if 500+ in a state | Without unreasonable delay, no later than 60 days of discovery |
+| EU CRA (manufacturers) | CSIRT and ENISA, through the Single Reporting Platform | Early warning 24 h, notification 72 h, then a final report |
 | DORA | Financial supervisor | Staged initial/intermediate/final reports for major ICT incidents (short deadlines set in technical standards) |
 | US SEC (public companies) | Investors (Form 8-K) | 4 business days after determining an incident is material |
 | US states | Residents / AGs | Varies by state; check each |
@@ -130,9 +131,12 @@ Phishing simulations, role-based training, reporting culture without blame. See 
 - ISO/IEC 27001:2022: https://www.iso.org/standard/27001 · ISO/IEC 27005
 - NIST CSF 2.0: https://www.nist.gov/cyberframework
 - NIST RMF: https://csrc.nist.gov/projects/risk-management · SP 800-30, 800-37, 800-53 Rev. 5, 800-171
-- CIS Controls v8: https://www.cisecurity.org/controls
+- CIS Controls v8.1: https://www.cisecurity.org/controls/v8-1
 - PCI Security Standards Council: https://www.pcisecuritystandards.org
 - GDPR text: https://eur-lex.europa.eu/eli/reg/2016/679/oj · HHS HIPAA: https://www.hhs.gov/hipaa/index.html
+- EU AI Act changes (Digital Omnibus): https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act · CRA reporting: https://digital-strategy.ec.europa.eu/en/policies/cra-reporting
+- NIST SP 800-53 release 5.2.0: https://csrc.nist.gov/news/2025/nist-releases-revision-to-sp-800-53-controls
+- HIPAA rulemaking dates: https://www.dwt.com/blogs/privacy--security-law-blog/2026/07/hhs-updates-hipaa-rulemaking-timeframes · CMMC Phase 2 suspension: https://www.skadden.com/insights/publications/2026/07/dow-suspends-cmmc-phase-ii
 - CCPA/CPRA: https://oag.ca.gov/privacy/ccpa · ENISA (NIS2 guidance): https://www.enisa.europa.eu
 - AICPA SOC 2 Trust Services Criteria · FAIR Institute: https://www.fairinstitute.org
 - See also `kb/09-governance/vulnerability-management.md`, `kb/01-foundations/frameworks-attack-models.md`, `kb/08-defensive/soc-detection-ir.md`, `templates/`, `kb/04-cloud-infra/saas-security.md`, `kb/04-cloud-infra/database-security.md`, `kb/09-governance/third-party-risk-management.md`, `kb/09-governance/data-security-and-dlp.md`

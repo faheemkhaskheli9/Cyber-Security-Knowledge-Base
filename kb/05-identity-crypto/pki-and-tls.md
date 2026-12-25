@@ -25,7 +25,7 @@
 2. **HSTS** with preload; redirect HTTP to HTTPS.
 3. **Automate the certificate lifecycle**:
    - ACME (Let's Encrypt, cert-manager, Caddy) with short-lived certificates.
-   - Public TLS certificate maximum lifetime drops in steps from 398 days toward 47 days by 2029 (CA/B Forum), so automation is mandatory.
+   - The CA/Browser Forum (ballot SC-081v3) cut the maximum lifetime of public TLS certificates to 200 days on 15 March 2026. It drops to 100 days on 15 March 2027 and 47 days on 15 March 2029, so manual renewal stops being practical.
    - Monitor expiry.
 4. **Protect keys**:
    - Generate keys on the host, HSM or KMS; never email them or commit them.
@@ -37,7 +37,7 @@
    - Keep the offline root in an HSM; use intermediates for issuance.
    - Short-lived workload certificates (SPIFFE/SPIRE, service mesh mTLS).
    - Audit AD CS templates (remove `ENROLLEE_SUPPLIES_SUBJECT` plus Client Authentication for low-privileged groups).
-8. **Revocation**: OCSP stapling. Short-lived certificates reduce reliance on revocation.
+8. **Revocation**: prefer short-lived certificates, which need little revocation, and CRLs. Staple OCSP only if your CA still runs it: Let's Encrypt removed OCSP URLs (and Must-Staple support) from new certificates in May 2025 and shut its responders down in August 2025. Remove `Must-Staple` and stapling alerts for such certificates.
 
 ## How to verify
 - `testssl.sh host:443` or the SSL Labs server test (target A/A+).
@@ -47,6 +47,8 @@
 - AD CS: `Certify`/`Certipy find -vulnerable` (authorized, own domain) or PingCastle.
 
 ## References
+- Certificate lifetime schedule (SC-081v3): https://www.sectigo.com/blog/200-day-certificate-expiration-begins
+- Let's Encrypt, ending OCSP support: https://letsencrypt.org/2024/12/05/ending-ocsp
 - [Mozilla Server Side TLS & SSL Config Generator](https://ssl-config.mozilla.org/)
 - [NIST SP 800-52r2 (TLS guidelines)](https://csrc.nist.gov/pubs/sp/800/52/r2/final) · [NIST SP 800-57 Part 1 (key management)](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final)
 - [CA/Browser Forum Baseline Requirements](https://cabforum.org/working-groups/server/baseline-requirements/requirements/)

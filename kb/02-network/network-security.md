@@ -86,7 +86,7 @@ Scan only scope you own or are authorized in writing to test.
 ## References
 - NIST SP 800-41 Rev. 1 (Firewalls and Firewall Policy) · NIST SP 800-94 (Intrusion Detection and Prevention Systems)
 - NIST SP 800-207 Zero Trust Architecture: https://csrc.nist.gov/pubs/sp/800/207/final
-- CIS Controls v8, Controls 12 (Network Infrastructure Management) and 13 (Network Monitoring and Defense): https://www.cisecurity.org/controls
+- CIS Controls v8.1, Controls 12 (Network Infrastructure Management) and 13 (Network Monitoring and Defense): https://www.cisecurity.org/controls
 - MITRE ATT&CK T1557 Adversary-in-the-Middle: https://attack.mitre.org/techniques/T1557/ · T1046: https://attack.mitre.org/techniques/T1046/
 - RFC 8446 (TLS 1.3) · RFC 8996 (deprecating TLS 1.0/1.1) · RFC 9325 (BCP 195, TLS recommendations) · RFC 4253 (SSH transport) · RFC 3414 (SNMPv3 USM) · RFC 2827 (BCP 38) · IEEE 802.1X
 - Suricata: https://suricata.io · Zeek: https://zeek.org · Nmap reference guide: https://nmap.org/book/man.html

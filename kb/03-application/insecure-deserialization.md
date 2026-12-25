@@ -16,7 +16,7 @@ Formats that can instantiate arbitrary types:
 
 A **gadget chain** is a sequence of classes already on the classpath whose deserialization side effects, chained together, reach command execution, file write or JNDI/network lookups. The vulnerable application does not need to contain the payload class itself; any library it ships can supply gadgets (Frohoff and Lawrence, "Marshalling Pickles", AppSecCali 2015; the Apache Commons Collections chain).
 
-It sits in OWASP Top 10:2021 A08 Software and Data Integrity Failures (`kb/03-application/owasp-top10.md`).
+It sits in OWASP Top 10 A08 (Software or Data Integrity Failures in the 2025 edition) (`kb/03-application/owasp-top10.md`).
 
 ## Why it matters
 - **Pre-authentication RCE**: serialized objects often arrive before login, in cookies, ViewState, RMI/JMX/T3 ports, message queues and session stores. Exploited examples include Microsoft SharePoint "ToolShell" (CVE-2025-53770, deserialization of untrusted data in on-premises SharePoint; in CISA KEV) and Oracle WebLogic T3/IIOP deserialization flaws.
@@ -124,7 +124,7 @@ except ValueError:
 ## References
 - OWASP Deserialization Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html
 - CWE-502, Deserialization of Untrusted Data: https://cwe.mitre.org/data/definitions/502.html
-- OWASP Top 10:2021 A08 Software and Data Integrity Failures: https://owasp.org/Top10/A08_2021-Software_and_Data_Integrity_Failures/
+- OWASP Top 10:2025 A08 Software or Data Integrity Failures: https://owasp.org/Top10/2025/
 - Oracle, Serialization Filtering (JEP 290 / JEP 415): https://docs.oracle.com/en/java/javase/21/core/java-serialization-filters.html
 - Microsoft, BinaryFormatter security guide: https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide
 - Microsoft Threat Intelligence, Code injection attacks using publicly disclosed ASP.NET machine keys (2025): https://www.microsoft.com/en-us/security/blog/2025/02/06/code-injection-attacks-using-publicly-disclosed-asp-net-machine-keys/

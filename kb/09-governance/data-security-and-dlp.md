@@ -65,7 +65,7 @@ Data security protects the data itself, wherever it is stored or copied: knowing
 - Sanitization: review records for a sample of retired devices.
 
 ## References
-- CIS Critical Security Controls v8, Control 3 Data Protection: https://www.cisecurity.org/controls/data-protection
+- CIS Critical Security Controls v8.1, Control 3 Data Protection: https://www.cisecurity.org/controls/data-protection
 - NIST SP 1800-28, Data Confidentiality: Identifying and Protecting Assets Against Data Breaches: https://www.nccoe.nist.gov/data-confidentiality-identifying-and-protecting-assets-against-data-breaches
 - NIST SP 800-122, Guide to Protecting the Confidentiality of PII: https://csrc.nist.gov/pubs/sp/800/122/final
 - NIST SP 800-88, Guidelines for Media Sanitization: https://csrc.nist.gov/pubs/sp/800/88/r1/final

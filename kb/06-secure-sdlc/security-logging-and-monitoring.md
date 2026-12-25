@@ -67,7 +67,7 @@ log.warning("login failed", extra={"fields": {"event": "auth.login", "user_id": 
 ## References
 - OWASP Logging Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
 - OWASP Logging Vocabulary Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html
-- OWASP Top 10 2021 A09: https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/
-- OWASP ASVS (V7 Error Handling and Logging in 4.0.3): https://owasp.org/www-project-application-security-verification-standard/
+- OWASP Top 10:2025 A09 Security Logging and Alerting Failures: https://owasp.org/Top10/2025/
+- OWASP ASVS 5.0, V16 Security Logging and Error Handling (V7 in 4.0.3): https://github.com/OWASP/ASVS
 - NIST SP 800-92, Guide to Computer Security Log Management: https://csrc.nist.gov/pubs/sp/800/92/final
 - See also `kb/03-application/owasp-top10.md`, `kb/08-defensive/soc-detection-ir.md`

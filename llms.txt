@@ -27,7 +27,7 @@
 - [HTTP Request Smuggling and Web Cache Attacks](kb/03-application/http-request-smuggling-and-cache-attacks.md): Attacks that exploit disagreement between the components that handle one HTTP request: CDN, load balancer, reverse proxy, cache and origin server.
 - [Insecure Deserialization](kb/03-application/insecure-deserialization.md): Insecure deserialization (CWE-502, Deserialization of Untrusted Data) is when an application turns attacker-controlled bytes back into live objects with a format that can choose which classes to build.
 - [Mobile & Client-Side Security](kb/03-application/mobile-and-client.md): Security of code that runs on devices the attacker controls: iOS/Android apps, desktop apps (Electron, Tauri, native) and browser clients.
-- [OWASP Top 10 (2021) – Web Application Risks](kb/03-application/owasp-top10.md): The OWASP Top 10 is a consensus awareness list of the most critical web application security risks, built from contributed vulnerability data and a community survey.
+- [OWASP Top 10 (2025) – Web Application Risks](kb/03-application/owasp-top10.md): The OWASP Top 10 is a consensus awareness list of the most critical web application security risks, built from contributed vulnerability data and a community survey.
 - [Server-Side Request Forgery (SSRF)](kb/03-application/server-side-request-forgery.md): SSRF (CWE-918) is when an attacker makes a server send a request to a destination the attacker chooses.
 - [WebSocket Security](kb/03-application/websocket-security.md): WebSockets (RFC 6455) upgrade an HTTP/1.1 request (Upgrade: websocket, Sec-WebSocket-Key) into a long-lived, full-duplex message channel; RFC 8441 carries them over HTTP/2.
 

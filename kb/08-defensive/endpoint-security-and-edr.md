@@ -12,7 +12,7 @@ OS configuration baselines are in `kb/04-cloud-infra/os-hardening.md`; this file
 ## Why it matters
 - Most intrusions pass through an endpoint: phishing payloads, malicious downloads and browser extensions, stolen session cookies, and hands-on-keyboard ransomware operators all run on user or server hosts (`kb/08-defensive/ransomware-resilience.md`).
 - EDR telemetry is the main evidence source for detection and incident response (`kb/08-defensive/soc-detection-ir.md`, `kb/08-defensive/dfir-malware-threat-intel.md`). A host without an agent, or with a disabled one, is a blind spot.
-- Ransomware operators routinely try to disable security tools before encrypting (MITRE ATT&CK T1562.001, Impair Defenses: Disable or Modify Tools), and increasingly target systems where EDR does not run, such as hypervisors, appliances and unmanaged hosts.
+- Ransomware operators routinely try to disable security tools before encrypting (MITRE ATT&CK T1685, Disable or Modify Tools), and increasingly target systems where EDR does not run, such as hypervisors, appliances and unmanaged hosts.
 - The agent is privileged software in its own right. On 19 July 2024 a faulty CrowdStrike Falcon content update crashed Windows hosts worldwide; Microsoft estimated about 8.5 million devices were affected. Rollout control and recovery planning for the agent itself are part of endpoint security.
 
 ## Attacks
@@ -21,9 +21,9 @@ OS configuration baselines are in `kb/04-cloud-infra/os-hardening.md`; this file
 | Attack | How it works | Defense |
 |---|---|---|
 | Coverage gaps | Attacker lands on, or pivots to, hosts with no agent: unmanaged laptops, new VMs from images without the agent, Linux servers, ESXi hosts, appliances | Reconcile EDR inventory against CMDB, cloud APIs, AD and DHCP; bake the agent into golden images; NAC or conditional access blocks unmanaged devices; compensating controls (network monitoring, hypervisor hardening) where no agent exists |
-| Disabling or uninstalling the agent | Local admin stops services, uninstalls, changes Defender settings or adds exclusions (T1562.001) | Tamper protection on and managed centrally; uninstall token/password; remove local admin rights; alert on sensor going offline or health changes |
+| Disabling or uninstalling the agent | Local admin stops services, uninstalls, changes Defender settings or adds exclusions (T1685) | Tamper protection on and managed centrally; uninstall token/password; remove local admin rights; alert on sensor going offline or health changes |
 | Bring your own vulnerable driver (BYOVD) | Attacker loads a legitimately signed but vulnerable kernel driver to get kernel access and kill EDR processes ("EDR killers") | Microsoft vulnerable driver blocklist and HVCI/Memory integrity; the ASR rule "Block abuse of exploited vulnerable signed drivers"; alert on new driver loads and service creation (Sysmon event 6, Windows 7045); track the LOLDrivers list |
-| Safe-mode reboot | Attacker sets the host to boot into safe mode, where many security agents do not start, then encrypts (T1562.009) | Alert on `bcdedit` safe-boot changes; agents that run in safe mode where supported; restrict admin rights |
+| Safe-mode reboot | Attacker sets the host to boot into safe mode, where many security agents do not start, then encrypts (T1688) | Alert on `bcdedit` safe-boot changes; agents that run in safe mode where supported; restrict admin rights |
 | Telemetry blocking | Local firewall or Windows Filtering Platform rules stop the agent from reaching its cloud console, so detections never arrive | Alert on hosts that go silent while still seen elsewhere (DHCP, AD logons, network); agent self-protection; restrict who can change firewall policy |
 | Exclusion abuse | Attacker reads or adds antivirus exclusions (paths, processes, extensions) and stages tools there | Minimal, specific exclusions reviewed on a schedule; hide exclusions from local admins where the product supports it; alert on exclusion changes |
 | Living off the land | Built-in, signed binaries (`powershell`, `rundll32`, `mshta`, `certutil`, `wmic`) execute payloads so there is no malicious file to scan | Behavioral detections on parent/child and command-line patterns; PowerShell script block logging (4104) and Constrained Language Mode; application control; ASR rules (`kb/08-defensive/soc-detection-ir.md`) |
@@ -75,15 +75,15 @@ OS configuration baselines are in `kb/04-cloud-infra/os-hardening.md`; this file
   With tamper protection on, `Set-MpPreference -DisableRealtimeMonitoring $true` run as a local admin must not turn protection off.
 - Credential Guard and VBS status: `Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard`.
 - Drop the EICAR test file on a test host; expect detection, quarantine and an alert in the SIEM within your target time.
-- Run Atomic Red Team tests for T1003.001, T1059.001, T1562.001 and T1490 in a lab or pilot group with change approval; confirm each is blocked or alerted and that an analyst receives it.
+- Run Atomic Red Team tests for T1003.001, T1059.001, T1685 (older test sets: T1562.001) and T1490 in a lab or pilot group with change approval; confirm each is blocked or alerted and that an analyst receives it.
 - Simulate a sensor going offline on a test host; confirm the "agent silent" alert fires.
 - Exercise an isolation and release on a test host, and a restore of an agent-crashed host using the offline runbook.
 
 ## References
 - NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling for Desktops and Laptops: https://csrc.nist.gov/pubs/sp/800/83/r1/final
 - NIST SP 800-124 Rev. 2, Guidelines for Managing the Security of Mobile Devices in the Enterprise: https://csrc.nist.gov/pubs/sp/800/124/r2/final
-- MITRE ATT&CK T1562.001, Impair Defenses: Disable or Modify Tools: https://attack.mitre.org/techniques/T1562/001/
-- MITRE ATT&CK T1562.009, Impair Defenses: Safe Mode Boot: https://attack.mitre.org/techniques/T1562/009/
+- MITRE ATT&CK T1685, Disable or Modify Tools (T1562.001 before v19): https://attack.mitre.org/techniques/T1685/
+- MITRE ATT&CK T1688, Safe Mode Boot (T1562.009 before v19): https://attack.mitre.org/techniques/T1688/
 - Microsoft Defender for Endpoint, attack surface reduction rules reference: https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference
 - Microsoft Defender for Endpoint, tamper protection: https://learn.microsoft.com/en-us/defender-endpoint/prevent-changes-to-security-settings-with-tamper-protection
 - Microsoft Learn, App Control for Business and Microsoft recommended driver block rules (Windows security documentation)
