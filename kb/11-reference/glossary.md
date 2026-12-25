@@ -20,6 +20,7 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **ASLR** – Address Space Layout Randomization; memory-corruption mitigation.
 - **ASM / EASM** – (External) Attack Surface Management; continuous discovery, inventory and reduction of exposed assets, seen from the internet for EASM.
 - **ASR rules** – Microsoft Defender attack surface reduction rules that block risky behaviors such as Office spawning child processes or LSASS credential theft.
+- **ASVS** – OWASP Application Security Verification Standard; testable requirements in three levels (current version 5.0).
 - **ATO** – Account Takeover; also Authority To Operate (US gov).
 - **ATT&CK** – MITRE knowledge base of adversary tactics and techniques.
 
@@ -43,6 +44,7 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **CAE / CAEP** – Continuous Access Evaluation / OpenID Shared Signals profile; revoke sessions in near real time on risk change.
 - **Canary token / Honeytoken** – fake credential, file, URL or record with no legitimate use that alerts when touched.
 - **CASB** – Cloud Access Security Broker.
+- **CBOM** – Cryptography Bill of Materials; inventory of algorithms, keys and certificates, the starting point of a post-quantum migration.
 - **CIA triad** – Confidentiality, Integrity, Availability.
 - **CIS Benchmarks / Controls** – consensus hardening guides / prioritized control set.
 - **CNA** – CVE Numbering Authority; organization authorized to assign CVE IDs for a defined scope (often its own products).
@@ -76,6 +78,7 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **DDoS** – Distributed Denial of Service.
 - **Deepfake** – synthetic audio, image or video that imitates a real person.
 - **Denial of wallet** – abusing auto-scaling (serverless, cloud) to run up the victim's bill instead of taking the service down.
+- **Dependency confusion** – a public package with the same name as an internal one (and a higher version) wins dependency resolution.
 - **Detection-as-code** – detection rules kept in version control with review, tests and automated deployment.
 - **Device code phishing** – attacker starts an OAuth device authorization flow (RFC 8628) and lures the victim into entering the code, receiving the victim's tokens.
 - **Decompression bomb** – small archive or image that expands to huge size or pixel count to exhaust disk, memory or CPU.
@@ -108,6 +111,7 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 
 ## F–H
 - **FaaS / Serverless** – Functions as a Service (AWS Lambda, Azure Functions, Cloud Run functions); provider runs the host, customer owns code, identity and triggers.
+- **Fail closed / fail open** – on error, a control denies (closed) or allows (open); security checks must fail closed (OWASP A10:2025).
 - **FIDO2 / WebAuthn / Passkey** – phishing-resistant public-key authentication; a passkey is a discoverable FIDO2 credential scoped to one relying party (RP ID).
 - **FIM** – File Integrity Monitoring.
 - **Fourth party** – a supplier's own supplier or subprocessor; a source of hidden concentration risk.
@@ -119,6 +123,7 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **Golden SAML** – forging SAML assertions for any user and federated app with a stolen IdP token-signing key (ATT&CK T1606.002).
 - **GraphQL introspection** – built-in `__schema` / `__type` queries that return a GraphQL API's full schema; disable in production.
 - **GRC** – Governance, Risk, Compliance.
+- **Harvest now, decrypt later (HNDL)** – recording encrypted traffic today to decrypt it once quantum computers can break RSA/ECC.
 - **HMAC** – keyed hash for message authentication.
 - **Honeypot** – decoy host or service; any connection to it is suspicious (low-interaction emulates a service, high-interaction is a real instrumented system).
 - **HSM** – Hardware Security Module.
@@ -155,6 +160,7 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 ## L–N
 - **LAPS** – Windows Local Administrator Password Solution; unique, rotated local admin password per machine.
 - **Lateral movement** – pivoting from one compromised host to others.
+- **Lethal trifecta** – an AI agent with private data, exposure to untrusted content and an outbound channel; injected instructions can exfiltrate data.
 - **LFI / RFI** – Local / Remote File Inclusion; user input controls which file include/require loads.
 - **Limit overrun race** – parallel requests all pass a check (unused coupon, sufficient balance) before any records its effect; fixed by atomic check-and-update.
 - **LOLBin / LOTL** – Living-off-the-Land binary / technique (abusing built-in tools).
@@ -162,12 +168,14 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **Log injection** – user input with CR/LF or forged fields that writes fake log entries; prevented by structured logging and encoding.
 - **Managed identity** – Azure-managed identity for a resource; no secret to store or rotate.
 - **Manifest V3 (MV3)** – current Chrome/Edge extension platform; disallows remotely hosted code and runs background logic in a service worker.
+- **Mass assignment** – binding a request body directly to a model so a client can set fields such as `role` or `owner_id`.
 - **MCP** – Model Context Protocol; standard way to connect AI applications to tools and data.
 - **Measured boot** – each boot stage records a hash of the next in TPM PCRs so the boot chain can be attested or bound to disk-encryption keys.
 - **Memory safety roadmap** – a software producer's published plan to move products to memory-safe languages and reduce risk in remaining C/C++ (CISA Secure by Design).
 - **MFA** – Multi-Factor Authentication.
 - **Microsegmentation** – identity/label-based allow rules between workloads; east-west denied by default.
 - **MITM / AitM** – (Adversary-)in-the-Middle.
+- **ML-KEM / ML-DSA / SLH-DSA** – NIST post-quantum key encapsulation and signature standards (FIPS 203 / 204 / 205).
 - **MSL / Memory-safe language** – language that prevents out-of-bounds and use-after-free bugs by construction (Rust, Go, Java, C#, Swift, Python).
 - **MTA-STS** – policy (DNS + HTTPS) requiring senders to use validated TLS to your MX hosts (RFC 8461).
 - **mTLS** – mutual TLS; both sides present certificates.
@@ -201,8 +209,10 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **PKI** – Public Key Infrastructure.
 - **PoC** – Proof of Concept.
 - **Polyglot file** – one file valid as two formats (image and HTML/JS or archive) so it passes one check and is interpreted as the other.
+- **PPE** – Poisoned Pipeline Execution; attacker-controlled code (PR, build script, CI config) runs in a pipeline that holds secrets.
 - **PQC** – Post-Quantum Cryptography (ML-KEM, ML-DSA, SLH-DSA).
 - **Privilege escalation** – gaining higher rights than granted.
+- **Prompt injection** – instructions hidden in user input or retrieved content that override an LLM application's intended behavior (direct or indirect).
 - **Prototype pollution** – injecting __proto__ / constructor.prototype keys to alter properties of all JavaScript objects.
 - **Pseudonymization** – replacing direct identifiers with a token; the data stays personal data while a key can link it back.
 - **PSIRT** – Product Security Incident Response Team; receives, fixes and discloses vulnerabilities in products an organization ships.
@@ -226,6 +236,7 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 ## S
 - **Safe harbor** – promise not to pursue good-faith research that stays within a disclosure policy.
 - **SAML assertion / ACS** – signed XML statement from an IdP about a user / the SP endpoint (Assertion Consumer Service) that receives and validates it.
+- **SAMM** – OWASP Software Assurance Maturity Model; five business functions scored 0–3.
 - **SASE / SSE** – Secure Access Service Edge / Security Service Edge.
 - **SecOC** – Secure Onboard Communication; authenticates messages on in-vehicle networks.
 - **Secure Boot (UEFI)** – firmware verifies boot components against allowed (`db`) and revoked (`dbx`) signatures; keys are PK and KEK.
@@ -237,17 +248,22 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **SCuBA** – CISA Secure Cloud Business Applications; secure configuration baselines for Microsoft 365 and Google Workspace.
 - **SIEM / SOAR** – log analytics & correlation / security orchestration & automated response.
 - **Sigma / YARA / Snort** – detection rule formats for logs / files / network.
+- **Sigstore / cosign** – keyless artifact signing with short-lived certificates (Fulcio) and a transparency log (Rekor).
 - **Single-packet attack** – sending the final bytes of many HTTP/2 requests in one TCP packet so they arrive together, making race conditions reliable to exploit.
+- **Slopsquatting** – registering package names that AI coding assistants hallucinate, so suggested installs pull malware.
 - **SLSA** – Supply-chain Levels for Software Artifacts.
 - **SOC** – Security Operations Center; also SOC 2 audit report.
 - **SOC 2 Type II / CUEC** – auditor's report on a service organization's controls over a period / complementary user entity controls the customer must operate itself.
 - **Source / Sink / Taint analysis** – where untrusted data enters / where it can do harm / tracking data from one to the other.
 - **SPIFFE / SPIRE / SVID** – workload identity standard / its reference implementation / the short-lived X.509 or JWT identity document.
 - **SQLi** – SQL injection.
+- **SRI** – Subresource Integrity; `integrity="sha384-..."` hash on a script or stylesheet so a modified CDN file is refused.
+- **SSDF** – NIST Secure Software Development Framework (SP 800-218).
 - **SSO / SAML** – Single Sign-On / XML-based federation protocol.
 - **SSRF** – Server-Side Request Forgery (CWE-918); the server is made to send requests to attacker-chosen destinations such as cloud metadata or internal services.
 - **SSPM** – SaaS Security Posture Management; continuous checks of SaaS tenant settings, users and integrations.
 - **SSTI** – Server-Side Template Injection; user input rendered as a template, often leading to RCE.
+- **SSVC** – Stakeholder-Specific Vulnerability Categorization; decision tree (Track / Track* / Attend / Act) used by CISA to prioritize vulnerabilities.
 - **STRIDE** – Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege.
 - **Subdomain takeover** – a DNS record still points to a released cloud resource, which someone else then claims.
 - **Synced vs device-bound passkey** – passkey copied across a user's devices by a passkey provider (Backup Eligible flag set; NIST AAL2) / passkey whose private key never leaves one hardware authenticator (can meet AAL3).
@@ -267,6 +283,7 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **TPM** – Trusted Platform Module.
 - **Trusted Types** – browser feature that blocks plain strings in dangerous DOM sinks such as `innerHTML`.
 - **TTP** – Tactics, Techniques, and Procedures.
+- **Typosquatting** – publishing a package or domain with a near-identical name to a popular one (`reqeusts`).
 - **UAF** – Use After Free (CWE-416); memory used after it is freed, often exploitable for code execution.
 - **UEBA** – User and Entity Behavior Analytics.
 - **UEFI** – Unified Extensible Firmware Interface; the firmware standard that replaced legacy BIOS.
@@ -281,6 +298,7 @@ Alphabetical. Acronyms first, expansion second, one-line meaning third. See topi
 - **Web cache poisoning / deception** – an unkeyed input poisons a shared cached response / a private page is cached as a public static asset.
 - **WebSocket** – full-duplex message channel opened by an HTTP Upgrade handshake (RFC 6455); not covered by CORS, so servers must check `Origin`.
 - **Workload identity federation** – exchanging an external OIDC/SAML token (e.g. GitHub Actions) for short-lived cloud credentials.
+- **XS-Leaks** – cross-site leaks; side channels (timing, frame counts, error events) that reveal cross-origin information.
 - **XSW** – XML Signature Wrapping; moving a signed SAML element and inserting a forged one where the application reads, so the signature still verifies.
 - **XSS** – Cross-Site Scripting (reflected, stored, DOM).
 - **XXE** – XML External Entity injection.

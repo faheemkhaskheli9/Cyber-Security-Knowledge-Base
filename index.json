@@ -1002,6 +1002,63 @@
    "sha256": "e577a30f19558bb65e2a0bb31f7992d70b9b13b3727b70b86058bc11454ce45d"
   },
   {
+   "topic": "error-handling-and-fail-safe",
+   "path": "kb/03-application/error-handling-and-fail-safe.md",
+   "category": "03-application",
+   "title": "Error Handling and Fail-Safe Design",
+   "summary": "How an application prevents, detects and responds to abnormal conditions: exceptions, timeouts, missing or malformed input, unavailable dependencies, exhausted resources and partial failures.",
+   "covers": [
+    "Fail-open authorization",
+    "Signature or certificate check bypass",
+    "Error-message reconnaissance",
+    "Partial-transaction abuse",
+    "Resource exhaustion via errors",
+    "Unexpected parameters",
+    "Swallowed exceptions"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 12
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 25
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 89
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 97
+    }
+   ],
+   "sources": [
+    "https://owasp.org/Top10/2025/",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+    "https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md",
+    "https://owasp.org/www-project-web-security-testing-guide/",
+    "https://cwe.mitre.org/data/definitions/636.html",
+    "https://cwe.mitre.org/data/definitions/209.html"
+   ],
+   "sha256": "d662b39ff16bba164b13469d5f68139e6ffb9e32b9b209cdafe7385a5154cb4a"
+  },
+  {
    "topic": "file-upload-security",
    "path": "kb/03-application/file-upload-security.md",
    "category": "03-application",
@@ -1406,7 +1463,7 @@
     "https://owasp.org/www-project-web-security-testing-guide/",
     "https://cwe.mitre.org/top25/"
    ],
-   "sha256": "cb0299af8eb68c65b234243f5404e94c2fa8943bf0d9c23aab4d5e2c69e3242d"
+   "sha256": "0b66a3ce72a93addcc2525ef566cb2815720db802d398a4dd171d82c023467a8"
   },
   {
    "topic": "server-side-request-forgery",
@@ -1764,7 +1821,7 @@
     "https://kyverno.io",
     "https://sigstore.dev"
    ],
-   "sha256": "90e975047057e62b36a93c8aaf9e12cf31d4222032f669ebcb5954955465b634"
+   "sha256": "7558a46b73e1cbf72eeb3bb69eb6b1c635d288fa8083661d2108ccfc7710e6c6"
   },
   {
    "topic": "database-security",
@@ -2742,7 +2799,7 @@
     "https://github.com/getsops/sops",
     "https://canarytokens.org"
    ],
-   "sha256": "754f372ab67d4ac6891b9e48b4d65a8a022ebe9cbcc7e47dafe8a7cf3b60fe2c"
+   "sha256": "77acffee064bed15c6687e8e08bd18a3b4d6c2beffef567abf061e3d804f0bf7"
   },
   {
    "topic": "cicd-security",
@@ -2786,19 +2843,19 @@
     {
      "section": "How to verify",
      "anchor": "how-to-verify",
-     "line": 51
+     "line": 52
     },
     {
      "section": "References",
      "anchor": "references",
-     "line": 58
+     "line": 59
     }
    ],
    "sources": [
     "https://slsa.dev",
     "https://sigstore.dev"
    ],
-   "sha256": "07fa532fdbe7695abd42a38acf590ded35fdd088a96cb1174dee4f45be4f4181"
+   "sha256": "f2f19ef0c20473482d2219fcd90f82c9e69122831a0c213348b6b9f798406afd"
   },
   {
    "topic": "memory-safety",
@@ -5156,61 +5213,61 @@
     {
      "section": "B",
      "anchor": "b",
-     "line": 26
+     "line": 27
     },
     {
      "section": "C",
      "anchor": "c",
-     "line": 40
+     "line": 41
     },
     {
      "section": "D",
      "anchor": "d",
-     "line": 72
+     "line": 74
     },
     {
      "section": "E",
      "anchor": "e",
-     "line": 98
+     "line": 101
     },
     {
      "section": "F–H",
      "anchor": "fh",
-     "line": 109
+     "line": 112
     },
     {
      "section": "I–K",
      "anchor": "ik",
-     "line": 130
+     "line": 135
     },
     {
      "section": "L–N",
      "anchor": "ln",
-     "line": 155
+     "line": 160
     },
     {
      "section": "O–P",
      "anchor": "op",
-     "line": 182
+     "line": 190
     },
     {
      "section": "Q–R",
      "anchor": "qr",
-     "line": 212
+     "line": 222
     },
     {
      "section": "S",
      "anchor": "s",
-     "line": 226
+     "line": 236
     },
     {
      "section": "T–Z",
      "anchor": "tz",
-     "line": 255
+     "line": 271
     }
    ],
    "sources": [],
-   "sha256": "78c0223ebcf94c0a1799a5ba57ffe4a7552a32ae3ab6683eee66f216dd872cdc"
+   "sha256": "4054d46abcb82afc1739d849de4ffa5b039f06bc0a84a0598d66b94fd2e6a73c"
   },
   {
    "topic": "learning-paths-and-resources",
@@ -5302,14 +5359,14 @@
     {
      "section": "Cheat sheet sources",
      "anchor": "cheat-sheet-sources",
-     "line": 93
+     "line": 94
     }
    ],
    "sources": [
     "https://example.com",
     "https://cheatsheetseries.owasp.org"
    ],
-   "sha256": "44e73d75e62bebfc26a104440821096c3e8d16a642452b86e172e3c4cdbd5e5a"
+   "sha256": "083ef022b8fcfc0f15482d52f1da7645349dd9858d757feb5a88519e48b8d797"
   }
  ]
 }

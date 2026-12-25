@@ -50,6 +50,7 @@
  {"q": "UN R155 vehicle type approval or FDA premarket cybersecurity for a device", "expect": ["automotive-and-medical-device-security"]},
  {"q": "reentrancy and price oracle manipulation in Solidity", "expect": ["smart-contract-security"]},
  {"q": "office access badges can be cloned and visitors tailgate", "expect": ["physical-security"]},
+ {"q": "authorization check throws an exception and access is granted anyway, fail open", "expect": ["error-handling-and-fail-safe"]},
  {"q": "best pasta carbonara dinner", "expect": []},
  {"q": "cheap flights to Lisbon in summer", "expect": []},
  {"q": "how do I centre a div with flexbox", "expect": []}
