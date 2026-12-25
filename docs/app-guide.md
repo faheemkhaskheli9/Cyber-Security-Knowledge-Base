@@ -147,6 +147,9 @@ commit as usual.
 **Why.** Small fixes (a typo, a new defense, a broken link) are faster to make where you read them. For
 larger rewrites a normal editor is still the better tool.
 
+**Deleting.** **Delete** removes the open file from the working copy after a confirmation; `git restore <file>`
+brings back a committed one.
+
 ## Conflict detection
 
 ![A save refused with "file changed on disk since you opened it"](screenshots/conflict.png)
@@ -218,14 +221,15 @@ The app can write to your repository, so it is locked down to your own machine:
 
 ## Configuration
 
-`webapp/config.json` sets the title, default port, listed extensions and skipped folders. It also supports
-two options that are empty in this repo:
+`webapp/config.json` sets the title, default port, listed extensions and skipped folders. It also sets
+two options:
 
 - `"readonly": ["path/", "file.md"]` marks paths read-only: they show a 🔒 in the tree and "(read-only)"
-  next to the path, and the server refuses to save them or create files under them.
+  next to the path, and the server refuses to save them or create files under them. Here: the generated
+  `INDEX.md`, `llms.txt` and `index.json`.
 - `"actions": {"Name": ["command", "arg"]}` adds a header button per entry. Clicking it runs that command
   in the repo root (2-minute timeout) and shows the exit code and the last 4000 characters of output in an
-  alert.
+  alert. Here: **Rebuild index** (`python3 kb.py index`); use it after adding or editing a topic.
 
 Restart the server after changing the file.
 
