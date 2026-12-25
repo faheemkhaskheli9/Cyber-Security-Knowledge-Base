@@ -9,7 +9,7 @@ Locate the KB (this repo, or `$CYBERSEC_KB`, or `~/cybersec-kb`). Read the relev
 
 ## Procedure
 1. **Recon**: identify languages, frameworks, entry points, auth, data stores, deployment (Docker/K8s/cloud), CI.
-2. **Automated pass**: run `scripts/audit.sh <project-path>` (secrets patterns, risky files, missing baseline files, dependency/tool scans if installed).
+2. **Automated pass**: run `scripts/audit.sh <project-path>` (secrets patterns, risky files, missing baseline files, dependency/tool scans if installed). Add `--network` for npm audit, pip-audit and trivy only when the user agrees to send package names to outside services. Report skipped, failed and partial checks as gaps, not as clean.
 3. **Manual review** by priority (see `kb/03-application/owasp-top10.md`):
    - Secrets in code/history/config → `kb/05-identity-crypto/secrets-management.md`
    - Injection, XSS, SSRF, path traversal, deserialization, command exec

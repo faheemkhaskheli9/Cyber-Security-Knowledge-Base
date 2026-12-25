@@ -255,7 +255,9 @@ The repo also ships a quick, heuristic security audit for your own projects. It 
 the terminal.
 
 ```bash
-scripts/audit.sh /path/to/your/project      # defaults to the current folder
+scripts/audit.sh /path/to/your/project      # advisory: reports and exits 0; defaults to the current folder
+scripts/audit.sh --network /path            # also run npm audit, pip-audit and trivy, which contact the internet
+scripts/audit.sh --ci --json report.json .  # policy mode for a pipeline, with a JSON report
 ```
 
 ![Terminal output of scripts/audit.sh run on a small sample project](screenshots/audit-terminal.png)
@@ -263,14 +265,34 @@ scripts/audit.sh /path/to/your/project      # defaults to the current folder
 *Terminal output, captured from a real run against a throwaway sample project (a Python file using
 `os.system` and `hashlib.md5`, and a Dockerfile on `python:latest` with no `USER`), rendered as an image.*
 
-**What it checks.** Secret-like patterns (file names only, values are never printed) and sensitive files
-tracked by git; baseline files (`SECURITY.md`, Dependabot, a CodeQL workflow, `.env` in `.gitignore`);
-risky code patterns (`eval`/`exec`, shell execution, unsafe deserialization, MD5/SHA1, string-built SQL,
-disabled TLS verification, `innerHTML`, `Math.random`); Dockerfile and GitHub Actions settings; and it runs
-`npm audit`, `pip-audit`, `trivy` and `gitleaks` when they are installed.
+The image predates the current output, which adds statuses and evidence lines.
 
-**How to read it.** `[!]` lines are findings, `[ok]` lines passed, and the last line counts findings. It is
-pattern matching, so expect false positives and misses (in the sample above, an f-string SQL query was not
-flagged). It always exits 0, so it reports rather than fails a build. Use it as a first pass, then run the
+**What it checks.** Secret-like patterns and sensitive files tracked by git; baseline files (`SECURITY.md`,
+Dependabot, a CodeQL workflow, `.env` in `.gitignore`); risky code patterns (`eval`/`exec`, shell execution,
+unsafe deserialization, MD5/SHA1, string-built SQL, disabled TLS verification, `innerHTML`, `Math.random`);
+Dockerfile and GitHub Actions settings; and `gitleaks` when it is installed. `npm audit`, `pip-audit` and
+`trivy` send package names to outside services, so they run only with `--network`.
+
+**How to read it.** Only file names and line numbers are shown: matched lines, secret values and raw scanner
+output are never printed, and unusual characters in file names are replaced with `?`.
+
+| Status | Meaning |
+|---|---|
+| `[ok]` / `pass` | The check ran and matched nothing |
+| `[!]` / `finding` | Something to review, listed below the line |
+| `[skipped]` | Not run: tool missing, network not allowed, nothing to check, or `--ignore` |
+| `[failed]` | The scanner ran but gave no usable result, or passed the `--timeout` |
+| `[partial]` | Part of the scope could not be read or decided |
+
+With `--ci` the exit status is 0 for clean, 1 for findings and 2 when a check failed or was partial; wrong
+usage is always 3. A missing scanner does not fail the build unless you add `--require-scanners`. Accept a
+reviewed false positive with `--ignore CHECK_ID`, which stays visible in the report as skipped.
+
+`--json FILE` (`-` for stdout) writes a report with a `schema_version`, the overall `result`, and for each check
+its `check_id`, `status`, `scope`, `tool`, `tool_version`, `tool_exit_status`, `evidence` and `limitations`. The
+version changes in its first number only when existing fields change meaning.
+
+It is pattern matching, so expect false positives and misses (in the sample above, an f-string SQL query was
+not flagged). A non-root `USER` in a Dockerfile does not prove that the container runs as non-root. Use it as a first pass, then run the
 `secure-project-audit` skill for a full review, and add missing baseline files with
 `scripts/bootstrap-project.sh` (see the [README](../README.md)).

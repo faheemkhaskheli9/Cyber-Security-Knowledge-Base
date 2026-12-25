@@ -15,4 +15,4 @@ jobs:
       - run: scripts/test-audit-patterns.sh
       # Warn only: Dependabot bumps .github/workflows/ alone; run scripts/sync-template-pins.sh after merging.
       - run: scripts/sync-template-pins.sh --check || echo "::warning::templates/*.yml action pins differ from .github/workflows; run scripts/sync-template-pins.sh"
-      - run: scripts/audit.sh . || true
+      - run: scripts/audit.sh .   # advisory: fails only if the audit itself breaks
