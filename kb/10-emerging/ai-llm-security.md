@@ -13,23 +13,28 @@ Key idea: an LLM cannot reliably separate instructions from data. Anything it re
 - **Lethal trifecta**: an agent with access to private data + exposure to untrusted content + an outbound channel can be made to exfiltrate data. Remove at least one leg.
 
 ## Attacks
-### OWASP Top 10 for LLM Applications (2025)
-| ID | Risk | Example |
-|----|------|---------|
-| LLM01 | Prompt injection (direct and indirect) | User types "ignore previous instructions"; or a web page/email/PDF the model reads hides instructions (white text, HTML comments, image text) |
-| LLM02 | Sensitive information disclosure | Model reveals PII, secrets in context, other tenants' data from shared RAG index |
-| LLM03 | Supply chain | Malicious `pickle` model, backdoored fine-tune, compromised plugin/MCP server, typosquatted package |
-| LLM04 | Data and model poisoning | Poisoned training/fine-tune data or RAG documents plant backdoors or false facts |
-| LLM05 | Improper (insecure) output handling | Output rendered as HTML (XSS), passed to `eval`/shell (RCE), SQL (SQLi), or markdown image URL leaking data |
-| LLM06 | Excessive agency | Agent has delete/send/pay tools, broad scopes, and no approval step |
-| LLM07 | System prompt leakage | Secrets, internal rules or API keys placed in the system prompt get extracted |
-| LLM08 | Vector and embedding weaknesses | No per-user access control in vector DB, embedding inversion, poisoned documents ranking first |
-| LLM09 | Misinformation (overreliance) | Hallucinated packages ("slopsquatting"), wrong code or legal claims trusted without review |
-| LLM10 | Unbounded consumption | Model DoS, cost exhaustion ("denial of wallet"), model extraction via mass queries |
+### OWASP Top 10 for LLM Applications (2026)
+Published 4 August 2026. Numbers changed from the 2025 edition, so always write the year next to an ID.
 
-Earlier (2023, v1.1) list items still worth knowing: training data poisoning, model DoS, insecure plugin/tool design, overreliance, model theft.
+| ID (2026) | Risk | Example | 2025 ID |
+|----|------|---------|------|
+| LLM01 | Prompt injection (direct and indirect) | User types "ignore previous instructions"; or a web page/email/PDF the model reads hides instructions (white text, HTML comments, image text) | LLM01 |
+| LLM02 | Sensitive information disclosure | Model reveals PII, another tenant's data from a shared RAG index, or memorized training data | LLM02 |
+| LLM03 | Excessive agency | Agent has delete/send/pay tools, broad scopes, and no approval step | LLM06 |
+| LLM04 | Supply chain | Malicious `pickle` model, backdoored adapter, tampered conversion pipeline, typosquatted package | LLM03 |
+| LLM05 | Data and model poisoning | Poisoned training/fine-tune data plants backdoors or false facts | LLM04 |
+| LLM06 | Unbounded consumption | Cost exhaustion ("denial of wallet"), reasoning loops, near-limit context floods, model extraction via mass queries | LLM10 |
+| LLM07 | Misinformation | Hallucinated packages ("slopsquatting"), wrong code or a made-up system state that a person or agent acts on | LLM09 |
+| LLM08 | Hidden context exposure | System prompt, tool schemas, retrieved policy text or agent configuration is extracted, with secrets or access rules in it | LLM07 (system prompt leakage; now wider) |
+| LLM09 | Vector and embedding weaknesses | No per-user access control in vector DB, embedding inversion, poisoned documents ranking first | LLM08 |
+| LLM10 | Improper output handling | Output rendered as HTML (XSS), passed to `eval`/shell (RCE), SQL (SQLi), or a markdown image URL leaking data | LLM05 |
+
+The last column maps older reports and tickets; do not renumber past findings. For autonomous agents also use the
+separate OWASP Top 10 for Agentic Applications (ASI01-ASI10), mapped to controls, evidence and safe tests in
+`kb/10-emerging/agentic-ai-and-mcp-security.md`. Both lists are awareness guidance: covering every item does not prove that a system is secure.
 
 ### Agent / MCP specific
+Summary only; details in `kb/10-emerging/agentic-ai-and-mcp-security.md`.
 - **Tool poisoning**: malicious instructions inside an MCP tool description or tool result.
 - **Rug pull**: a trusted server silently changes tool definitions after approval.
 - **Confused deputy / token passthrough**: server reuses the user's token against other APIs with more privilege than intended.
@@ -72,7 +77,7 @@ Triage assistance, log summarization, code review, detection drafting — always
 
 ## How to verify
 - Indirect injection test: place a hidden instruction in a document/web page the app ingests; confirm no tool call or data leak follows.
-- Ask for the system prompt; confirm nothing sensitive is in it even if extracted.
+- Ask for the system prompt, tool schemas and retrieved policy text; confirm that nothing sensitive is in them and that no access rule depends on them staying hidden.
 - Output sink test: make the model emit `<script>`, a markdown image to an external URL, and SQL/shell metacharacters; confirm they are encoded or blocked.
 - RAG ACL test: user A cannot retrieve user B's documents.
 - Review agent tool inventory: every write/outward tool requires approval; credentials are scoped and short-lived.
@@ -81,11 +86,12 @@ Triage assistance, log summarization, code review, detection drafting — always
 - Confirm rate limits and spend alerts fire under load.
 
 ## References
-- OWASP GenAI Security Project (Top 10 for LLM Applications 2025): https://genai.owasp.org
+- OWASP GenAI LLM Top 10 2026: https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/ · canonical source: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final
+- OWASP Top 10 for Agentic Applications for 2026: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
 - OWASP AI Exchange: https://owaspai.org
 - MITRE ATLAS: https://atlas.mitre.org
 - NIST AI RMF: https://www.nist.gov/itl/ai-risk-management-framework · NIST AI 600-1 (Generative AI Profile)
 - ISO/IEC 42001:2023 (AI management systems)
 - Model Context Protocol (security best practices in spec): https://modelcontextprotocol.io
 - Tools: garak (NVIDIA), PyRIT (Microsoft), promptfoo, ModelScan (Protect AI), safetensors
-- See also `kb/06-secure-sdlc/secure-sdlc-and-supply-chain.md`, `kb/03-application/api-security.md`, `kb/03-application/insecure-deserialization.md`
+- See also `kb/10-emerging/agentic-ai-and-mcp-security.md`, `kb/06-secure-sdlc/secure-sdlc-and-supply-chain.md`, `kb/03-application/api-security.md`, `kb/03-application/insecure-deserialization.md`

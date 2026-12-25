@@ -89,6 +89,7 @@
 
 ## Emerging and specialist
 
+- [Agentic AI & MCP Security](kb/10-emerging/agentic-ai-and-mcp-security.md): Agentic AI security protects systems in which a model plans, calls tools, keeps memory and acts for a user with limited supervision, including tools reached through the Model Context Protocol (MCP) and messages between agents.
 - [AI & LLM Security](kb/10-emerging/ai-llm-security.md): Security of applications built on large language models (chatbots, RAG systems, coding assistants, autonomous agents with tools) and of the ML pipeline behind them (data, training, model files, serving).
 - [IoT, OT/ICS, Social Engineering, Physical & Quantum](kb/10-emerging/iot-ot-social-physical.md): Four domains where security fails outside the classic IT stack: IoT: connected consumer and enterprise devices (cameras, routers, sensors, smart building gear).
 - [Post-Quantum Cryptography (PQC)](kb/10-emerging/post-quantum-cryptography.md): A large fault-tolerant quantum computer running Shor's algorithm would break RSA, Diffie-Hellman and elliptic-curve cryptography.

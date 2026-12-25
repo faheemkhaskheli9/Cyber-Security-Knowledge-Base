@@ -21,6 +21,11 @@
  {"q": "PKCE and redirect URI validation", "expect": ["oauth-oidc-security"]},
  {"q": "canary tokens to detect intruders", "expect": ["deception-and-honeytokens"]},
  {"q": "wildcard subdomain takeover dangling DNS record", "expect": ["attack-surface-management", "wireless-dns-ddos"]},
+ {"q": "PostgreSQL upgraded from 14 still lets PUBLIC create objects in the public schema", "expect": ["database-security"]},
+ {"q": "pooled connection leaks tenant context between requests row level security", "expect": ["database-security"]},
+ {"q": "OWASP agentic top 10 agent goal hijack tool misuse", "expect": ["agentic-ai-and-mcp-security"]},
+ {"q": "MCP server tool poisoning and token passthrough", "expect": ["agentic-ai-and-mcp-security"]},
+ {"q": "poisoned agent memory persists across sessions", "expect": ["agentic-ai-and-mcp-security"]},
  {"q": "best pasta carbonara dinner", "expect": []},
  {"q": "cheap flights to Lisbon in summer", "expect": []},
  {"q": "how do I centre a div with flexbox", "expect": []}
