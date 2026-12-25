@@ -1451,25 +1451,26 @@
     {
      "section": "How to verify",
      "anchor": "how-to-verify",
-     "line": 83
+     "line": 90
     },
     {
      "section": "References",
      "anchor": "references",
-     "line": 99
+     "line": 123
     }
    ],
    "sources": [
     "https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html",
     "https://www.postgresql.org/docs/current/client-authentication.html",
     "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+    "https://www.postgresql.org/docs/current/ddl-schemas.html",
     "https://www.postgresql.org/docs/current/ssl-tcp.html",
     "https://dev.mysql.com/doc/refman/8.4/en/security-guidelines.html",
     "https://www.mongodb.com/docs/manual/administration/security-checklist/",
     "https://redis.io/docs/latest/operate/oss_and_stack/management/security/",
     "https://www.cisecurity.org/cis-benchmarks"
    ],
-   "sha256": "a0ced5efd9e7499d2017a9322fe333638b2f870c3f4f795e11b4c8f4b818ff3e"
+   "sha256": "3a3f4516e174f35739e3326e2e86733b99cffa547dddaa4ecacb5041c62c6343"
   },
   {
    "topic": "firmware-and-boot-security",
@@ -3525,23 +3526,87 @@
    "sha256": "996a5d297f47a162c89639c7a7e5ebec0a1bc7cd0e91df85652f21b11324d61e"
   },
   {
+   "topic": "agentic-ai-and-mcp-security",
+   "path": "kb/10-emerging/agentic-ai-and-mcp-security.md",
+   "category": "10-emerging",
+   "title": "Agentic AI & MCP Security",
+   "summary": "Agentic AI security protects systems in which a model plans, calls tools, keeps memory and acts for a user with limited supervision, including tools reached through the Model Context Protocol (MCP) and messages between agents.",
+   "covers": [
+    "ASI01 Agent goal hijack",
+    "ASI02 Tool misuse and exploitation",
+    "ASI03 Identity and privilege abuse",
+    "ASI04 Agentic supply chain vulnerabilities",
+    "ASI05 Unexpected code execution",
+    "ASI06 Memory and context poisoning",
+    "ASI07 Insecure inter-agent communication",
+    "ASI08 Cascading failures",
+    "ASI09 Human-agent trust exploitation",
+    "ASI10 Rogue agents",
+    "Tool poisoning",
+    "Rug pull",
+    "Tool shadowing",
+    "Confused deputy",
+    "Token passthrough",
+    "Local server compromise"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 8
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 14
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 40
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 75
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 94
+    }
+   ],
+   "sources": [
+    "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+    "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+    "https://modelcontextprotocol.io/docs/latest/tutorials/security/security_best_practices",
+    "https://atlas.mitre.org"
+   ],
+   "sha256": "da8dd97a8037f39a85b5047f6234fdb1ab3caeb93a32b6143f5715ac6bd00219"
+  },
+  {
    "topic": "ai-llm-security",
    "path": "kb/10-emerging/ai-llm-security.md",
    "category": "10-emerging",
    "title": "AI & LLM Security",
    "summary": "Security of applications built on large language models (chatbots, RAG systems, coding assistants, autonomous agents with tools) and of the ML pipeline behind them (data, training, model files, serving).",
    "covers": [
-    "OWASP Top 10 for LLM Applications (2025)",
+    "OWASP Top 10 for LLM Applications (2026)",
     "LLM01 Prompt injection (direct and indirect)",
     "LLM02 Sensitive information disclosure",
-    "LLM03 Supply chain",
-    "LLM04 Data and model poisoning",
-    "LLM05 Improper (insecure) output handling",
-    "LLM06 Excessive agency",
-    "LLM07 System prompt leakage",
-    "LLM08 Vector and embedding weaknesses",
-    "LLM09 Misinformation (overreliance)",
-    "LLM10 Unbounded consumption",
+    "LLM03 Excessive agency",
+    "LLM04 Supply chain",
+    "LLM05 Data and model poisoning",
+    "LLM06 Unbounded consumption",
+    "LLM07 Misinformation",
+    "LLM08 Hidden context exposure",
+    "LLM09 Vector and embedding weaknesses",
+    "LLM10 Improper output handling",
     "Agent / MCP specific",
     "Tool poisoning",
     "Rug pull",
@@ -3569,27 +3634,29 @@
     {
      "section": "Defenses",
      "anchor": "defenses",
-     "line": 42
+     "line": 47
     },
     {
      "section": "How to verify",
      "anchor": "how-to-verify",
-     "line": 73
+     "line": 78
     },
     {
      "section": "References",
      "anchor": "references",
-     "line": 83
+     "line": 88
     }
    ],
    "sources": [
-    "https://genai.owasp.org",
+    "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+    "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final",
+    "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
     "https://owaspai.org",
     "https://atlas.mitre.org",
     "https://www.nist.gov/itl/ai-risk-management-framework",
     "https://modelcontextprotocol.io"
    ],
-   "sha256": "e3eb2b7c7205a076b137fdc20ae8b4bb333c66c047c7f398c34403f291f45c45"
+   "sha256": "07bcd3e01b3502462d8abd3c0fefe12d3886c1bb9bb9138069a8b11e28fdaa88"
   },
   {
    "topic": "iot-ot-social-physical",

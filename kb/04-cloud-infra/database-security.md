@@ -46,7 +46,9 @@ Protecting the database tier itself: relational engines (PostgreSQL, MySQL/Maria
 
 ### Authorization (least privilege)
 - Separate roles: **owner** (owns objects, used only by migrations), **app_rw** (DML on the tables it needs), **app_ro** (reporting), **admin** (humans, through PAM, MFA, session logging).
-- PostgreSQL: on versions before 15, `REVOKE CREATE ON SCHEMA public FROM PUBLIC;` (15+ already does this). Grant per schema, not per database.
+- PostgreSQL: run `REVOKE CREATE ON SCHEMA public FROM PUBLIC;` in every database that was created on version 14 or older. PostgreSQL 15 changed the default only for new databases; one that was upgraded keeps its old grant. Check the effective privilege (see How to verify), not the version number.
+- A schema in `search_path` means trusting everyone who can create objects in it. Set the path per role (`ALTER ROLE app_rw SET search_path = app;`), qualify names in migrations, and set `search_path` on every `SECURITY DEFINER` function.
+- Grant per schema, not per database.
   ```sql
   CREATE ROLE app_rw LOGIN;
   GRANT USAGE ON SCHEMA app TO app_rw;
@@ -59,9 +61,14 @@ Protecting the database tier itself: relational engines (PostgreSQL, MySQL/Maria
   ALTER TABLE app.invoices ENABLE ROW LEVEL SECURITY;
   ALTER TABLE app.invoices FORCE ROW LEVEL SECURITY;
   CREATE POLICY tenant_isolation ON app.invoices
-    USING (tenant_id = current_setting('app.tenant_id')::uuid);
+    USING      (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)
+    WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
   ```
+  With no tenant set, the expression is NULL and no row matches. `NULLIF` is needed because, after a `SET LOCAL` ends, a pooled connection returns an empty string and not NULL.
   The app sets `app.tenant_id` per transaction (`SET LOCAL`) from the authenticated session, never from user input.
+  - **Limit of this pattern:** it protects against a forgotten `WHERE` in trusted code. It is not a boundary against someone who can run any SQL as `app_rw` (SQL injection, a shared console), because that person can set `app.tenant_id` too. For that threat use a separate role, schema or database per tenant.
+  - **Whole-table operations skip RLS.** `TRUNCATE` and `REFERENCES` are controlled only by table privileges, so never grant them (or `ALL`) to the app role.
+  - **Pooling:** use `SET LOCAL` inside a transaction. A plain `SET` stays on the connection and hands one tenant's context to the next request.
 - Keep dangerous features off: SQL Server `xp_cmdshell` (disabled by default), MySQL `local_infile=0` and `secure_file_priv` set to a dedicated directory or `NULL`, untrusted PostgreSQL extensions not installed.
 
 ### Encryption
@@ -88,17 +95,34 @@ Protecting the database tier itself: relational engines (PostgreSQL, MySQL/Maria
   SELECT usename, ssl, version FROM pg_stat_ssl JOIN pg_stat_activity USING (pid);  -- every session ssl = t
   SELECT relname, relrowsecurity, relforcerowsecurity FROM pg_class WHERE relname = 'invoices';
   SHOW password_encryption;                                            -- scram-sha-256
+  SELECT has_schema_privilege('app_rw', 'public', 'CREATE');           -- f, also after an upgrade from 14 or older
+  SELECT nspname, nspacl FROM pg_namespace WHERE nspname = 'public';   -- no "=UC" entry (CREATE for PUBLIC)
+  SELECT grantee, privilege_type FROM information_schema.role_table_grants
+   WHERE table_schema = 'app' AND privilege_type IN ('TRUNCATE','REFERENCES','TRIGGER');  -- owner only
+  SELECT rolname, rolconfig FROM pg_roles WHERE rolname = 'app_rw';    -- expected search_path
   ```
   Client check: `psql "host=db.internal dbname=appdb user=app_rw sslmode=verify-full sslrootcert=ca.pem"` succeeds and the same connection with `sslmode=disable` is rejected.
 - MySQL: `SHOW VARIABLES WHERE Variable_name IN ('require_secure_transport','local_infile','secure_file_priv');` and `SELECT user, host, plugin FROM mysql.user;` (no empty users, no `%` host for admin accounts).
 - Redis: `redis-cli -h <host> PING` without credentials returns `NOAUTH`; `ACL LIST` shows no user with `+@all` except admin.
 - MongoDB: connecting without credentials and running `db.adminCommand({listDatabases: 1})` fails with an authorization error.
-- RLS test: as `app_rw` with `app.tenant_id` set to tenant A, a `SELECT` returns zero rows of tenant B.
+- RLS tests, on a local database with two made-up tenants, connected as `app_rw` (not as owner or superuser):
+
+  | Test | Expected |
+  |---|---|
+  | Tenant A selects, updates and deletes a row of B | 0 rows each time, no error |
+  | Tenant A inserts a row for B, or changes its own row's `tenant_id` to B | Error: violates row-level security policy |
+  | No tenant set, on a new connection | 0 rows |
+  | `SET LOCAL` in one transaction, then a query in the next one on the same connection | 0 rows |
+  | Same through the real pool, with A and B requests alternating | Each sees only its own rows |
+  | `TRUNCATE` as `app_rw` | Permission denied |
+  | Owner before and after `FORCE ROW LEVEL SECURITY` | All rows before; policy applies after |
+
+  Prerequisites: PostgreSQL 9.5 or later for RLS. These results were reproduced on PostgreSQL 16 with synthetic data, except the pooler row, which depends on your pooler.
 - Benchmark scans: CIS Benchmarks for PostgreSQL, MySQL, SQL Server, MongoDB; `prowler` checks for RDS/Azure SQL/Cloud SQL public access, encryption and backups.
 
 ## References
 - OWASP Database Security Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html
-- PostgreSQL docs, Client Authentication: https://www.postgresql.org/docs/current/client-authentication.html · Row Security Policies: https://www.postgresql.org/docs/current/ddl-rowsecurity.html · Secure TCP/IP Connections with SSL: https://www.postgresql.org/docs/current/ssl-tcp.html
+- PostgreSQL docs, Client Authentication: https://www.postgresql.org/docs/current/client-authentication.html · Row Security Policies: https://www.postgresql.org/docs/current/ddl-rowsecurity.html · Schemas and `search_path`: https://www.postgresql.org/docs/current/ddl-schemas.html · Secure TCP/IP Connections with SSL: https://www.postgresql.org/docs/current/ssl-tcp.html
 - MySQL 8.4 Reference Manual, Security Guidelines: https://dev.mysql.com/doc/refman/8.4/en/security-guidelines.html
 - MongoDB Security Checklist: https://www.mongodb.com/docs/manual/administration/security-checklist/
 - Redis security: https://redis.io/docs/latest/operate/oss_and_stack/management/security/
