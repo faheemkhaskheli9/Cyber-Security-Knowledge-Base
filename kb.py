@@ -39,6 +39,7 @@ K1, B = 1.2, 0.75
 STRONG_COVERAGE = 0.5  # share of the question's information a topic contains; below this a hit is "weak"
 MIN_COVERAGE = 0.3     # below this it is not a hit
 SECTION_WEIGHT = 0.5   # best section's score, added to the topic's
+TITLE_BONUS = 0.5  # score factor added when the title holds the whole query, in proportion to its share
 HEAD_WEIGHT = 3        # title and covered attacks count this many times
 MAX_COVERS = 8         # attack names shown per topic in the index files
 STOP = set("""a an and are as at be but by can do does each every few for from get has have how i if in into is it its
@@ -188,8 +189,10 @@ def search(query, recs, limit=5):
     for r, (score, _) in zip(recs, bm25([Counter(words(r["section"] + " " + r["text"])) for r in recs], terms)):
         if score > best.get(r["path"], (-1,))[0]:
             best[r["path"]] = (score, r)
-    hits = [(score + SECTION_WEIGHT * best[path][0], coverage, best[path][1])
-            for path, (score, coverage) in zip(by_topic, bm25(docs, terms)) if coverage >= MIN_COVERAGE]
+    # A query that names a topic must beat a topic that only shares some of those words.
+    named = [share for _, share in bm25([Counter(words(rs[0]["title"])) for rs in by_topic.values()], terms)]
+    hits = [((score + SECTION_WEIGHT * best[path][0]) * (1 + TITLE_BONUS * title), coverage, best[path][1])
+            for path, title, (score, coverage) in zip(by_topic, named, bm25(docs, terms)) if coverage >= MIN_COVERAGE]
     return sorted(hits, key=lambda h: (-h[0], h[2]["path"]))[:limit]
 
 

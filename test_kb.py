@@ -84,6 +84,9 @@ def test_command_line():
     first = json.loads(out.splitlines()[0])
     assert code == 0 and len(out.splitlines()) == 2
     assert first["topic"] == "server-side-request-forgery" and first["match"] == "strong"
+    for name, want in {"threat modeling": "threat-modeling"}.items():
+        out = run("search", name, "-n", "1", "--json")[1]
+        assert json.loads(out)["topic"] == want, f"a topic's own name must rank it first: {name}"
     code, out, err = run("search", "zzqx", "qqvw")
     assert code == 1 and not out and "no topic" in err
     code, out, _ = run("read", "kb/03-application/server-side-request-forgery.md", "How to verify")
