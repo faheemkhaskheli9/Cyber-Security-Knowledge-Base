@@ -1,0 +1,3 @@
+# Reviewed false positives (ordinary prose, no secret). Each line excludes one finding in one commit.
+30def391bfa3f05afb2c5cfa09d8c4f6ccc3ae9f:kb/03-application/owasp-top10.md:generic-api-key:13
+3f1a9eaf6fc89e4ffb764155f430fa456837e184:.gitleaksignore:generic-api-key:1

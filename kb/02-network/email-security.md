@@ -105,7 +105,7 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=reject; sp=reject; np=reject; adkim=s; as
 - Retire legacy authentication (POP/IMAP/SMTP AUTH with basic auth).
 
 ### People and process
-- **Phishing-resistant MFA** (FIDO2/passkeys, smart cards) for email and IdP. OTP and push are bypassed by AitM kits. Add conditional access (device compliance, token binding where available).
+- **Phishing-resistant MFA** (FIDO2/passkeys, smart cards) for email and IdP. OTP and push are bypassed by AitM kits. Add conditional access (device compliance, device-bound sessions where available).
 - **Report button** in the mail client that sends to a triage mailbox or SOAR. Give fast feedback, auto-pull the same message from all inboxes, and measure report rate, not just click rate.
 - **Training**: short, frequent, role-based (finance, HR, executives, assistants). Simulations should teach, not punish.
 - **BEC payment-verification process** (written, mandatory, no exceptions for urgency or seniority):
@@ -143,4 +143,4 @@ openssl s_client -starttls smtp -connect mx1.example.com:25 -servername mx1.exam
 - Google "Email sender guidelines" · Yahoo "Sender best practices" · BIMI Group specification
 - M3AAWG best practices · CISA BOD 18-01 · UK NCSC email security guidance · FBI IC3 BEC public service announcements
 - MITRE ATT&CK T1566 (Phishing), T1027.006 (HTML Smuggling), T1528 (Steal Application Access Token)
-- See also `kb/02-network/wireless-dns-ddos.md`, `kb/05-identity-crypto/identity-access.md`, `kb/08-defensive/soc-detection-ir.md`, `kb/10-emerging/iot-ot-social-physical.md`, `kb/04-cloud-infra/saas-security.md`, `kb/05-identity-crypto/passkeys-and-webauthn.md`
+- See also `kb/02-network/wireless-dns-ddos.md`, `kb/05-identity-crypto/identity-access.md`, `kb/08-defensive/soc-detection-ir.md`, `kb/10-emerging/iot-ot-social-physical.md`, `kb/04-cloud-infra/saas-security.md`, `kb/05-identity-crypto/passkeys-and-webauthn.md`, `kb/10-emerging/social-engineering-and-deepfakes.md`

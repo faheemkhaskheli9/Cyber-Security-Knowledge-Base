@@ -112,4 +112,4 @@ spec: { podSelector: {}, policyTypes: [Ingress, Egress] }
 - NIST SP 800-190 (Application Container Security Guide)
 - OWASP Docker Security Cheat Sheet and Kubernetes Security Cheat Sheet: https://cheatsheetseries.owasp.org/
 - CNCF Cloud Native Security Whitepaper · Falco: https://falco.org · Kyverno: https://kyverno.io · Sigstore: https://sigstore.dev
-- See also `kb/04-cloud-infra/cloud-security.md`, `kb/06-secure-sdlc/cicd-security.md`, `kb/06-secure-sdlc/secure-sdlc-and-supply-chain.md`, `kb/05-identity-crypto/secrets-management.md`
+- See also `kb/04-cloud-infra/cloud-security.md`, `kb/06-secure-sdlc/cicd-security.md`, `kb/06-secure-sdlc/secure-sdlc-and-supply-chain.md`, `kb/05-identity-crypto/secrets-management.md`, `kb/04-cloud-infra/kubernetes-security.md`

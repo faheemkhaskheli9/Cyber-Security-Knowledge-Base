@@ -9,7 +9,7 @@ Locate the KB (this repo, or `$CYBERSEC_KB`, or `~/cybersec-kb`). Read the relev
 
 ## Procedure
 1. **Recon**: identify languages, frameworks, entry points, auth, data stores, deployment (Docker/K8s/cloud), CI.
-2. **Automated pass**: run `scripts/audit.sh <project-path>` (secrets patterns, risky files, missing baseline files, dependency/tool scans if installed).
+2. **Automated pass**: run `scripts/audit.sh <project-path>` (secrets patterns, risky files, missing baseline files, dependency/tool scans if installed). Add `--network` for npm audit, pip-audit and trivy only when the user agrees to send package names to outside services. Report skipped, failed and partial checks as gaps, not as clean.
 3. **Manual review** by priority (see `kb/03-application/owasp-top10.md`):
    - Secrets in code/history/config → `kb/05-identity-crypto/secrets-management.md`
    - Injection, XSS, SSRF, path traversal, deserialization, command exec
@@ -36,6 +36,13 @@ Locate the KB (this repo, or `$CYBERSEC_KB`, or `~/cybersec-kb`). Read the relev
    - Endpoint and server fleet (EDR coverage, tamper protection, ASR/application control) → `kb/08-defensive/endpoint-security-and-edr.md`
    - Virtualization hosts (management network, lockdown mode, Secure Boot/execInstalledOnly, AD join, backups) → `kb/04-cloud-infra/virtualization-and-hypervisor-security.md`
    - VPNs, firewalls and other edge appliances (exposed management, KEV patching, off-box logs, compromise response) → `kb/02-network/edge-device-security.md`
+   - HTML output and DOM sinks (contextual encoding, sanitizer, CSP, Trusted Types) → `kb/03-application/cross-site-scripting.md`
+   - Queries, shell commands, templates and other interpreters fed with input (parameters, allowlists) → `kb/03-application/sql-injection-and-injection-family.md`
+   - Cookie-authenticated state changes (SameSite, token or Fetch Metadata checks, no writes on GET) → `kb/03-application/cross-site-request-forgery.md`
+   - Kubernetes clusters (RBAC, pod security, network policy, admission, secrets) → `kb/04-cloud-infra/kubernetes-security.md`
+   - DNS zones (dangling records, registrar lock, DNSSEC, change alerts) → `kb/02-network/dns-security.md`
+   - LLM agents and MCP servers (tool permissions, untrusted content, approval, token handling) → `kb/10-emerging/agentic-ai-and-mcp-security.md`
+   - Smart contracts and their signing process (access control, oracles, upgrades, admin keys) → `kb/10-emerging/smart-contract-security.md`
 4. **Report**: table of findings – Severity (Critical/High/Med/Low/Info), Location (`file:line`), Issue, Fix. Be concrete; no speculative noise.
 5. **Fix**: apply safe fixes directly; add missing baseline files from `templates/`; for risky or breaking changes, ask first.
 6. **Verify**: re-run tests/linters/`audit.sh`; state what remains.
