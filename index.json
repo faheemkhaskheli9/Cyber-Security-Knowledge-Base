@@ -234,6 +234,63 @@
    "sha256": "9a2297da59878218d0591d654ed81e624913b12ee798a377d9d0f9bd9ac7ff67"
   },
   {
+   "topic": "dns-security",
+   "path": "kb/02-network/dns-security.md",
+   "category": "02-network",
+   "title": "DNS Security",
+   "summary": "DNS security protects the system that turns names into addresses, in three roles: the domain registration, the authoritative servers that publish your records, and the recursive resolvers your users and servers ask.",
+   "covers": [
+    "Registrar or DNS account takeover",
+    "Subdomain takeover",
+    "Expired domain",
+    "Cache poisoning",
+    "DNS tunneling",
+    "Domain generation and fast flux",
+    "Encrypted DNS bypass",
+    "Reflection and amplification",
+    "Zone data leakage"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 11
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 26
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 56
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 69
+    }
+   ],
+   "sources": [
+    "https://csrc.nist.gov/pubs/sp/800/81/r3/final",
+    "https://blog.apnic.net/2026/04/14/nist-updates-its-secure-dns-deployment-guide-what-operators-need-to-know",
+    "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/10-Test_for_Subdomain_Takeover",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "sha256": "cc1da92d1b5371f1effdd47cfe99763b024cefe92dc3cdde76d2f6248d212163"
+  },
+  {
    "topic": "edge-device-security",
    "path": "kb/02-network/edge-device-security.md",
    "category": "02-network",
@@ -355,7 +412,7 @@
     "https://www.rfc-editor.org/rfc/rfc9991",
     "https://www.rfc-editor.org/rfc/rfc7489"
    ],
-   "sha256": "36f447342964b7f88c15b8399ffc35f4116f0dfbb7e68b486af50cb01a77cf84"
+   "sha256": "573b1e002d4a339e04e62c3ea4bf061ecc46cd2a7b4a9408722862f695084609"
   },
   {
    "topic": "network-security",
@@ -416,7 +473,64 @@
     "https://zeek.org",
     "https://nmap.org/book/man.html"
    ],
-   "sha256": "7f2e47bf12e91c589e799133ec5d9542ff56be5b2d8bf39e563f0032d9758a0c"
+   "sha256": "d5ab970c76f7174f85eccfb46990beb035901634b49b16e77c6c1679233c33ea"
+  },
+  {
+   "topic": "secure-remote-access-and-ztna",
+   "path": "kb/02-network/secure-remote-access-and-ztna.md",
+   "category": "02-network",
+   "title": "Secure Remote Access and ZTNA",
+   "summary": "Secure remote access lets staff, administrators and vendors reach internal systems from outside without exposing those systems to the internet.",
+   "covers": [
+    "Stolen credentials without MFA",
+    "Session token theft",
+    "Gateway exploitation",
+    "Over-broad reach",
+    "Unmanaged or infected device",
+    "Remote tool abuse",
+    "Exposed RDP or SSH",
+    "Connector compromise",
+    "Help-desk reset"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 11
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 24
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 60
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 68
+    }
+   ],
+   "sources": [
+    "https://cisa.gov/resources-tools/resources/modern-approaches-network-access-security",
+    "https://www.ic3.gov/CSA/2024/240618.pdf",
+    "https://csrc.nist.gov/pubs/sp/1800/35/final",
+    "https://pages.nist.gov/zero-trust-architecture/"
+   ],
+   "sha256": "9ce6c7cce81a609bc549beebfc29a386df1fb1965b49594e150b2e4d961cc829"
   },
   {
    "topic": "wireless-dns-ddos",
@@ -460,12 +574,71 @@
    "sources": [
     "https://csrc.nist.gov/pubs/sp/800/153/final",
     "https://www.wi-fi.org/discover-wi-fi/security",
-    "https://csrc.nist.gov/pubs/sp/800/81/2/final",
+    "https://csrc.nist.gov/pubs/sp/800/81/r3/final",
     "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/10-Test_for_Subdomain_Takeover",
     "https://www.cisa.gov/news-events/news/understanding-and-responding-distributed-denial-service-attacks",
     "https://www.rfc-editor.org/rfc/rfc2827"
    ],
-   "sha256": "ae12c30e597a0933ff308a0cf4cbb0f338c7807f6f481ff6673eaa5784528ff7"
+   "sha256": "9f4138cf5da7a01360fd03e18834545d8fe5d216bbf2d5645ba74ee47ff22d6f"
+  },
+  {
+   "topic": "wireless-security",
+   "path": "kb/02-network/wireless-security.md",
+   "category": "02-network",
+   "title": "Wireless (Wi-Fi) Security",
+   "summary": "Wireless security protects Wi-Fi networks and the clients that join them: encryption, authentication, separation of users, and detection of rogue access points.",
+   "covers": [
+    "Offline guessing of WPA2-PSK",
+    "Transition-mode downgrade",
+    "Evil twin",
+    "Enterprise credential theft",
+    "Deauthentication",
+    "Client isolation bypass (AirSnitch, NDSS 2026)",
+    "Rogue AP on the wired LAN",
+    "Weak onboarding"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 11
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 27
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 59
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 66
+    }
+   ],
+   "sources": [
+    "https://www.wi-fi.org/system/files/WPA3%20Specification%20v3.4.pdf",
+    "https://www.wi-fi.org/discover-wi-fi/security",
+    "https://securew2.com/blog/wpa3-transition-mode",
+    "https://www.cs.ucr.edu/%7Ezhiyunq/pub/ndss26_airsnitch.pdf",
+    "https://www.sans.org/blog/airsnitch-wi-fi-client-isolation-what-security-teams-actually-need-know",
+    "https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/225587-review-and-recommendations-for.html",
+    "https://csrc.nist.gov/pubs/sp/800/153/final"
+   ],
+   "sha256": "02585588c64bb109ffeb7933b045a3d43492242fe21dc153bf3e6c91011920df"
   },
   {
    "topic": "api-security",
@@ -577,7 +750,7 @@
    "sources": [
     "https://xsleaks.dev"
    ],
-   "sha256": "4efc88725e02304baeb55e93234df97d1ba2b3f25ece3b2cbd929f52747e79a7"
+   "sha256": "a8c5215b62c0696c36b5eecb1b5d85b82cf94a85fd01ec6398506479fb31ae55"
   },
   {
    "topic": "browser-extension-security",
@@ -711,7 +884,122 @@
     "https://www.postgresql.org/docs/current/explicit-locking.html",
     "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/"
    ],
-   "sha256": "bc7c46b212cbd0baea1b93140d7baa59fb35cebff03790fe21a7973258de2ee7"
+   "sha256": "7c0f855b70c49f6b572158a8234ec0a19c89f3c7c5ec0bc2691433bc36040a6f"
+  },
+  {
+   "topic": "cross-site-request-forgery",
+   "path": "kb/03-application/cross-site-request-forgery.md",
+   "category": "03-application",
+   "title": "Cross-Site Request Forgery, Clickjacking and CORS",
+   "summary": "Cross-site request forgery (CSRF) makes a victim's browser send a state-changing request to a site where the victim is logged in, and the browser attaches the session cookie by itself.",
+   "covers": [
+    "Forged form post",
+    "State change on GET",
+    "Login CSRF",
+    "Simple-request JSON",
+    "Sibling subdomain attack",
+    "Method override",
+    "Clickjacking",
+    "Reflected CORS origin",
+    "Weak origin matching"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 11
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 24
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 59
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 73
+    }
+   ],
+   "sources": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
+    "https://www.w3.org/TR/fetch-metadata/",
+    "https://pkg.go.dev/net/http@go1.25#CrossOriginProtection"
+   ],
+   "sha256": "50451b20c085e5f0b878844d3c127a66b4873a066565dda939dcfeecff58155d"
+  },
+  {
+   "topic": "cross-site-scripting",
+   "path": "kb/03-application/cross-site-scripting.md",
+   "category": "03-application",
+   "title": "Cross-Site Scripting (XSS)",
+   "summary": "Cross-site scripting is running attacker-controlled JavaScript in another user's browser under your site's origin, because untrusted data was treated as markup or code.",
+   "covers": [
+    "Reflected XSS",
+    "Stored XSS",
+    "DOM-based XSS",
+    "Framework escape hatches",
+    "Dangerous URLs",
+    "Mutation XSS",
+    "CSP bypass",
+    "Blind XSS"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 11
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 25
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 74
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 81
+    }
+   ],
+   "sources": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API",
+    "https://web.dev/articles/trusted-types"
+   ],
+   "sha256": "e577a30f19558bb65e2a0bb31f7992d70b9b13b3727b70b86058bc11454ce45d"
   },
   {
    "topic": "file-upload-security",
@@ -1118,7 +1406,7 @@
     "https://owasp.org/www-project-web-security-testing-guide/",
     "https://cwe.mitre.org/top25/"
    ],
-   "sha256": "f9fb4aa82879fa2f5d681ce1e6e1b95d50a29bb7063f6e2103e11ef86cee9ef7"
+   "sha256": "33feb2b0741394cacd926f6dfe83d7171f5d4a719b7b55024e888814b2bea532"
   },
   {
    "topic": "server-side-request-forgery",
@@ -1182,6 +1470,67 @@
     "https://docs.python.org/3/library/ipaddress.html"
    ],
    "sha256": "d08988ecf6235c73d78080e393bd28c7a09333cfd56b4197ca5e9591a89d29f3"
+  },
+  {
+   "topic": "sql-injection-and-injection-family",
+   "path": "kb/03-application/sql-injection-and-injection-family.md",
+   "category": "03-application",
+   "title": "SQL Injection and the Injection Family",
+   "summary": "Injection happens when untrusted input is mixed into a command or query and the interpreter reads part of it as instructions instead of data.",
+   "covers": [
+    "SQL injection",
+    "Second-order SQL injection",
+    "ORM and query-builder misuse",
+    "OS command injection",
+    "Argument injection",
+    "NoSQL injection",
+    "LDAP and XPath injection",
+    "XML external entities (XXE)",
+    "Template and expression injection",
+    "CRLF and log injection"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 11
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 27
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 66
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 73
+    }
+   ],
+   "sources": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/NoSQL_Security_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html"
+   ],
+   "sha256": "9cb73f04b8e044815358d3beb61a393982177ef140ae0635f3dc4ae6657f7c7e"
   },
   {
    "topic": "websocket-security",
@@ -1415,7 +1764,7 @@
     "https://kyverno.io",
     "https://sigstore.dev"
    ],
-   "sha256": "d2039cd0c5e2c58519eb1aceb8084b3d3c9a3cce32217cbcd560f7681e36eb34"
+   "sha256": "90e975047057e62b36a93c8aaf9e12cf31d4222032f669ebcb5954955465b634"
   },
   {
    "topic": "database-security",
@@ -1540,6 +1889,70 @@
     "https://github.com/chipsec/chipsec"
    ],
    "sha256": "a3ee6d7fadd236f690d429cd4f82dffef484b45c03174b551efa1aa3c58617f9"
+  },
+  {
+   "topic": "kubernetes-security",
+   "path": "kb/04-cloud-infra/kubernetes-security.md",
+   "category": "04-cloud-infra",
+   "title": "Kubernetes Security",
+   "summary": "Kubernetes security is the protection of a cluster's API, nodes, workloads and network so that one compromised pod does not become control of the cluster or the cloud account.",
+   "covers": [
+    "Insecure workload settings (K01)",
+    "RBAC escalation (K02)",
+    "Secret theft (K03)",
+    "Missing policy (K04)",
+    "Flat network (K05)",
+    "Exposed components (K06)",
+    "Vulnerable components (K07)",
+    "Cluster to cloud movement (K08)",
+    "Weak authentication (K09)",
+    "No useful logs (K10)"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 11
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 29
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 74
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 87
+    }
+   ],
+   "sources": [
+    "https://kubernetes.io/docs/concepts/security/security-checklist/",
+    "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+    "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+    "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/",
+    "https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/",
+    "https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/",
+    "https://gateway-api.sigs.k8s.io/",
+    "https://github.com/OWASP/www-project-kubernetes-top-ten",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html"
+   ],
+   "sha256": "17e6aabd41c5563ea8a3c98d240f5ac78e3d5e696f4fba228cf3b22394668027"
   },
   {
    "topic": "os-hardening",
@@ -2513,7 +2926,7 @@
     "https://disclose.io",
     "https://osv.dev"
    ],
-   "sha256": "76fb7ea556ceabee63e0943a115f51037c2877309bee3145c97371355d763460"
+   "sha256": "face0f345c55f6a7c048031c3c5dcc4d9a44580889a70d110fdc160193c222e1"
   },
   {
    "topic": "secure-code-review",
@@ -2765,6 +3178,62 @@
    "sha256": "89a8158aca889c93564c54755762eef1a5d1eee07d97413d77f29a69e496a424"
   },
   {
+   "topic": "purple-teaming",
+   "path": "kb/07-offensive/purple-teaming.md",
+   "category": "07-offensive",
+   "title": "Purple Teaming",
+   "summary": "Purple teaming is a collaborative exercise in which people who emulate attacks and people who detect them work openly together, technique by technique, to improve detection and response.",
+   "covers": [
+    "Phishing delivery (T1566)",
+    "Script execution (T1059)",
+    "Credential access (T1003)",
+    "Account discovery (T1087)",
+    "Remote services (T1021)",
+    "Inhibit recovery (T1490)"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 8
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 14
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 28
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 67
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 73
+    }
+   ],
+   "sources": [
+    "https://github.com/scythe-io/purple-team-exercise-framework",
+    "https://scythe.io/scythe-labs/purple-team-exercise-framework-v4",
+    "https://www.sans.org/blog/building-internal-red-team-go-purple-first",
+    "https://www.afm.nl/~/profmedia/files/onderwerpen/tiber/purple-teaming-guide.pdf?la=nl-nl",
+    "https://github.com/redcanaryco/atomic-red-team",
+    "https://github.com/mitre/caldera"
+   ],
+   "sha256": "aff4931d7ba7e477878b28910663238e2ce9cf77f27d681a3b81589feed9e246"
+  },
+  {
    "topic": "red-team-and-bug-bounty",
    "path": "kb/07-offensive/red-team-and-bug-bounty.md",
    "category": "07-offensive",
@@ -2810,7 +3279,61 @@
     "https://attack.mitre.org",
     "https://disclose.io"
    ],
-   "sha256": "208165ada26a7c7dee3c36513ed98601ac02152c7b68c5a21bb5714188e476e1"
+   "sha256": "c680dc07fd16ad0d813c7c3a1d4d5fb802d20a5b61f1d339406a0317874e373c"
+  },
+  {
+   "topic": "vulnerability-disclosure",
+   "path": "kb/07-offensive/vulnerability-disclosure.md",
+   "category": "07-offensive",
+   "title": "Vulnerability Disclosure Programs and Good-Faith Research",
+   "summary": "A vulnerability disclosure program (VDP) is a published way for anyone to report a security weakness, with rules for what testing is allowed and a promise about how reports are handled.",
+   "covers": [
+    "Testing beyond permission",
+    "Extortion dressed as research",
+    "Low-quality mass reports",
+    "Phishing through the intake",
+    "Leaked report queue",
+    "Silence",
+    "Duplicate and severity disputes"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 12
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 25
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 70
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 77
+    }
+   ],
+   "sources": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html",
+    "https://github.com/securitytxt/security-txt",
+    "https://github.com/disclose/dioterms"
+   ],
+   "sha256": "d43c3d62623a919708d5b4fc79cc4971398ca13d3a20f7c735418fd7783bccb8"
   },
   {
    "topic": "cloud-incident-response",
@@ -2934,6 +3457,61 @@
    "sha256": "dd58f069c8b1b72e7bc22e159ed5a91344192f04888cf1a8fd3c972588b8f665"
   },
   {
+   "topic": "detection-engineering",
+   "path": "kb/08-defensive/detection-engineering.md",
+   "category": "08-defensive",
+   "title": "Detection Engineering",
+   "summary": "Detection engineering is the practice of turning knowledge of attacker behavior into tested, versioned and maintained alerts.",
+   "covers": [
+    "Changing the artifact",
+    "Renamed or built-in tools",
+    "Hiding in an exclusion",
+    "Stopping telemetry",
+    "Slow activity",
+    "Alert flooding"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 12
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 24
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 81
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 88
+    }
+   ],
+   "sources": [
+    "https://attack.mitre.org/resources/updates/updates-october-2025/",
+    "https://mitre-attack.github.io/attack-data-model/docs/principles/attack-detections",
+    "https://attack.mitre.org/datacomponents",
+    "https://github.com/SigmaHQ/sigma",
+    "https://github.com/redcanaryco/atomic-red-team"
+   ],
+   "sha256": "95947c8c589d3b22c05d4089f074cd4159b9b164fb7c3cacdc5aa2ea7eb20a52"
+  },
+  {
    "topic": "dfir-malware-threat-intel",
    "path": "kb/08-defensive/dfir-malware-threat-intel.md",
    "category": "08-defensive",
@@ -2991,7 +3569,61 @@
     "https://www.first.org/tlp/",
     "http://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html"
    ],
-   "sha256": "008d5ca87c6a335f71a4ac1580e994f6e7e672c163e90b59d5e91cf27e847a4f"
+   "sha256": "57232b3fa8152bdf63cff44c1115d3137ec52b2d058d2e8c571e2f68b3cada51"
+  },
+  {
+   "topic": "digital-forensics",
+   "path": "kb/08-defensive/digital-forensics.md",
+   "category": "08-defensive",
+   "title": "Digital Forensics: Evidence Collection and Analysis",
+   "summary": "Digital forensics is the collection, examination, analysis and reporting of data from computers, networks, phones and cloud services in a way that preserves its integrity.",
+   "covers": [
+    "Log clearing",
+    "Timestamp changes",
+    "Memory-only tools",
+    "Encryption or wiping",
+    "Short-lived systems",
+    "Responder damage",
+    "Chain-of-custody gaps"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 12
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 25
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 70
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 77
+    }
+   ],
+   "sources": [
+    "https://www.nist.gov/publications/guide-integrating-forensic-techniques-incident-response",
+    "https://datatracker.ietf.org/doc/html/rfc3227",
+    "https://github.com/volatilityfoundation/volatility3"
+   ],
+   "sha256": "b26e7bfdb2e018edf639dc9ee6d849bb1e767d3ae2504e2907f842fd3c873d54"
   },
   {
    "topic": "endpoint-security-and-edr",
@@ -3121,6 +3753,60 @@
    "sha256": "fe8e262859cff2a15d460b19ddb615cb3b86af24bdb545b3eed5a3683e1fab05"
   },
   {
+   "topic": "malware-analysis-basics",
+   "path": "kb/08-defensive/malware-analysis-basics.md",
+   "category": "08-defensive",
+   "title": "Malware Analysis Basics",
+   "summary": "Malware analysis answers what a suspicious file does, how to recognize it and how to stop it.",
+   "covers": [
+    "Packing",
+    "Sandbox checks",
+    "Staged download",
+    "Abuse of trusted tools",
+    "Environment keying",
+    "Watching for lookups"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 12
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 17
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 29
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 89
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 96
+    }
+   ],
+   "sources": [
+    "https://www.sans.org/blog/designing-a-malware-analysis-lab-with-remnux",
+    "https://www.sentinelone.com/labs/building-a-custom-malware-analysis-lab-environment/",
+    "https://github.com/mandiant/capa",
+    "https://github.com/VirusTotal/yara-x"
+   ],
+   "sha256": "370ce3e8ba29af70393f217dd8efe96e1ed0d65554de38c14942173c9e927276"
+  },
+  {
    "topic": "ransomware-resilience",
    "path": "kb/08-defensive/ransomware-resilience.md",
    "category": "08-defensive",
@@ -3173,7 +3859,61 @@
     "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
     "https://www.nomoreransom.org"
    ],
-   "sha256": "01c49bd1a69f085cacdbbbbc1453603cd497429c65ed16804fd710cce00992d2"
+   "sha256": "34c0043cfd281d21aad410d200276c20fc3edbfa2bff8b0a289209c32e88aa1a"
+  },
+  {
+   "topic": "siem-and-soar",
+   "path": "kb/08-defensive/siem-and-soar.md",
+   "category": "08-defensive",
+   "title": "SIEM and SOAR: Selection, Log Onboarding and Automation",
+   "summary": "A SIEM (security information and event management) platform collects, normalizes, correlates and searches security logs, and raises alerts.",
+   "covers": [
+    "Blinding the source",
+    "Deleting evidence",
+    "Log injection",
+    "Abusing SOAR credentials",
+    "Turning response against you",
+    "Prompt injection into an AI triage assistant"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 12
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 24
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 62
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 70
+    }
+   ],
+   "sources": [
+    "https://www.cisa.gov/resources-tools/resources/guidance-siem-and-soar-implementation",
+    "https://www.cyber.gov.au/business-government/detecting-responding-to-threats/event-logging/implementing-siem-soar-platforms/priority-logs",
+    "https://www.cyber.gov.au/business-government/detecting-responding-to-threats/event-logging/implementing-siem-soar-platforms/practitioner-guidance",
+    "https://github.com/ocsf/ocsf-schema"
+   ],
+   "sha256": "01d9fceb94088c25eef362304f047b6c64abe9ef3e0b8d5f6ecb6a1ceed10baf"
   },
   {
    "topic": "soc-detection-ir",
@@ -3230,7 +3970,115 @@
     "https://github.com/redcanaryco/atomic-red-team",
     "https://www.cisa.gov/stopransomware"
    ],
-   "sha256": "e70ae60c6edde4ff23a31c197351bba6e8754e9e155735786cb36440f616b673"
+   "sha256": "3c0126df541f8fc45454999978e27a1e29f8173bb4d5fe84361b453eebfc5d91"
+  },
+  {
+   "topic": "tabletop-exercises",
+   "path": "kb/08-defensive/tabletop-exercises.md",
+   "category": "08-defensive",
+   "title": "Tabletop Exercises",
+   "summary": "A tabletop exercise is a facilitated discussion in which the people who would handle an incident talk through a realistic scenario, step by step, without touching live systems.",
+   "covers": [
+    "Ransomware on a Friday night",
+    "Helpdesk impersonation",
+    "Key supplier breached",
+    "Cloud key leaked",
+    "Deepfake payment request",
+    "Exploited vulnerability in your own product",
+    "Identity provider outage"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 12
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 27
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 66
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 73
+    }
+   ],
+   "sources": [
+    "https://cisa.gov/cisa-tabletop-exercises-packages",
+    "https://www.cisa.gov/resources-tools/training/cisa-tabletop-exercise-package-documentation",
+    "https://www.cisa.gov/sites/default/files/2023-01/2_-_ctep_exercise_planner_handbook_2021_final_508.pdf"
+   ],
+   "sha256": "90c5d50f864e7eee416a536e8f219951ed324aacdf224a4ab6726d148ee75bfa"
+  },
+  {
+   "topic": "threat-hunting",
+   "path": "kb/08-defensive/threat-hunting.md",
+   "category": "08-defensive",
+   "title": "Threat Hunting",
+   "summary": "Threat hunting is a proactive, human-led search for attacker activity that existing alerts have not caught.",
+   "covers": [
+    "Valid account abuse",
+    "Built-in tool misuse",
+    "Persistence",
+    "Command and control",
+    "Lateral movement",
+    "Data staging"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 8
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 14
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 28
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 70
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 76
+    }
+   ],
+   "sources": [
+    "https://www.splunk.com/en_us/blog/security/peak-threat-hunting-framework.html",
+    "https://www.splunk.com/en_us/blog/security/peak-hypothesis-driven-threat-hunting.html",
+    "https://www.splunk.com/en_us/blog/security/peak-baseline-hunting",
+    "https://attack.mitre.org/datacomponents"
+   ],
+   "sha256": "5899a7c01498b8369887b3c8a7c91d69c41ff7db5ddbfe3fdc3d13aa9a135e54"
   },
   {
    "topic": "attack-surface-management",
@@ -3363,7 +4211,66 @@
     "https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion",
     "https://attack.mitre.org/tactics/TA0010/"
    ],
-   "sha256": "a0937f17bfc548c57360e13351083db4c5168c26c69db5b9bce84a8e67d84847"
+   "sha256": "78b7d6ee49e32785b3b05ff1992fd484ff8fc25b5353b90f66d5d42f3a95d56b"
+  },
+  {
+   "topic": "eu-cyber-regulation",
+   "path": "kb/09-governance/eu-cyber-regulation.md",
+   "category": "09-governance",
+   "title": "EU Cyber Regulation: NIS2, DORA and the Cyber Resilience Act",
+   "summary": "Three EU laws set most security duties for organizations and products in the European market: NIS2 (Directive 2022/2555): risk management and incident reporting for essential and important entities in listed sectors.",
+   "covers": [
+    "Missed clock",
+    "Wrong authority",
+    "Unknown scope",
+    "Supplier silence",
+    "Unsupported component",
+    "Paper controls"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 11
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 17
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 29
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 71
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 78
+    }
+   ],
+   "sources": [
+    "https://docs.modulos.ai/frameworks/nis2/cybersecurity-measures",
+    "https://eur-lex.europa.eu/eli/reg_impl/2024/2690",
+    "https://www.enisa.europa.eu/publications/NIS2-technical-implementation-guidance",
+    "https://enisa.europa.eu/topics/cybersecurity-education/awareness-campaigns/network-and-information-systems-directive-2-nis2/files/enisa_nis2_infogr05_incident-reporting.pdf",
+    "https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en",
+    "https://www.fma.gv.at/en/dora-ict-related-incidents/",
+    "https://digital-strategy.ec.europa.eu/en/policies/cra-reporting",
+    "https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched",
+    "https://eur-lex.europa.eu/eli/reg/2024/2847/oj"
+   ],
+   "sha256": "aee8bc2aad8e57cf741d613665e6a525f9e7b23d1424379c330126d74176fccc"
   },
   {
    "topic": "grc-compliance-privacy",
@@ -3431,7 +4338,168 @@
     "https://www.enisa.europa.eu",
     "https://www.fairinstitute.org"
    ],
-   "sha256": "d09a739f86ea596e6ebd75cbf41f7998856eb8fe238f96de2c6888424bda2a42"
+   "sha256": "7187a98fcee6a399f9b7d765b212bda2bef2689660555259247e25c40d2eaf0d"
+  },
+  {
+   "topic": "privacy-engineering",
+   "path": "kb/09-governance/privacy-engineering.md",
+   "category": "09-governance",
+   "title": "Privacy Engineering",
+   "summary": "Privacy engineering builds data protection into systems, so that personal data is collected for a clear purpose, kept to a minimum, visible to the person it concerns and deleted on time.",
+   "covers": [
+    "Linkage",
+    "Reversing pseudonyms",
+    "Inference from aggregates",
+    "Leakage by telemetry",
+    "Insider browsing",
+    "Purpose creep",
+    "Rights request abuse",
+    "Model memorization"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 12
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 26
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 76
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 84
+    }
+   ],
+   "sources": [
+    "https://csrc.nist.gov/news/2026/nist-privacy-framework-1-1",
+    "https://www.nist.gov/privacy-framework/privacy-framework-version-11",
+    "https://csrc.nist.gov/pubs/sp/800/226/final",
+    "https://cheatsheetseries.owasp.org/cheatsheets/User_Privacy_Protection_Cheat_Sheet.html"
+   ],
+   "sha256": "0736051bdb55e2f75e63005521ed6df536c40777629194c21cdb1e8866842eec"
+  },
+  {
+   "topic": "security-awareness",
+   "path": "kb/09-governance/security-awareness.md",
+   "category": "09-governance",
+   "title": "Security Awareness and Human Risk",
+   "summary": "Security awareness is the program that helps people recognize, report and avoid security problems in their own work.",
+   "covers": [
+    "Believable context",
+    "Other channels",
+    "Fear of blame",
+    "Click-rate theater",
+    "Policy fatigue",
+    "Training as the only control"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 12
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 21
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 62
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 69
+    }
+   ],
+   "sources": [
+    "https://today.ucsd.edu/story/cybersecurity-training-programs-dont-prevent-employees-from-falling-for-phishing-scams",
+    "https://sysnet.ucsd.edu/~voelker/pubs/phishtrain-oakland25.pdf"
+   ],
+   "sha256": "0fc829abef830bdb33c4b4c591d665ed68eb86867be0e9aa9be4fc115bba978c"
+  },
+  {
+   "topic": "security-metrics",
+   "path": "kb/09-governance/security-metrics.md",
+   "category": "09-governance",
+   "title": "Security Metrics and Reporting",
+   "summary": "Security metrics are repeatable measurements that show whether security work reduces risk and that support a decision.",
+   "covers": [
+    "Vanity count",
+    "Missing denominator",
+    "Gaming",
+    "Averages that hide the tail",
+    "Color without rule",
+    "Punishing good detection",
+    "Leaked report"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 12
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 25
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 77
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 84
+    }
+   ],
+   "sources": [
+    "https://csrc.nist.gov/pubs/sp/800/55/v1/final",
+    "https://csrc.nist.gov/pubs/sp/800/55/v2/final"
+   ],
+   "sha256": "8c0549c8c031954efc95ff351a7da72d755b00173630bd1adda83889c55efe68"
   },
   {
    "topic": "third-party-risk-management",
@@ -3490,7 +4558,7 @@
     "https://sharedassessments.org/sig/",
     "https://eur-lex.europa.eu/eli/reg/2022/2554/oj"
    ],
-   "sha256": "6838c543783b988b4f689881f750fe0d8a85bb720f451ed9fb4309bb1f67b1c1"
+   "sha256": "fd2893bd4f867023b4d978566fd92cef27e207696d22390846a07d78c862f807"
   },
   {
    "topic": "vulnerability-management",
@@ -3539,7 +4607,7 @@
     "https://doi.org/10.6028/NIST.SP.800-40r4",
     "https://osv.dev/"
    ],
-   "sha256": "996a5d297f47a162c89639c7a7e5ebec0a1bc7cd0e91df85652f21b11324d61e"
+   "sha256": "83ae4bc8ef95cccf851e4634dac3f734050f27049d50d1fd683b1f02281e6c62"
   },
   {
    "topic": "agentic-ai-and-mcp-security",
@@ -3675,6 +4743,64 @@
    "sha256": "48fcdb2ddc28b31e2c89de4ddf6d0fc28d5586ada6906bf85598d3d49e42cf91"
   },
   {
+   "topic": "automotive-and-medical-device-security",
+   "path": "kb/10-emerging/automotive-and-medical-device-security.md",
+   "category": "10-emerging",
+   "title": "Automotive and Medical Device Security",
+   "summary": "Cars and medical devices are safety-critical connected products: a security flaw can injure someone.",
+   "covers": [
+    "Entry through connectivity",
+    "Bus injection",
+    "Keyless relay or cloning",
+    "Diagnostic port abuse",
+    "Cloud or app takeover",
+    "Malicious update",
+    "Shared service password",
+    "Therapy or data manipulation"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 12
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 26
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 60
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 68
+    }
+   ],
+   "sources": [
+    "https://eur-lex.europa.eu/eli/reg/2025/5/oj",
+    "https://www.vehicle-certification-agency.gov.uk/connected-and-automated-vehicles/cyber-security-and-software-updating/",
+    "https://www.vehicle-certification-agency.gov.uk/blog/new-gb-type-approval-legislation-cyber-security-software-updates-introduced",
+    "https://www.fda.gov/medical-devices/medical-device-cybersecurity/cybersecurity-resources-medical-device-manufacturers-guidance-resources-and-faqs",
+    "https://ec.europa.eu/docsroom/documents/41863",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12301760/"
+   ],
+   "sha256": "07c2abb9691a2ced6f5745c4629f3de4de60a3bb62e2077725813037ec62ceb7"
+  },
+  {
    "topic": "iot-ot-social-physical",
    "path": "kb/10-emerging/iot-ot-social-physical.md",
    "category": "10-emerging",
@@ -3733,7 +4859,122 @@
     "https://www.cisa.gov/topics/industrial-control-systems",
     "https://www.cisa.gov"
    ],
-   "sha256": "cf2d1cdd6a6c75507b48202d7b8bdbeae1b7dfe3ab42a4c5a4ff21d8d3aee1c9"
+   "sha256": "0287c45cba440de2f2531c1409441668d303e7092b9586675b6149b3416e8b0c"
+  },
+  {
+   "topic": "ot-ics-security",
+   "path": "kb/10-emerging/ot-ics-security.md",
+   "category": "10-emerging",
+   "title": "OT and Industrial Control System Security",
+   "summary": "Operational technology (OT) monitors and controls physical processes: power, water, manufacturing, building systems, transport.",
+   "covers": [
+    "Exposed HMI or remote access",
+    "Pivot from IT",
+    "Engineering workstation compromise",
+    "Unauthenticated protocol commands",
+    "Supplier access",
+    "Removable media",
+    "Loss of view or safety"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 12
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 29
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 64
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 72
+    }
+   ],
+   "sources": [
+    "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+    "https://csrc.nist.gov/pubs/sp/800/82/r4/ipd",
+    "https://www.cisa.gov/sites/default/files/2025-05/fact-sheet-primary-mitigations-to-reduce-cyber-threats-to-operational-technology-508c.pdf",
+    "https://www.cisa.gov/resources-tools/resources/foundations-ot-cybersecurity-asset-inventory-guidance-owners-and-operators",
+    "https://www.cisa.gov/resources-tools/resources/creating-and-maintaining-definitive-view-your-operational-technology-ot-architecture",
+    "https://www.cyber.gov.au/business-government/secure-design/operational-technology-environments/secure-connectivity-principles-for-operational-technology",
+    "https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/pro-russia-hacktivists-conduct-opportunistic-attacks-against-us-and-global-critical-infrastructure",
+    "https://attack.mitre.org/matrices/ics/"
+   ],
+   "sha256": "1b7d1eecf582193d8113a3a59e060be2cf5e3cd6e628955b12a70a55244badc9"
+  },
+  {
+   "topic": "physical-security",
+   "path": "kb/10-emerging/physical-security.md",
+   "category": "10-emerging",
+   "title": "Physical Security for Information Systems",
+   "summary": "Physical security protects people, buildings, equipment and media from unauthorized access, theft, damage and environmental failure.",
+   "covers": [
+    "Tailgating",
+    "Card cloning",
+    "Pretext visit",
+    "Rogue device",
+    "Unattended equipment",
+    "Disk or memory theft",
+    "Discarded media",
+    "Power and cooling failure"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 12
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 26
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 65
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 73
+    }
+   ],
+   "sources": [
+    "https://www.mifare.net/products/chip-card-ics/mifare-classic/information-for-system-integrators/",
+    "https://www.mifare.net/products/chip-card-ics/mifare-classic/frequently-asked-questions/",
+    "https://www.securing.pl/en/how-mifare-classic-cards-work/",
+    "https://www.guidepointsecurity.com/blog/how-hackers-steal-your-rfid-cards/"
+   ],
+   "sha256": "96f12047116570135434cc9c44ade711ad53ee091fae0842adce58fbb6962410"
   },
   {
    "topic": "post-quantum-cryptography",
@@ -3784,6 +5025,122 @@
    "sha256": "dfc232eb9c66a50dddc9c7f7c95f7f732cb844fa4b15d02d92e0e52d92087e2c"
   },
   {
+   "topic": "smart-contract-security",
+   "path": "kb/10-emerging/smart-contract-security.md",
+   "category": "10-emerging",
+   "title": "Smart Contract and Blockchain Application Security",
+   "summary": "A smart contract is a program stored on a blockchain that holds assets and runs when someone sends it a transaction.",
+   "covers": [
+    "SC01 Access control",
+    "SC02 Business logic",
+    "SC03 Price oracle manipulation",
+    "SC04 Flash loans",
+    "SC05 Missing input validation",
+    "SC06 Unchecked external calls",
+    "SC07 Arithmetic errors",
+    "SC08 Reentrancy",
+    "SC09 Integer overflow",
+    "SC10 Proxy and upgrade flaws",
+    "Signing interface tampering",
+    "Key theft"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 6
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 12
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 30
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 81
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 89
+    }
+   ],
+   "sources": [
+    "https://scs.owasp.org/sctop10/",
+    "https://scs.owasp.org/SCWE/",
+    "https://scs.owasp.org/checklists/",
+    "https://www.securityweek.com/fbi-says-north-korea-hacked-bybit-as-details-of-1-5b-heist-emerge/",
+    "https://thehackernews.com/2025/02/bybit-hack-traced-to-safewallet-supply.html"
+   ],
+   "sha256": "1fedc5b8b8f87b7d0504ea9ad7df0a1fce85c26bc12841406135c20a19ec9768"
+  },
+  {
+   "topic": "social-engineering-and-deepfakes",
+   "path": "kb/10-emerging/social-engineering-and-deepfakes.md",
+   "category": "10-emerging",
+   "title": "Social Engineering, Vishing and Deepfakes",
+   "summary": "Social engineering gets a person, rather than a system, to hand over access, money or information by exploiting trust, urgency or helpfulness.",
+   "covers": [
+    "Helpdesk reset",
+    "Fake IT support",
+    "Executive or vendor voice clone",
+    "Deepfake video meeting",
+    "MFA push fatigue",
+    "Platform shift",
+    "Fake candidate or contractor"
+   ],
+   "sections": [
+    {
+     "section": "What",
+     "anchor": "what",
+     "line": 3
+    },
+    {
+     "section": "Why it matters",
+     "anchor": "why-it-matters",
+     "line": 11
+    },
+    {
+     "section": "Attacks",
+     "anchor": "attacks",
+     "line": 17
+    },
+    {
+     "section": "Defenses",
+     "anchor": "defenses",
+     "line": 32
+    },
+    {
+     "section": "How to verify",
+     "anchor": "how-to-verify",
+     "line": 63
+    },
+    {
+     "section": "References",
+     "anchor": "references",
+     "line": 70
+    }
+   ],
+   "sources": [
+    "https://ic3.gov/PSA/2025/PSA250515",
+    "https://www.ic3.gov/CSA/2025/250729.pdf",
+    "https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/scattered-spider",
+    "https://www.infosecurity-magazine.com/news/fbi-deepfake-videos-ic3/"
+   ],
+   "sha256": "af526402dd194ba9192af6c96dc001bfed9f15023db9330dda55f28c825a5e2a"
+  },
+  {
    "topic": "glossary",
    "path": "kb/11-reference/glossary.md",
    "category": "11-reference",
@@ -3799,61 +5156,61 @@
     {
      "section": "B",
      "anchor": "b",
-     "line": 25
+     "line": 26
     },
     {
      "section": "C",
      "anchor": "c",
-     "line": 39
+     "line": 40
     },
     {
      "section": "D",
      "anchor": "d",
-     "line": 69
+     "line": 72
     },
     {
      "section": "E",
      "anchor": "e",
-     "line": 91
+     "line": 98
     },
     {
      "section": "F–H",
      "anchor": "fh",
-     "line": 101
+     "line": 109
     },
     {
      "section": "I–K",
      "anchor": "ik",
-     "line": 122
+     "line": 130
     },
     {
      "section": "L–N",
      "anchor": "ln",
-     "line": 146
+     "line": 155
     },
     {
      "section": "O–P",
      "anchor": "op",
-     "line": 171
+     "line": 182
     },
     {
      "section": "Q–R",
      "anchor": "qr",
-     "line": 196
+     "line": 212
     },
     {
      "section": "S",
      "anchor": "s",
-     "line": 209
+     "line": 226
     },
     {
      "section": "T–Z",
      "anchor": "tz",
-     "line": 234
+     "line": 255
     }
    ],
    "sources": [],
-   "sha256": "c0920846f126d958c413ea6c7c5ed44857b04e082d5c76c6a5526c30ed492e9f"
+   "sha256": "78c0223ebcf94c0a1799a5ba57ffe4a7552a32ae3ab6683eee66f216dd872cdc"
   },
   {
    "topic": "learning-paths-and-resources",
