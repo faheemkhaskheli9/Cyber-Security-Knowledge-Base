@@ -34,12 +34,15 @@ for f in kb/*/*.md; do
 done
 
 # Repo-relative references like `kb/..../x.md`, `templates/x`, `scripts/x` and markdown links must exist.
-for f in README.md CONTRIBUTING.md CLAUDE.md kb/*/*.md; do
+for f in README.md CONTRIBUTING.md AGENTS.md CLAUDE.md kb/*/*.md; do
   while IFS= read -r ref; do
     [ -e "$ref" ] || { echo "[x] $f: broken reference '$ref'"; fail=1; }
   done < <(grep -oE '(^|[^A-Za-z0-9_./~-])(kb|templates|scripts)/[A-Za-z0-9._/-]+\.(md|sh|yml|yaml)' "$f" \
              | sed -E 's#^[^kts]##' | sort -u)
 done
+
+# INDEX.md, llms.txt and index.json are generated from kb/.
+python3 kb.py index --check >/dev/null || fail=1
 
 if [ "$fail" -eq 0 ]; then echo "[ok] KB structure and links"; fi
 exit "$fail"

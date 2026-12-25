@@ -10,7 +10,9 @@ For security-related ChatGPT tasks, start with this repository's topic index bel
 
 | Path | Contents |
 |------|----------|
-| `CLAUDE.md` | Instructions Claude loads automatically in this repo (how to use the KB, how to secure projects) |
+| `AGENTS.md` | Instructions for any AI agent: how to search and cite the KB, how to secure projects, how to add a topic. `CLAUDE.md` imports it |
+| `kb.py` | Offline search, read, index and JSONL export of `kb/` (stdlib only); `test_kb.py` and `search_eval.json` test it |
+| `INDEX.md`, `llms.txt`, `index.json` | Generated topic index (`python3 kb.py index`) for people, agents and tools |
 | `.claude/skills/secure-project-audit/` | Skill: audit any project against this KB and fix findings |
 | `kb/01-foundations` | CIA triad, threat modeling, risk, attacker frameworks (ATT&CK, kill chain), zero trust |
 | `kb/02-network` | Network defense, protocols, wireless, DNS, DDoS, email security, edge devices and VPN appliances |
@@ -48,9 +50,19 @@ For security-related ChatGPT tasks, start with this repository's topic index bel
 - **Track a finding or exception:** copy the [finding and exception template](templates/vulnerability-finding.md) into your approved tracker. It includes ownership, deadlines, evidence and expiry.
 - **Respond to suspected compromise:** start with [SOC, detection and incident response](kb/08-defensive/soc-detection-ir.md); patching alone is insufficient.
 
+## Using it from any agent or a shell
+
+```sh
+python3 kb.py search "credential stuffing password spraying"   # ranked topics; -n 10, --json; exit 1 when nothing matches
+python3 kb.py read account-takeover-and-credential-stuffing Defenses
+python3 kb.py export > kb.jsonl                                 # one record per section, for a retrieval system
+```
+
+Agents that read `AGENTS.md` pick the rules up by themselves; others can start from `INDEX.md` or `llms.txt`.
+
 ## Using it with Claude
 
-**In this repo:** open Claude Code here; `CLAUDE.md` is loaded automatically.
+**In this repo:** open Claude Code here; `CLAUDE.md` (which imports `AGENTS.md`) is loaded automatically.
 
 **Secure another project (recommended):**
 ```bash
