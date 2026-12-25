@@ -10,7 +10,7 @@ The numbers changed between editions, so always quote the edition with the ID ("
 | A01 | Broken Access Control (now includes SSRF) | Deny by default, server-side authZ on every request, object-level checks (IDOR), allowlisted outbound destinations | A01, A10 |
 | A02 | Security Misconfiguration | Hardened defaults, no debug in prod, security headers, minimal features | A05 |
 | A03 | Software Supply Chain Failures | SCA, SBOM, pinned and verified dependencies, hardened build pipeline, remove unused deps | A06 (widened) |
-| A04 | Cryptographic Failures | TLS, strong algorithms, no plaintext secrets/PII, proper key management, Argon2id/bcrypt for passwords | A02 |
+| A04 | Cryptographic Failures | TLS, strong algorithms, no plaintext secrets/PII, Argon2id/bcrypt for passwords, proper key management | A02 |
 | A05 | Injection (SQL, NoSQL, OS, LDAP, XSS) | Parameterized queries, input validation, contextual output encoding, CSP | A03 |
 | A06 | Insecure Design | Threat model, secure patterns, abuse cases, rate limits | A04 |
 | A07 | Authentication Failures | MFA, rate limits, secure session management, no default credentials, breached-password checks | A07 |

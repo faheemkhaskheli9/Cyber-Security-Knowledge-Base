@@ -1406,7 +1406,7 @@
     "https://owasp.org/www-project-web-security-testing-guide/",
     "https://cwe.mitre.org/top25/"
    ],
-   "sha256": "33feb2b0741394cacd926f6dfe83d7171f5d4a719b7b55024e888814b2bea532"
+   "sha256": "cb0299af8eb68c65b234243f5404e94c2fa8943bf0d9c23aab4d5e2c69e3242d"
   },
   {
    "topic": "server-side-request-forgery",

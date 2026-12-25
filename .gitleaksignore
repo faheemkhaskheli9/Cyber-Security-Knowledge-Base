@@ -1,0 +1,2 @@
+# False positive: the prose "key management, Argon2id/bcrypt" in the OWASP table, not a secret.
+30def391bfa3f05afb2c5cfa09d8c4f6ccc3ae9f:kb/03-application/owasp-top10.md:generic-api-key:13
