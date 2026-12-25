@@ -1,47 +1,46 @@
 # OWASP Top 10 (2025) – Web Application Risks
 
 ## What
-The OWASP Top 10 is a consensus awareness list of the most critical web application security risks, built from contributed testing data and a community survey. This file uses the **2025 edition** (the 8th installment). It covers risk *categories*, not a complete checklist; use **OWASP ASVS 5.0** for testable requirements.
+The OWASP Top 10 is a consensus awareness list of the most critical web application security risks, built from contributed vulnerability data and a community survey. This file uses the **2025 edition**, the current one. It covers risk *categories*, not a complete checklist; use **OWASP ASVS 5.0** for testable requirements.
 
-| 2025 | Risk | 2021 equivalent | Defense essentials |
-|---|------|---|--------------------|
-| A01 | Broken Access Control (now includes SSRF) | A01 + A10 SSRF | Deny by default, server-side authZ on every request, object-level checks (IDOR), allowlist outbound destinations |
-| A02 | Security Misconfiguration | A05 | Hardened defaults, no debug in prod, security headers, minimal features, XXE off |
-| A03 | Software Supply Chain Failures | A06 Vulnerable & Outdated Components (broadened) | SBOM, SCA, pinned and reviewed dependencies, hardened CI/CD, staged rollouts |
-| A04 | Cryptographic Failures | A02 | TLS, strong algorithms, no plaintext secrets/PII, key management, passwords hashed with Argon2id or bcrypt |
-| A05 | Injection (SQL, NoSQL, OS, LDAP, XSS) | A03 | Parameterized queries, ORM, input validation, contextual output encoding, CSP |
-| A06 | Insecure Design | A04 | Threat model, secure patterns, abuse cases, rate limits |
-| A07 | Authentication Failures | A07 Identification & Authentication Failures | MFA, rate limiting, secure session management, no default creds, breached-password checks |
-| A08 | Software or Data Integrity Failures | A08 | Signed artifacts and updates, safe deserialization, SRI |
-| A09 | Security Logging & Alerting Failures | A09 Logging & Monitoring Failures | Log auth/authZ/input failures, tamper-resistant storage, alerts that reach a responder |
-| A10 | Mishandling of Exceptional Conditions | new | Fail closed, catch errors where they occur, global handler, generic error messages, roll back partial transactions |
+The numbers changed between editions, so always quote the edition with the ID ("A05:2025 Injection"). Many scanners, tickets and questionnaires still use 2021 IDs; the last column maps them.
 
-Many standards, scanners and older reports still use 2021 IDs; quote the edition with the ID (for example `A05:2025-Injection`) and map with the column above.
+| 2025 | Risk | Defense essentials | 2021 ID |
+|---|------|--------------------|---|
+| A01 | Broken Access Control (now includes SSRF) | Deny by default, server-side authZ on every request, object-level checks (IDOR), allowlisted outbound destinations | A01, A10 |
+| A02 | Security Misconfiguration | Hardened defaults, no debug in prod, security headers, minimal features | A05 |
+| A03 | Software Supply Chain Failures | SCA, SBOM, pinned and verified dependencies, hardened build pipeline, remove unused deps | A06 (widened) |
+| A04 | Cryptographic Failures | TLS, strong algorithms, no plaintext secrets/PII, Argon2id/bcrypt for passwords, proper key management | A02 |
+| A05 | Injection (SQL, NoSQL, OS, LDAP, XSS) | Parameterized queries, input validation, contextual output encoding, CSP | A03 |
+| A06 | Insecure Design | Threat model, secure patterns, abuse cases, rate limits | A04 |
+| A07 | Authentication Failures | MFA, rate limits, secure session management, no default credentials, breached-password checks | A07 |
+| A08 | Software or Data Integrity Failures | Signed artifacts, safe deserialization, SRI | A08 |
+| A09 | Security Logging and Alerting Failures | Log auth/authZ/input failures, tamper-resistant logs, tested alerts, no secrets in logs | A09 |
+| A10 | Mishandling of Exceptional Conditions | Fail closed, roll back, generic error messages, resource limits | new |
 
 ## Why it matters
-- These categories account for most exploitable web findings in pentests and bug bounties. In the 2025 data, Broken Access Control is #1 again: on average 3.73% of tested applications had one or more of its 40 CWEs.
-- Training, procurement questionnaires and SAST/DAST tools report findings against Top 10 categories, so findings are usually triaged with them.
-- One flaw is often enough: a single SQLi or SSRF can mean a full database dump or cloud credential theft (Capital One 2019: SSRF to instance metadata).
-- Supply chain failures (A03) were voted the top concern in the 2025 community survey and have the highest average exploit and impact scores, even though few CVEs map to them.
+- These categories account for most exploitable web findings in pentests and bug bounties; A01 was found in 94% of tested applications in the 2021 dataset.
+- PCI DSS, many procurement questionnaires and SAST/DAST tools reference the Top 10 IDs, so findings are usually reported against them. Agree on the edition before you compare reports.
+- One flaw is often enough: a single SQLi or SSRF can mean full database dump or cloud credential theft (Capital One 2019: SSRF to instance metadata).
 
 ## Attacks
 *Examples are for authorized testing only; each is paired with its fix below.*
 
-### A01 Broken Access Control (incl. SSRF)
+### A01 Broken Access Control (includes SSRF)
 - IDOR: `GET /api/invoices/1043` returns another user's invoice when the ID is changed.
 - Forced browsing to `/admin`, missing checks on `PUT`/`DELETE`, privilege escalation via a `role` field, CORS misconfig, JWT tampering.
 - **Path traversal**: `GET /download?file=../../etc/passwd` (also encoded: `%2e%2e%2f`, `..%5c`).
-- **SSRF**: `POST /fetch {"url":"http://169.254.169.254/latest/meta-data/iam/security-credentials/"}` steals cloud role credentials. Bypasses: decimal/octal IPs (`2852039166`), IPv6 (`[::ffff:169.254.169.254]`), DNS rebinding, redirects to internal hosts, `file://` / `gopher://` schemes.
+- **SSRF** (its own category, A10, in 2021):
+  - `POST /fetch {"url":"http://169.254.169.254/latest/meta-data/iam/security-credentials/"}` steals cloud role credentials.
+  - Bypasses: decimal/octal IPs (`2852039166`), IPv6 (`[::ffff:169.254.169.254]`), DNS rebinding, redirects to internal hosts, `file://` / `gopher://` schemes.
 
 ### A02 Security Misconfiguration
-- Debug pages/stack traces in prod, default credentials, directory listing, exposed `.git/` or `.env`, verbose errors, unneeded HTTP methods, permissive cloud storage.
+- Debug pages/stack traces in prod, default credentials, directory listing, exposed `.git/` or `.env`, verbose errors, unneeded HTTP methods.
 - **XXE**: XML parser with external entities enabled reads local files or performs SSRF:
   `<!DOCTYPE x [<!ENTITY e SYSTEM "file:///etc/passwd">]><x>&e;</x>`
 
 ### A03 Software Supply Chain Failures
-- Exploitation of known CVEs in components (Log4Shell CVE-2021-44228, Spring4Shell, Struts CVE-2017-5638 in Equifax), abandoned packages.
-- Malicious or hijacked packages and maintainers: typosquats, dependency confusion, the xz-utils backdoor (CVE-2024-3094), self-propagating npm worms.
-- Compromised build or developer tooling: mutable CI Action tags re-pointed to malicious code, poisoned IDE extensions, a CI/CD pipeline weaker than the systems it deploys. See `kb/06-secure-sdlc/secure-sdlc-and-supply-chain.md`.
+- Exploitation of known CVEs (Log4Shell CVE-2021-44228, Spring4Shell, Struts CVE-2017-5638 in Equifax), abandoned packages, typosquats. The 2025 category is wider than outdated components: it also covers compromised maintainers, build systems and distribution channels (`kb/06-secure-sdlc/secure-sdlc-and-supply-chain.md`).
 
 ### A04 Cryptographic Failures
 - HTTP or TLS 1.0/1.1, missing HSTS (downgrade/strip), MD5/SHA-1/unsalted password hashes cracked offline, ECB mode, hardcoded keys, predictable tokens from `Math.random()`.
@@ -54,32 +53,31 @@ Many standards, scanners and older reports still use 2021 IDs; quote the edition
 - LDAP, XPath, template injection (SSTI: `{{7*7}}`), header/CRLF injection, log injection.
 
 ### A06 Insecure Design
-- Missing rate limits on OTP or password reset, business-logic flaws (negative quantities, coupon reuse), race conditions on balance updates, "security questions" for recovery.
+- Missing rate limits on OTP or password reset, business-logic flaws (negative quantities, coupon reuse), race conditions on balance updates, "security questions" for recovery. In depth: `kb/03-application/business-logic-and-race-conditions.md`.
 
 ### A07 Authentication Failures
 - Credential stuffing, brute force, session fixation, session IDs in URLs, no invalidation on logout, weak reset flows.
 
 ### A08 Software or Data Integrity Failures
 - **Insecure deserialization**: Java `ObjectInputStream`, Python `pickle`, PHP `unserialize`, .NET `BinaryFormatter` on attacker data leading to RCE via gadget chains.
-- Unsigned auto-updates, CDN scripts without SRI, client-side state trusted without a signature, poisoned CI/CD artifacts (see `kb/06-secure-sdlc/cicd-security.md`).
+- Unsigned auto-updates, CDN scripts without SRI, poisoned CI/CD (see `kb/06-secure-sdlc/cicd-security.md`).
 
-### A09 Security Logging & Alerting Failures
-- Attacks go unnoticed because logins, authZ failures and high-value transactions are not logged, or are logged but nobody is alerted; logs that contain secrets become a breach source.
+### A09 Security Logging and Alerting Failures
+- Attacks go unnoticed because logins, authZ failures and high-value transactions are not logged or alerted; logs that contain secrets become a breach source. Logs that nobody is alerted on count as a failure too; the 2025 name says "alerting" for that reason.
 
 ### A10 Mishandling of Exceptional Conditions
-- **Failing open**: an authZ or license check that throws (timeout, null, parse error) and the `catch` lets the request through.
-- **Error messages as reconnaissance**: forced database errors return stack traces, SQL fragments or file paths that refine the next attack.
-- **Partial transactions**: interrupting a multi-step operation (debit, credit, log) leaves state inconsistent, or a retry repeats the credit.
-- **Resource exhaustion**: exception paths that never release file handles, locks or connections, until the service stops (DoS).
-- Unchecked return values, swallowed exceptions (`except: pass`), missing or extra parameters that drive code into an untested branch.
-- Detail: `kb/03-application/error-handling-and-fail-safe.md`.
+- New in 2025. The program meets an unexpected state and reacts badly: it leaks internals, skips a check or carries on with half-finished work.
+- **Failing open**: the authorization service times out, the `except` block logs the error and the request goes through.
+- **Partial transactions**: a payment is captured, the next step throws, and there is no rollback, so the attacker repeats it.
+- **Information leaks**: stack traces and SQL errors returned to the client.
+- **Resource exhaustion**: handles and locks not released on the error path until the service stops.
 
 ## Defenses
 
 ### Key vulnerability classes in detail
 - **SQLi**: never concatenate; use prepared statements. **XSS**: encode on output, use frameworks' auto-escaping, avoid `innerHTML`/`dangerouslySetInnerHTML`, set CSP. **CSRF**: SameSite cookies + anti-CSRF tokens. **XXE**: disable external entities. **Path traversal**: canonicalize + allowlist. **Open redirect**: allowlist targets. **Deserialization**: never deserialize untrusted data with native formats (pickle, Java serialization). **File upload**: validate type/size, store outside webroot, rename, scan. **Command injection**: avoid shell, use arg arrays. **Race conditions/TOCTOU**: atomic ops, locking. **Clickjacking**: `frame-ancestors`/`X-Frame-Options`.
 
-### A01: object-level authZ, path traversal and SSRF
+### A01: object-level authZ and path traversal
 ```python
 # Vulnerable: trusts the ID
 inv = db.get(Invoice, invoice_id)
@@ -94,18 +92,21 @@ target = (base / user_name).resolve()
 if not target.is_relative_to(base): abort(400)   # Python 3.9+
 ```
 Better still: map an opaque ID to a server-side path and never accept filenames.
+
+### A01: SSRF
 ```python
-# SSRF: allowlist destinations, then reject private/link-local/loopback targets
 ALLOWED_HOSTS = {"api.partner.example", "images.example-cdn.com"}
 u = urlparse(url)
 if u.scheme != "https" or u.hostname not in ALLOWED_HOSTS: abort(400)
+# Reject private/link-local/loopback targets
 ip = ipaddress.ip_address(socket.gethostbyname(u.hostname))
 if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved: abort(400)
 resp = session.get(url, allow_redirects=False, timeout=5)
 # The HTTP client re-resolves DNS: pin the checked IP (custom adapter) or route via an
 # egress proxy that enforces the same rules, or DNS rebinding bypasses this check.
 ```
-- SSRF also: egress proxy/firewall that denies internal ranges, IMDSv2 with hop limit 1 (`kb/04-cloud-infra/cloud-security.md`), disable unused URL schemes, don't return raw responses to the user.
+- Also: egress proxy/firewall that denies internal ranges, IMDSv2 with hop limit 1 (`kb/04-cloud-infra/cloud-security.md`), disable unused URL schemes, don't return raw responses to the user.
+- In depth: `kb/03-application/server-side-request-forgery.md`.
 
 ### A02: misconfiguration and XXE
 - Hardened, repeatable config (IaC), `DEBUG=False`, generic error pages, remove samples/default accounts, disable directory listing, deny unused methods.
@@ -125,9 +126,7 @@ f.setXIncludeAware(false); f.setExpandEntityReferences(false);
 `Strict-Transport-Security`, `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, cookies `Secure; HttpOnly; SameSite`. Values: `kb/03-application/browser-client-side.md`.
 
 ### A03: software supply chain
-- Lockfiles, SCA in CI (Dependabot, `npm audit`, `pip-audit`, OSV-Scanner, Trivy), SBOM per build, remove unused deps, track EOL runtimes.
-- Obtain components from official sources, prefer signed packages with provenance, pin CI Actions to commit SHAs, wait a few days before adopting new releases, and roll out updates in stages (canary) so one compromised vendor release does not reach every system at once.
-- Separation of duties: nobody can take a change to production alone; MFA and least privilege on repositories, registries and CI. See `kb/06-secure-sdlc/secure-sdlc-and-supply-chain.md`, `kb/06-secure-sdlc/cicd-security.md`, `kb/09-governance/vulnerability-management.md`.
+- Lockfiles, SCA in CI (Dependabot, `npm audit`, `pip-audit`, OSV-Scanner, Trivy), SBOM per build, remove unused deps, track EOL runtimes. See `kb/06-secure-sdlc/secure-sdlc-and-supply-chain.md`, `kb/09-governance/vulnerability-management.md`.
 
 ### A04: crypto and passwords
 - TLS 1.2+ only (prefer 1.3), HSTS, AEAD ciphers (AES-GCM, ChaCha20-Poly1305), keys in KMS/HSM, CSPRNG (`secrets`, `crypto.randomBytes`).
@@ -165,7 +164,7 @@ subprocess.run(["convert", "--", filename, "out.png"], check=True, shell=False)
 - Threat model each feature (`kb/01-foundations/threat-modeling.md`), write abuse cases next to user stories, rate limit and add idempotency keys for money flows, use DB transactions/row locks against races.
 
 ### A07: authentication
-- MFA (phishing-resistant/passkeys for admins), rate limiting and progressive delays, breached-password check (k-anonymity API), no composition rules or forced rotation (NIST SP 800-63B-4), regenerate session ID on login, server-side logout, idle and absolute timeouts. See `kb/05-identity-crypto/identity-access.md`.
+- MFA (phishing-resistant/passkeys for admins), rate limiting and progressive delays, breached-password check (k-anonymity API), no composition rules or forced rotation (NIST SP 800-63B), regenerate session ID on login, server-side logout, idle and absolute timeouts. See `kb/05-identity-crypto/identity-access.md` and `kb/05-identity-crypto/account-takeover-and-credential-stuffing.md`.
 
 ### A08: integrity and deserialization
 ```python
@@ -176,48 +175,48 @@ obj = MyModel.model_validate_json(request.data)   # pydantic
 ```
 - Java: avoid native serialization; if unavoidable, set an `ObjectInputFilter` allowlist (JEP 290). Jackson: no default typing. YAML: `yaml.safe_load`.
 - Sign artifacts and updates (cosign), SRI on CDN scripts, HMAC-sign any serialized state sent to clients.
+- In depth: `kb/03-application/insecure-deserialization.md`.
 
-### A09: logging and alerting
-- Log authN success/failure, authZ denials, input validation failures, admin actions, with user, source IP, timestamp and request ID; structured JSON; ship to a SIEM with alerts that reach an on-call responder; redact secrets/PII; protect log integrity. See `kb/06-secure-sdlc/security-logging-and-monitoring.md` and `kb/08-defensive/soc-detection-ir.md`.
+### A09: logging and monitoring
+- Log authN success/failure, authZ denials, input validation failures, admin actions, with user, source IP, timestamp and request ID; structured JSON; ship to a SIEM with alerts; redact secrets/PII; protect log integrity. See `kb/06-secure-sdlc/security-logging-and-monitoring.md` and `kb/08-defensive/soc-detection-ir.md`.
 
 ### A10: exceptional conditions
 ```python
-# Vulnerable: any error in the policy lookup grants access (fail open)
-try:
-    allowed = policy.check(user, action)
-except Exception:
-    allowed = True
-# Fixed: deny on error, log it, and let a global handler return a generic 5xx
-try:
-    allowed = policy.check(user, action)
-except PolicyError:
-    log.exception("authz.check_failed", extra={"fields": {"user_id": user.id}})
-    allowed = False
+# Vulnerable: an outage of the policy service grants access
+def allowed(user, action):
+    try: return policy.check(user, action)
+    except Exception: return True
+# Fixed: deny, record, alert
+def allowed(user, action):
+    try: return policy.check(user, action) is True
+    except Exception:
+        log.exception("policy check failed"); metrics.incr("authz.error"); return False
 ```
-- Handle errors where they occur, plus one global handler; return generic messages with a correlation ID; release resources in `finally`/`with`; wrap multi-step changes in a transaction that rolls back completely; cap sizes, rates and timeouts so nothing is unbounded.
+- Handle errors where they occur, with one global handler as a backstop that returns a generic message and a correlation ID.
+- Wrap multi-step changes in a transaction and roll back everything on failure; release resources in `finally`/`with`.
+- Set timeouts, quotas and rate limits so that repeated errors cannot exhaust the service. Alert on a rise in error rate.
 
 ## How to verify
-| Category | Check |
+| Category (2025) | Check |
 |---|---|
-| A01 | Two test accounts; replay requests with swapped IDs/tokens (Burp Autorize/AuthMatrix); try `../` payloads on file params; point URL params at a controlled callback host and at `169.254.169.254` (authorized) and confirm they are blocked |
+| A01 | Two test accounts; replay requests with swapped IDs/tokens (Burp Autorize/AuthMatrix); try `../` payloads on file params; point URL parameters at a callback host you control and at `169.254.169.254`, and confirm both are blocked |
 | A02 | `curl -sI https://site`; check `/.git/HEAD`, `/.env`, error pages; CIS benchmark for servers; XXE test with a benign entity |
-| A03 | `osv-scanner scan source -r .`, `trivy fs .`, `npm audit`, `pip-audit`; SBOM exists per release; `zizmor .github/workflows/` and OpenSSF Scorecard for the pipeline |
+| A03 | `osv-scanner -r .`, `trivy fs .`, `npm audit`, `pip-audit` |
 | A04 | `testssl.sh https://site`; grep for `md5(`, `sha1(`, `Math.random`; inspect password hash format in DB |
 | A05 | Semgrep/CodeQL taint rules; `grep -rnE "execute\(f\"|\+ *request\.|shell=True|os\.system"`; sqlmap only against authorized targets |
 | A06 | Review threat model and abuse cases; test rate limits on login/OTP/reset |
 | A07 | Brute-force and credential-stuffing resistance, session rotation on login, logout invalidation |
 | A08 | Grep for `pickle.loads`, `ObjectInputStream`, `unserialize(`, `yaml.load(`; verify signatures (`cosign verify`) |
-| A09 | Trigger failed logins/authZ denials and confirm they reach the SIEM and an alert reaches on-call |
-| A10 | Fault injection: make dependencies time out or return errors and confirm requests are denied, not allowed; send missing, extra and malformed parameters and confirm generic errors with no stack trace; grep for `except: pass`, `catch (Exception e) {}` |
+| A09 | Trigger failed logins/authZ denials and confirm they reach the SIEM and alert |
+| A10 | Fault injection in staging: stop the auth, database or policy service and confirm requests are denied and transactions roll back; send malformed input and confirm that no stack trace is returned |
 
 General: OWASP ZAP/Burp baseline scan, Semgrep/CodeQL, `securityheaders.com`, ASVS checklist. Run `scripts/audit.sh <path>` for repo-level checks.
 
 ## References
-- OWASP Top 10:2025: https://owasp.org/Top10/2025/ (source: https://github.com/OWASP/Top10/tree/master/2025)
-- OWASP Top 10 project page (older editions, incl. 2021 for older reports and tool mappings): https://owasp.org/www-project-top-ten/
-- OWASP Cheat Sheet Series (SQL Injection Prevention, OS Command Injection Defense, XXE Prevention, SSRF Prevention, Password Storage, Deserialization, File Upload, Error Handling): https://cheatsheetseries.owasp.org/
-- OWASP ASVS 5.0: https://owasp.org/www-project-application-security-verification-standard/
+- OWASP Top 10:2025: https://owasp.org/Top10/2025/ (what changed: https://owasp.org/Top10/2025/0x00_2025-Introduction/)
+- OWASP Cheat Sheet Series (SQL Injection Prevention, OS Command Injection Defense, XXE Prevention, SSRF Prevention, Password Storage, Deserialization, File Upload): https://cheatsheetseries.owasp.org/
+- OWASP ASVS 5.0.0: https://github.com/OWASP/ASVS
 - OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/
-- NIST SP 800-63B-4 (Digital Identity Guidelines, authentication): https://pages.nist.gov/800-63-4/
+- NIST SP 800-63B (Digital Identity Guidelines, authentication)
 - MITRE CWE Top 25: https://cwe.mitre.org/top25/
-- See also `kb/03-application/api-security.md`, `kb/03-application/browser-client-side.md`, `kb/03-application/error-handling-and-fail-safe.md`, `kb/07-offensive/pentest-methodology.md`
+- See also `kb/03-application/error-handling-and-fail-safe.md`, `kb/03-application/api-security.md`, `kb/03-application/browser-client-side.md`, `kb/07-offensive/pentest-methodology.md`, `kb/03-application/http-request-smuggling-and-cache-attacks.md`, `kb/04-cloud-infra/database-security.md`, `kb/03-application/file-upload-security.md`, `kb/03-application/business-logic-and-race-conditions.md`, `kb/03-application/websocket-security.md`, `kb/03-application/server-side-request-forgery.md`, `kb/03-application/insecure-deserialization.md`, `kb/05-identity-crypto/account-takeover-and-credential-stuffing.md`, `kb/03-application/cross-site-scripting.md`, `kb/03-application/sql-injection-and-injection-family.md`, `kb/03-application/cross-site-request-forgery.md`

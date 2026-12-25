@@ -1,0 +1,126 @@
+# Cyber Security Knowledge Base
+
+> Defensive security reference. Every topic has the same sections: What, Why it matters, Attacks, Defenses, How to verify, References. Offensive content is for authorized testing only.
+
+## Foundations
+
+- [Core Concepts](kb/01-foundations/core-concepts.md): The shared vocabulary and design principles behind every other file in this KB: what we protect (CIA), how access is governed (AAA), how controls are layered, and how risk is reasoned about.
+- [Attack Frameworks & Models](kb/01-foundations/frameworks-attack-models.md): Shared models for describing how attacks unfold (kill chains, ATT&CK), analyzing intrusions (Diamond Model, Pyramid of Pain), choosing countermeasures (D3FEND), and organizing a security program (NIST CSF, CIS Controls).
+- [Threat Modeling](kb/01-foundations/threat-modeling.md): A structured way to find design-level security flaws before they are built. Ask four questions (Shostack): What are we building?
+- [Zero Trust Architecture](kb/01-foundations/zero-trust-architecture.md): Zero trust (ZT) is a security model that removes implicit trust based on network location.
+
+## Network
+
+- [DNS Security](kb/02-network/dns-security.md): DNS security protects the system that turns names into addresses, in three roles: the domain registration, the authoritative servers that publish your records, and the recursive resolvers your users and servers ask.
+- [Edge Device and VPN Appliance Security](kb/02-network/edge-device-security.md): Edge devices sit on the boundary between your network and the internet or a partner: VPN concentrators and SSL-VPN gateways, firewalls, routers, load balancers and application delivery controllers, email security gateways, managed file transfer servers, remote-access gateways and SOHO routers...
+- [Email Security](kb/02-network/email-security.md): Protecting the email channel in both directions: Domain authentication stops others sending as your domain: SPF, DKIM, DMARC, plus ARC and BIMI.
+- [Network Security](kb/02-network/network-security.md): Protecting the confidentiality, integrity and availability of traffic and network infrastructure: segmentation, filtering, monitoring, secure protocols and access control for devices and users.
+- [Secure Remote Access and ZTNA](kb/02-network/secure-remote-access-and-ztna.md): Secure remote access lets staff, administrators and vendors reach internal systems from outside without exposing those systems to the internet.
+- [Wireless, DNS and DDoS](kb/02-network/wireless-dns-ddos.md): Three network areas that sit outside the classic firewall/segmentation model: radio networks (Wi-Fi, Bluetooth), the naming system everything depends on (DNS), and availability attacks (DDoS).
+- [Wireless (Wi-Fi) Security](kb/02-network/wireless-security.md): Wireless security protects Wi-Fi networks and the clients that join them: encryption, authentication, separation of users, and detection of rogue access points.
+
+## Application
+
+- [API Security (OWASP API Top 10, 2023)](kb/03-application/api-security.md): Security of machine-to-machine and app-backend interfaces: REST, GraphQL, gRPC and webhooks.
+- [Browser and Client-Side Security](kb/03-application/browser-client-side.md): Security of code running in the user's browser and of the browser security model: the same-origin policy, cookies, CORS, CSP and related response headers.
+- [Browser Extension Security](kb/03-application/browser-extension-security.md): Browser extensions (Chrome/Edge Manifest V3, Firefox WebExtensions, Safari Web Extensions) are code that runs inside the browser with privileges web pages lack: reading and changing every page a user visits, reading cookies, intercepting requests, capturing tabs and screenshots, reading the...
+- [Business Logic Flaws and Race Conditions](kb/03-application/business-logic-and-race-conditions.md): Flaws in what the application allows rather than in how it parses input: a request that is well formed, authenticated and free of injection, but that the business rules should have refused.
+- [Cross-Site Request Forgery, Clickjacking and CORS](kb/03-application/cross-site-request-forgery.md): Cross-site request forgery (CSRF) makes a victim's browser send a state-changing request to a site where the victim is logged in, and the browser attaches the session cookie by itself.
+- [Cross-Site Scripting (XSS)](kb/03-application/cross-site-scripting.md): Cross-site scripting is running attacker-controlled JavaScript in another user's browser under your site's origin, because untrusted data was treated as markup or code.
+- [Error Handling and Fail-Safe Design](kb/03-application/error-handling-and-fail-safe.md): How an application prevents, detects and responds to abnormal conditions: exceptions, timeouts, missing or malformed input, unavailable dependencies, exhausted resources and partial failures.
+- [File Upload Security](kb/03-application/file-upload-security.md): Any feature that accepts a file from a user: avatars, documents, imports (CSV, XLSX, ZIP), attachments, media, firmware or plugin uploads, and direct-to-storage uploads with pre-signed URLs.
+- [GraphQL Security](kb/03-application/graphql-security.md): GraphQL is a query language and runtime for APIs: one endpoint (usually POST /graphql) accepts a client-written document of queries, mutations or subscriptions, and resolvers fetch each requested field.
+- [HTTP Request Smuggling and Web Cache Attacks](kb/03-application/http-request-smuggling-and-cache-attacks.md): Attacks that exploit disagreement between the components that handle one HTTP request: CDN, load balancer, reverse proxy, cache and origin server.
+- [Insecure Deserialization](kb/03-application/insecure-deserialization.md): Insecure deserialization (CWE-502, Deserialization of Untrusted Data) is when an application turns attacker-controlled bytes back into live objects with a format that can choose which classes to build.
+- [Mobile & Client-Side Security](kb/03-application/mobile-and-client.md): Security of code that runs on devices the attacker controls: iOS/Android apps, desktop apps (Electron, Tauri, native) and browser clients.
+- [OWASP Top 10 (2025) – Web Application Risks](kb/03-application/owasp-top10.md): The OWASP Top 10 is a consensus awareness list of the most critical web application security risks, built from contributed vulnerability data and a community survey.
+- [Server-Side Request Forgery (SSRF)](kb/03-application/server-side-request-forgery.md): SSRF (CWE-918) is when an attacker makes a server send a request to a destination the attacker chooses.
+- [SQL Injection and the Injection Family](kb/03-application/sql-injection-and-injection-family.md): Injection happens when untrusted input is mixed into a command or query and the interpreter reads part of it as instructions instead of data.
+- [WebSocket Security](kb/03-application/websocket-security.md): WebSockets (RFC 6455) upgrade an HTTP/1.1 request (Upgrade: websocket, Sec-WebSocket-Key) into a long-lived, full-duplex message channel; RFC 8441 carries them over HTTP/2.
+
+## Cloud and infrastructure
+
+- [Cloud Provider Security Baselines (AWS / Azure / GCP)](kb/04-cloud-infra/cloud-provider-baselines.md): Concrete, provider-specific baselines for a new or inherited cloud estate, side by side for AWS, Azure and GCP.
+- [Cloud Security (AWS / Azure / GCP)](kb/04-cloud-infra/cloud-security.md): Securing workloads, data and identities in public cloud (IaaS, PaaS, SaaS control planes).
+- [Containers, Kubernetes & Infrastructure as Code](kb/04-cloud-infra/containers-kubernetes-iac.md): Containers (Docker, containerd, Podman): processes isolated by Linux namespaces, cgroups, capabilities and seccomp.
+- [Database Security](kb/04-cloud-infra/database-security.md): Protecting the database tier itself: relational engines (PostgreSQL, MySQL/MariaDB, SQL Server, Oracle), document and key-value stores (MongoDB, Redis, Elasticsearch/OpenSearch) and their managed cloud equivalents (RDS/Aurora, Azure SQL, Cloud SQL, Atlas).
+- [Firmware and Boot Security (UEFI, Secure Boot, TPM, BMC)](kb/04-cloud-infra/firmware-and-boot-security.md): Protecting the code that runs before and beneath the operating system: system firmware (UEFI/BIOS), option ROMs, boot loaders, the Trusted Platform Module (TPM), and out-of-band management controllers (BMC: iDRAC, iLO, XClarity and other IPMI/Redfish controllers).
+- [Kubernetes Security](kb/04-cloud-infra/kubernetes-security.md): Kubernetes security is the protection of a cluster's API, nodes, workloads and network so that one compromised pod does not become control of the cluster or the cloud account.
+- [OS Hardening](kb/04-cloud-infra/os-hardening.md): Reducing the attack surface of Linux, Windows and macOS hosts: patch, remove what is not needed, restrict privilege, enforce mandatory controls and log what happens.
+- [SaaS Security (Tenant Configuration and Integrations)](kb/04-cloud-infra/saas-security.md): Securing the software-as-a-service applications an organization subscribes to: productivity suites (Microsoft 365, Google Workspace), CRM (Salesforce), code hosting (GitHub, GitLab), data platforms (Snowflake), chat, HR and finance tools.
+- [Serverless Security (Functions as a Service)](kb/04-cloud-infra/serverless-security.md): Securing code that runs on a provider-managed function platform: AWS Lambda, Azure Functions, Google Cloud Run functions (formerly Cloud Functions) and similar.
+- [Virtualization and Hypervisor Security](kb/04-cloud-infra/virtualization-and-hypervisor-security.md): A hypervisor runs virtual machines and controls their CPU, memory, disks and networks.
+
+## Identity and cryptography
+
+- [Account Takeover and Credential Stuffing](kb/05-identity-crypto/account-takeover-and-credential-stuffing.md): Account takeover (ATO) is an attacker gaining control of a legitimate user's account in your application or tenant.
+- [Active Directory and Entra ID Hybrid Security](kb/05-identity-crypto/active-directory-security.md): Active Directory Domain Services (AD DS) is the on-premises directory that authenticates users and computers with Kerberos and NTLM.
+- [Cryptography Essentials](kb/05-identity-crypto/cryptography.md): Practical use of cryptographic primitives (encryption, hashing, MACs, signatures, key exchange, randomness) to provide confidentiality, integrity and authenticity.
+- [Identity & Access Management](kb/05-identity-crypto/identity-access.md): IAM covers who a user or workload is (authentication, AuthN: something you know/have/are), what they may do (authorization, AuthZ), and how identities are created, changed and removed over time (lifecycle and governance).
+- [OAuth 2.0 and OpenID Connect Security](kb/05-identity-crypto/oauth-oidc-security.md): OAuth 2.0 (RFC 6749) lets a client application get a limited access token to call an API for a user (resource owner) without handling the user's password.
+- [Passkeys and WebAuthn](kb/05-identity-crypto/passkeys-and-webauthn.md): WebAuthn (W3C Web Authentication) is the browser API for public-key login; CTAP2 (FIDO Client to Authenticator Protocol) is how the browser talks to an authenticator (platform authenticator such as Windows Hello, Touch ID or Android, or a roaming security key over USB, NFC or BLE).
+- [PKI and TLS](kb/05-identity-crypto/pki-and-tls.md): Public Key Infrastructure binds identities to public keys through X.509 certificates issued by Certificate Authorities (root CA → intermediate CA → leaf).
+- [SAML Security](kb/05-identity-crypto/saml-security.md): SAML 2.0 (Security Assertion Markup Language, OASIS standard) is the XML-based federation protocol behind most enterprise single sign-on.
+- [Secrets Management](kb/05-identity-crypto/secrets-management.md): Handling credentials that grant access (API keys, database passwords, cloud keys, tokens, private keys, signing keys) across their lifecycle: creation, storage, distribution to workloads, rotation, revocation and leak detection.
+
+## Secure SDLC
+
+- [CI/CD Pipeline Security](kb/06-secure-sdlc/cicd-security.md): Securing build and deploy systems (GitHub Actions, GitLab CI, Jenkins, Azure DevOps, CircleCI) and the path from commit to production.
+- [Memory Safety (Memory-Safe Languages and C/C++ Hardening)](kb/06-secure-sdlc/memory-safety.md): Memory-safety bugs let a program read or write memory it should not: out-of-bounds write and read (CWE-787, CWE-125), use after free (CWE-416), double free (CWE-415), use of uninitialized memory (CWE-457), integer overflow that leads to a bad size (CWE-190), and type confusion (CWE-843).
+- [Product Security Incident Response (PSIRT) and Coordinated Vulnerability Disclosure](kb/06-secure-sdlc/product-security-incident-response.md): A PSIRT (Product Security Incident Response Team) is the function that receives, triages, fixes and discloses vulnerabilities in the software, devices or services an organization ships.
+- [Secure Code Review](kb/06-secure-sdlc/secure-code-review.md): Secure code review is manual, risk-driven reading of source code (often with SAST support) to find security flaws before they ship.
+- [Secure SDLC & Supply Chain](kb/06-secure-sdlc/secure-sdlc-and-supply-chain.md): Building security into every phase of software delivery and controlling everything the software is built from: your code, third-party dependencies, build tools and the artifacts you ship.
+- [Application Security Logging and Monitoring](kb/06-secure-sdlc/security-logging-and-monitoring.md): Security logging is the set of events an application records so that attacks can be detected, investigated and proven: authentication, authorization decisions, input validation failures, privilege changes and access to sensitive data.
+
+## Offensive (authorized testing only)
+
+- [Penetration Testing Methodology (Authorized Only)](kb/07-offensive/pentest-methodology.md): A penetration test is a time-boxed, authorized simulation of an attack against a defined scope.
+- [Purple Teaming](kb/07-offensive/purple-teaming.md): Purple teaming is a collaborative exercise in which people who emulate attacks and people who detect them work openly together, technique by technique, to improve detection and response.
+- [Red Teaming and Bug Bounty](kb/07-offensive/red-team-and-bug-bounty.md): Pentest: time-boxed effort to find as many vulnerabilities as possible in a defined scope (see pentest-methodology.md).
+- [Vulnerability Disclosure Programs and Good-Faith Research](kb/07-offensive/vulnerability-disclosure.md): A vulnerability disclosure program (VDP) is a published way for anyone to report a security weakness, with rules for what testing is allowed and a promise about how reports are handled.
+
+## Defensive
+
+- [Cloud Incident Response](kb/08-defensive/cloud-incident-response.md): Incident response for IaaS/PaaS accounts (AWS, Azure, Google Cloud) and the identities that control them.
+- [Deception and Honeytokens](kb/08-defensive/deception-and-honeytokens.md): Cyber deception plants assets that no legitimate user or process should ever touch, so any interaction with them is a high-confidence alert.
+- [Detection Engineering](kb/08-defensive/detection-engineering.md): Detection engineering is the practice of turning knowledge of attacker behavior into tested, versioned and maintained alerts.
+- [DFIR, Malware Analysis & Threat Intelligence](kb/08-defensive/dfir-malware-threat-intel.md): Digital forensics & incident response (DFIR): collecting, preserving and analyzing evidence to reconstruct what happened.
+- [Digital Forensics: Evidence Collection and Analysis](kb/08-defensive/digital-forensics.md): Digital forensics is the collection, examination, analysis and reporting of data from computers, networks, phones and cloud services in a way that preserves its integrity.
+- [Endpoint Security and EDR](kb/08-defensive/endpoint-security-and-edr.md): Endpoint security protects laptops, desktops, servers and virtual machines, the hosts where users open email, browse, run code and hold credentials.
+- [Insider Threat](kb/08-defensive/insider-threat.md): An insider threat is the potential for someone with authorized access (employee, contractor, vendor staff, partner) to harm the organization's confidentiality, integrity or availability, on purpose or by accident.
+- [Malware Analysis Basics](kb/08-defensive/malware-analysis-basics.md): Malware analysis answers what a suspicious file does, how to recognize it and how to stop it.
+- [Ransomware Resilience – Prevent, Contain, Recover](kb/08-defensive/ransomware-resilience.md): Ransomware is extortion: an intruder gains access, escalates, moves laterally, steals data, then encrypts systems and demands payment for a decryptor and for not leaking the data ("double extortion").
+- [SIEM and SOAR: Selection, Log Onboarding and Automation](kb/08-defensive/siem-and-soar.md): A SIEM (security information and event management) platform collects, normalizes, correlates and searches security logs, and raises alerts.
+- [SOC, Detection Engineering & Incident Response](kb/08-defensive/soc-detection-ir.md): The people, processes and tooling that detect malicious activity and respond to incidents.
+- [Tabletop Exercises](kb/08-defensive/tabletop-exercises.md): A tabletop exercise is a facilitated discussion in which the people who would handle an incident talk through a realistic scenario, step by step, without touching live systems.
+- [Threat Hunting](kb/08-defensive/threat-hunting.md): Threat hunting is a proactive, human-led search for attacker activity that existing alerts have not caught.
+
+## Governance
+
+- [Attack Surface Management](kb/09-governance/attack-surface-management.md): Attack surface management (ASM) is the continuous discovery, inventory, classification and reduction of everything an attacker could reach: domains and subdomains, IP ranges, internet-facing services and edge devices, cloud accounts and storage, SaaS tenants, APIs, code repositories, leaked...
+- [Data Security and Data Loss Prevention (DLP)](kb/09-governance/data-security-and-dlp.md): Data security protects the data itself, wherever it is stored or copied: knowing what sensitive data exists and where (discovery and classification), limiting who can reach it (access governance), making stolen copies useless (encryption, tokenization, masking), stopping it from leaving through...
+- [EU Cyber Regulation: NIS2, DORA and the Cyber Resilience Act](kb/09-governance/eu-cyber-regulation.md): Three EU laws set most security duties for organizations and products in the European market: NIS2 (Directive 2022/2555): risk management and incident reporting for essential and important entities in listed sectors.
+- [Governance, Risk, Compliance & Privacy](kb/09-governance/grc-compliance-privacy.md): Governance: who decides, who is accountable and how security is directed (board oversight, CISO mandate, policies, metrics).
+- [Privacy Engineering](kb/09-governance/privacy-engineering.md): Privacy engineering builds data protection into systems, so that personal data is collected for a clear purpose, kept to a minimum, visible to the person it concerns and deleted on time.
+- [Security Awareness and Human Risk](kb/09-governance/security-awareness.md): Security awareness is the program that helps people recognize, report and avoid security problems in their own work.
+- [Security Metrics and Reporting](kb/09-governance/security-metrics.md): Security metrics are repeatable measurements that show whether security work reduces risk and that support a decision.
+- [Third-Party and Vendor Risk Management](kb/09-governance/third-party-risk-management.md): Third-party risk management (TPRM) is the process of finding, assessing, contracting for, monitoring and exiting the suppliers that handle your data, connect to your systems or deliver services you depend on: SaaS and cloud providers, managed service providers (MSPs), software vendors...
+- [Vulnerability Management](kb/09-governance/vulnerability-management.md): A continuous cycle to find, assess, prioritize, remediate and verify weaknesses across code, dependencies, hosts, containers and cloud: discover → assess → prioritize → remediate → verify → report.
+
+## Emerging and specialist
+
+- [Agentic AI & MCP Security](kb/10-emerging/agentic-ai-and-mcp-security.md): Agentic AI security protects systems in which a model plans, calls tools, keeps memory and acts for a user with limited supervision, including tools reached through the Model Context Protocol (MCP) and messages between agents.
+- [AI & LLM Security](kb/10-emerging/ai-llm-security.md): Security of applications built on large language models (chatbots, RAG systems, coding assistants, autonomous agents with tools) and of the ML pipeline behind them (data, training, model files, serving).
+- [Automotive and Medical Device Security](kb/10-emerging/automotive-and-medical-device-security.md): Cars and medical devices are safety-critical connected products: a security flaw can injure someone.
+- [IoT, OT/ICS, Social Engineering, Physical & Quantum](kb/10-emerging/iot-ot-social-physical.md): Four domains where security fails outside the classic IT stack: IoT: connected consumer and enterprise devices (cameras, routers, sensors, smart building gear).
+- [OT and Industrial Control System Security](kb/10-emerging/ot-ics-security.md): Operational technology (OT) monitors and controls physical processes: power, water, manufacturing, building systems, transport.
+- [Physical Security for Information Systems](kb/10-emerging/physical-security.md): Physical security protects people, buildings, equipment and media from unauthorized access, theft, damage and environmental failure.
+- [Post-Quantum Cryptography (PQC)](kb/10-emerging/post-quantum-cryptography.md): A large fault-tolerant quantum computer running Shor's algorithm would break RSA, Diffie-Hellman and elliptic-curve cryptography.
+- [Smart Contract and Blockchain Application Security](kb/10-emerging/smart-contract-security.md): A smart contract is a program stored on a blockchain that holds assets and runs when someone sends it a transaction.
+- [Social Engineering, Vishing and Deepfakes](kb/10-emerging/social-engineering-and-deepfakes.md): Social engineering gets a person, rather than a system, to hand over access, money or information by exploiting trust, urgency or helpfulness.
+
+## Reference
+
+- [Glossary](kb/11-reference/glossary.md): Alphabetical. Acronyms first, expansion second, one-line meaning third. See topic files for depth.
+- [Learning Paths & Resources](kb/11-reference/learning-paths-and-resources.md): Role-based learning paths, legal practice platforms, certifications and reference material for building security skills, from beginner to specialist.
+- [Tools and Cheat Sheets](kb/11-reference/tools-and-cheatsheets.md): Open-source first. Offensive tools are for authorized targets only.

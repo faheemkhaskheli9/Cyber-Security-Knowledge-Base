@@ -37,7 +37,7 @@ XSS and client-side flaws run attacker code with the victim's session. That mean
    - `Permissions-Policy` (disable unused features)
    - `Cross-Origin-Opener-Policy: same-origin`
    - `Cross-Origin-Resource-Policy`
-7. **Third-party scripts**: self-host where possible. Use **Subresource Integrity** (`integrity="sha384-..."`) for CDN assets, inventory all scripts, and monitor for changes (PCI DSS 4.0 req. 6.4.3 / 11.6.1).
+7. **Third-party scripts**: self-host where possible. Use **Subresource Integrity** (`integrity="sha384-..."`) for CDN assets, inventory all scripts, and monitor for changes (PCI DSS 4.0.1 req. 6.4.3 / 11.6.1; merchants on SAQ A do not report on these two but must confirm that their site is not susceptible to script attacks).
 8. **postMessage**: always validate `event.origin` and the message schema, and set an explicit `targetOrigin`.
 9. **Redirects**: validate against an allowlist of relative paths or known hosts.
 
@@ -51,3 +51,4 @@ XSS and client-side flaws run attacker code with the victim's session. That mean
 - OWASP XSS / DOM XSS / CSRF / Clickjacking Prevention Cheat Sheets
 - OWASP HTTP Headers Cheat Sheet · MDN Web Security docs
 - web.dev Strict CSP · W3C Trusted Types · https://xsleaks.dev
+- See also `kb/03-application/http-request-smuggling-and-cache-attacks.md`, `kb/03-application/file-upload-security.md`, `kb/03-application/websocket-security.md`, `kb/03-application/browser-extension-security.md`, `kb/03-application/cross-site-scripting.md`, `kb/03-application/cross-site-request-forgery.md`

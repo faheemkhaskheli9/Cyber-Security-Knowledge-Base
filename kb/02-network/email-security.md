@@ -50,10 +50,10 @@ s2026a._domainkey.example.com.  TXT  "v=DKIM1; k=rsa; p=MIIBIjANBgkqh...IDAQAB"
 - **Rotate** keys on a schedule (e.g., every 6–12 months) and immediately after a suspected leak. Publish the new selector, switch signing, wait for in-flight mail, then revoke the old one with an empty `p=`.
 - Use a separate selector per sending service so each can be revoked on its own. Sign with your own domain (`d=example.com`), not the vendor's.
 
-### DMARC (RFC 7489)
+### DMARC (RFC 9989)
 Requires SPF or DKIM to pass **and align** with the visible `From:` domain. Tells receivers what to do on failure and where to send reports.
 ```
-_dmarc.example.com.  TXT  "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=r; rua=mailto:dmarc-rua@example.com; ruf=mailto:dmarc-ruf@example.com; fo=1"
+_dmarc.example.com.  TXT  "v=DMARC1; p=reject; sp=reject; np=reject; adkim=s; aspf=r; rua=mailto:dmarc-rua@example.com; ruf=mailto:dmarc-ruf@example.com; fo=1"
 ```
 - **Alignment**: relaxed (default) means the same organizational domain (`mail.example.com` aligns with `example.com`); strict (`s`) means an exact match. DKIM alignment survives forwarding, so make DKIM the primary path.
 - **Rollout**:
@@ -61,12 +61,13 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=r; rua=m
 | Stage | Policy | Exit criteria |
 |---|---|---|
 | 1. Monitor | `p=none; rua=...` | Every legitimate source found in reports and passing aligned SPF/DKIM |
-| 2. Quarantine | `p=quarantine; pct=10` → `pct=100` | No legitimate mail failing for 2–4 weeks |
+| 2. Quarantine | `p=quarantine; t=y` → `p=quarantine` | No legitimate mail failing for 2–4 weeks |
 | 3. Reject | `p=reject` (+ `sp=reject`) | Steady state; keep monitoring reports |
 
 - `rua` = daily aggregate XML reports (who sends as you, pass/fail counts). `ruf` = per-message failure reports; few receivers send them and they may contain personal data, so handle them as sensitive.
+- **RFC 9989 (May 2026)** obsoletes RFC 7489 and RFC 9091 and puts DMARC on the Standards Track. Records still start with `v=DMARC1` and existing ones keep working. Changes: `pct`, `rf` and `ri` are removed (receivers ignore them; gradual rollout uses `t=y`, test mode, which asks receivers to apply the next-lower policy); new `np` sets the policy for non-existent subdomains; `psd` flags a public suffix domain; the organizational domain is found by a DNS tree walk instead of the Public Suffix List. Reporting moved to RFC 9990 (aggregate) and RFC 9991 (failure).
 - Sending reports to another domain requires an authorization record there: `example.com._report._dmarc.reports.example.net TXT "v=DMARC1"`.
-- Parked domains: `v=spf1 -all`, `p=reject`, null MX (`MX 0 .`, RFC 7505).
+- Parked domains: `v=spf1 -all`, `p=reject` (add `np=reject` on the main domain), null MX (`MX 0 .`, RFC 7505).
 
 ### ARC, transport and branding
 - **ARC** (RFC 8617): intermediaries (mailing lists, forwarders, security gateways) seal the authentication results they saw. Receivers *may* trust the seals of known intermediaries when forwarding has broken SPF/DKIM. Configure the receiving side to trust your own gateway's ARC.
@@ -85,13 +86,12 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=r; rua=m
 - **DANE for SMTP** (RFC 7672, TLSA RFC 6698): pins the MX certificate in DNS, e.g. `_25._tcp.mx1.example.com TLSA 3 1 1 <sha256-of-spki>`. Requires DNSSEC on the MX zone. Publish the next key's TLSA record before rolling certificates.
 - **BIMI** (BIMI Group specification, not an RFC): shows your logo in supporting clients. `default._bimi.example.com TXT "v=BIMI1; l=https://example.com/logo.svg; a=https://example.com/vmc.pem"`. Needs DMARC at enforcement (`quarantine`/`reject`); Gmail also needs a mark certificate (VMC or CMC). BIMI is a brand feature, not a security control.
 
-### Gmail / Yahoo / Microsoft bulk sender requirements (from February 2024)
+### Gmail / Yahoo bulk sender requirements (from February 2024)
 - **All senders**: SPF or DKIM, valid forward and reverse DNS (PTR) for sending IPs, TLS for transmission, and a spam complaint rate below 0.3% (Google Postmaster Tools).
 - **Bulk senders** (Google: about 5,000+ messages/day to Gmail accounts) must also have:
   - both SPF and DKIM
   - a DMARC record (at least `p=none`) with the `From:` domain aligned with SPF or DKIM
   - one-click unsubscribe for marketing mail (`List-Unsubscribe` + `List-Unsubscribe-Post`, RFC 8058), honored within 2 days
-- **Microsoft** (Outlook.com, Hotmail, Live consumer domains) applies the same SPF + DKIM + aligned DMARC requirement to senders of more than 5,000 messages/day since May 2025; non-compliant mail is rejected.
 
 ### Mail gateway and platform controls
 - Anti-spoofing: enforce inbound DMARC. Flag display names that match executives or vendors but come from external addresses.
@@ -105,7 +105,7 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=r; rua=m
 - Retire legacy authentication (POP/IMAP/SMTP AUTH with basic auth).
 
 ### People and process
-- **Phishing-resistant MFA** (FIDO2/passkeys, smart cards) for email and IdP. OTP and push are bypassed by AitM kits. Add conditional access (device compliance, token binding where available).
+- **Phishing-resistant MFA** (FIDO2/passkeys, smart cards) for email and IdP. OTP and push are bypassed by AitM kits. Add conditional access (device compliance, device-bound sessions where available).
 - **Report button** in the mail client that sends to a triage mailbox or SOAR. Give fast feedback, auto-pull the same message from all inboxes, and measure report rate, not just click rate.
 - **Training**: short, frequent, role-based (finance, HR, executives, assistants). Simulations should teach, not punish.
 - **BEC payment-verification process** (written, mandatory, no exceptions for urgency or seniority):
@@ -138,9 +138,9 @@ openssl s_client -starttls smtp -connect mx1.example.com:25 -servername mx1.exam
 - Process: run a BEC tabletop or simulated payment-change request against finance and check that the call-back step happens.
 
 ## References
-- [RFC 7208 (SPF)](https://www.rfc-editor.org/rfc/rfc7208) · [RFC 6376 (DKIM)](https://www.rfc-editor.org/rfc/rfc6376) · RFC 8301 / RFC 8463 (DKIM crypto) · [RFC 7489 (DMARC)](https://www.rfc-editor.org/rfc/rfc7489) · RFC 8617 (ARC)
+- [RFC 7208 (SPF)](https://www.rfc-editor.org/rfc/rfc7208) · [RFC 6376 (DKIM)](https://www.rfc-editor.org/rfc/rfc6376) · RFC 8301 / RFC 8463 (DKIM crypto) · [RFC 9989 (DMARC)](https://www.rfc-editor.org/rfc/rfc9989) · [RFC 9990 (DMARC aggregate reports)](https://www.rfc-editor.org/rfc/rfc9990) · [RFC 9991 (DMARC failure reports)](https://www.rfc-editor.org/rfc/rfc9991) · [RFC 7489](https://www.rfc-editor.org/rfc/rfc7489) (obsoleted DMARC spec) · RFC 8617 (ARC)
 - RFC 8461 (MTA-STS) · RFC 8460 (TLS-RPT) · RFC 7672 / RFC 6698 (DANE/TLSA) · RFC 7505 (null MX) · RFC 8058 (one-click unsubscribe)
-- Google "Email sender guidelines" · Yahoo "Sender best practices" · Microsoft Defender for Office 365 blog "Strengthening Email Ecosystem: Outlook's New Requirements for High-Volume Senders" (April 2025) · BIMI Group specification
+- Google "Email sender guidelines" · Yahoo "Sender best practices" · BIMI Group specification
 - M3AAWG best practices · CISA BOD 18-01 · UK NCSC email security guidance · FBI IC3 BEC public service announcements
 - MITRE ATT&CK T1566 (Phishing), T1027.006 (HTML Smuggling), T1528 (Steal Application Access Token)
-- See also `kb/02-network/wireless-dns-ddos.md`, `kb/05-identity-crypto/identity-access.md`, `kb/08-defensive/soc-detection-ir.md`, `kb/10-emerging/iot-ot-social-physical.md`
+- See also `kb/02-network/wireless-dns-ddos.md`, `kb/05-identity-crypto/identity-access.md`, `kb/08-defensive/soc-detection-ir.md`, `kb/10-emerging/iot-ot-social-physical.md`, `kb/04-cloud-infra/saas-security.md`, `kb/05-identity-crypto/passkeys-and-webauthn.md`, `kb/10-emerging/social-engineering-and-deepfakes.md`
